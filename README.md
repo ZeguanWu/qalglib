@@ -9,7 +9,7 @@ This repository holds two things:
 
 [![The block library: families, and the whole blueprint as a graph](img/qalglib-home.png)](img/qalglib-graph.png)
 
-This copy is library version 2026-12-02. The file `VERSION` gives the commit it was made from. That is a commit of the project's working repository, which is not public.
+This copy is library version 2026-12-02-2. The file `VERSION` gives the commit it was made from. That is a commit of the project's working repository, which is not public.
 
 ## What "formalized" means here
 

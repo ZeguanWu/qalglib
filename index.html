@@ -163,7 +163,10 @@ main:focus { outline: none; }
 .cover .big { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
 .cover .big .v { font-size: 3rem; font-weight: 600; line-height: 1; letter-spacing: -.03em; }
 .cover .big .k { font-size: 1rem; color: var(--ink-2); }
+.cover .sum { font-size: .875rem; color: var(--ink-2); line-height: 1.5; }
 .cover .note { font-size: .8125rem; color: var(--ink-3); line-height: 1.5; }
+.hero-first { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 4px; font-size: .8125rem; color: var(--ink-3); }
+button.btn { font-family: inherit; cursor: pointer; }
 .index { padding: clamp(40px, 6vw, 72px) 0 24px; display: grid; gap: 28px; }
 .index-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px 24px; }
 .index-head h2 { font: 500 1.75rem/1.15 var(--font-display); letter-spacing: -.01em; }
@@ -214,6 +217,15 @@ main:focus { outline: none; }
 .thm-head .label { font-size: .8125rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--ink-3); }
 .thm-head a.name { font-weight: 600; text-decoration: none; }
 .thm-head a.name:hover { text-decoration: underline; }
+.thm-lean { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; font-size: .8125rem; color: var(--ink-3); }
+.thm-lean code { font: 500 .8125rem/1.5 var(--font-mono); background: var(--wash); border-radius: 5px; padding: 1px 6px; overflow-wrap: anywhere; color: var(--ink); }
+.thm-lean a { text-decoration: none; }
+.thm-lean a code { text-decoration: underline; text-decoration-color: var(--rule-2); text-underline-offset: 3px; }
+.thm-lean a:hover code { text-decoration-color: currentColor; }
+details.aside-fold > summary { font-size: 1rem; font-weight: 600; color: var(--ink); }
+details.aside-fold[open] > summary { margin-bottom: 12px; }
+details.aside-fold .hint { margin-bottom: 12px; }
+.foot a { color: inherit; }
 .statement { font: 400 1.0938rem/1.72 var(--font-serif); max-width: 44rem; overflow-wrap: anywhere; }
 :lang(zh) .statement { font-size: 1.0313rem; line-height: 1.85; }
 .thm-foot { font-size: .875rem; color: var(--ink-3); }
@@ -560,7 +572,7 @@ body[data-route="graph"] .foot .wrap { margin-top: 0; border-top: 0; }
 <main id="view" tabindex="-1"></main>
 <footer class="foot"><div class="wrap" id="foot"></div></footer>
 <aside class="peek" id="peek" aria-live="polite"></aside>
-<script id="meta" type="application/json">{"file":"BLOCK_LIBRARY_2026-12-02.json","version":"2026-12-02","pages":[],"repo":"https://github.com/ZeguanWu/qalglib","ref":"main","leanPath":"lean","site":"https://zeguanwu.github.io/qalglib/","ga":"G-CV78PKK8ZP","leanItems":["AA","AAEXACT","AATIGHT","AAUNK","ABHSP","ADAPTIVE","ADDERS","ADIABATIC","ADVGEN","ADVPOS","AE","AGGWSDP","AGGWTOMO","AMPTRANS","ANGLEERROR","APPROXERF","APPROXEXP","APPROXINV","APPROXMONO","APPROXREFL","APPROXSIGN","APPROXTAYLOR","AQFT","ARITH","BACKTRACK","BBHTAVG","BBQRAM","BBSTATEPREP","BEGRAM","BELINCOMB","BEPROD","BESPARSE","BHMTPHASE","BKDEPTH","BLOCKENC","BOUCHET","BOUNDEDSIM","BSSDP","CARLEMAN","CARLEMANLIN","CASQLSP","CAUCHY","CENTRALPATH","CHEBTRUNC","CIRCTOPATTERN","CIRCUIT","CKSCHEB","CKSFOURIER","CLIFFORDROUND","CLOCK","CLUSTER","CLUSTER2DUNIV","CLUSTERGATES","CLUSTERLAYOUT","CODEACCESS","COMPACTIFY","COMPORACLE","CONV","COUNT","CPTP","CROT","CTDTWALK","CTQWSEARCH","CZCNOTPAT","DENSITY","DFE","DFT","DIAMOND","DILATION","DISCADIAB","DLBMINEXACT","DLOG","DME","DMELOWER","DUHAMEL","DYSONSIM","DYSONTRUNC","EFFGAP","EIGFILTER","ELECWALK","ENTWIDTH","EWRANKWIDTH","EWUNBOUNDED","EXACTUNIV","FACTORRED","FEJERRIESZ","FIDELITY","FIXEDPOINT","FLAGGED","FLOW","FOURIER1X","FOURIERLOW","FPAA","FVDG","GADGETTHM","GAPPEDPE","GENTLEMEAS","GFEUSELESS","GFLOW","GLSSOLVER","GQSP","GR","GRAPHBASIS","GRAPHCERT","GRAPHSTATE","HADAMARDLEMMA","HADAMARDTEST","HAMSIM","HELSTROM","HHL","HUBBARDEND","HUBBARDGEN","HUBBARDMBQC","HYBRID","INTPIC","INTPICSIM","JACOBIANGER","JGADGET","JORDAN","JORDANGRAD","JORDANROT","JORDANWIGNER","JUNIV","KICKBACK","KITAEVCHAIN","KITAEVGEN","KITAEVMBQC","KITAEVPE","KODIST","KPTOMO","KROVIODE","LATTICEUNIV","LCHS","LCU2","LCUCW","LCUEXACT","LCUNONUNIT","LEARNGRAPH","LINDGIBBS","LKSPREP","LOCALCOMP","LOCC","LTQLSP","MARKOV","MATPOWER","MBU","MCGATE","MEANBOUNDED","MEANSUBG","MEDIAN","MEDMEANS","MINFIND","MMW","MNRSSEARCH","MODEXP","MPFSIM","MPFWELL","OAA","OAA2D","ODESOLVE","ODETAYLORLS","ONEBITTELE","OPENGRAPH","ORDERFIND","OUTCOME","PATCOMPOSE","PATTERN","PATTERNSEM","PAULI","PAULIYZ","PDEFDM","PDESPECTRAL","PHASEREFL","PINVSTATE","POLYMETHOD","PWGIBBS","QDETBAL","QDLBM","QDRIFT","QETU","QEVT","QFT","QFTADDER","QHDCONVEX","QHDGLOBAL","QLSFROMAPPROX","QLSP","QMETRO","QPE","QREJSAMP","QROM","QSP","QSPCHAR","QSPREAL","QSPSYM","QSVT","QSVTGIBBS","QUBITIZATION","QUBSIM","QUERYPOLY","QUNIONBOUND","RANDDEPHASE","RANKWIDTH","RIESZ","RMWEAK","ROAA","ROT2","SCHMIDTGRAPH","SCHROD","SHADOWS","SIGNALSHIFT","SK","SMOOTHHAM","SPANALG","SSOHAM","SSOLCU","SSOORACLE","SSOPATH","SSOQLSP","SSOSIM","SSOTIME","STABSIM","STABTOGRAPH","STANDARD","SVD","SVROBUST","SYMMPOLY","SZEGEDYDETECT","SZEGEDYSPEC","TAYLORGATES","TAYLORSIM","TELEPORT","TORDERED","TRACEDIST","TROTTER","TROTTERCOMM","TROTTERORDER","UHLMANN","UNCOMPUTE","UNIVRESOURCE","VREG","VTAAPORT","VTQLSA","WALKCHEB","ZZPATTERN"],"leanIndex":{"QCertBench.AA.statement":"QCertBench/AA/Main.lean#20","QCertBench.AAEXACT.Eq12Range":"QCertBench/AAEXACT/Statement.lean#320","QCertBench.AAEXACT.statement":"QCertBench/AAEXACT/Main.lean#18","QCertBench.AATIGHT.statement":"QCertBench/AATIGHT/Main.lean#104","QCertBench.AAUNK.statement":"QCertBench/AAUNK/Main.lean#86","QCertBench.AAUNK.statement2":"QCertBench/AAUNK/Lower.lean#240","QCertBench.AAUNK.theorem3Lower_proof":"QCertBench/AAUNK/Lower.lean#147","QCertBench.ABHSP.statement":"QCertBench/ABHSP/Main.lean#279","QCertBench.ADDERS.statement":"QCertBench/ADDERS/Main.lean#14","QCertBench.ADIABATIC":"QCertBench/ADIABATIC/","QCertBench.ADIABATIC.statement":"QCertBench/ADIABATIC/Main.lean#586","QCertBench.ADVGEN.statement":"QCertBench/ADVGEN/Main.lean#391","QCertBench.ADVPOS.statement":"QCertBench/ADVPOS/Main.lean#300","QCertBench.AE.statement":"QCertBench/AE/Main.lean#14","QCertBench.AGGWSDP.statement":"QCertBench/AGGWSDP/Main.lean#19","QCertBench.AGGWTOMO.statement":"QCertBench/AGGWTOMO/Main.lean#73","QCertBench.AMPTRANS.statement":"QCertBench/AMPTRANS/Main.lean#16","QCertBench.ANGLEERROR.statement":"QCertBench/ANGLEERROR/Main.lean#15","QCertBench.APPROXERF":"QCertBench/APPROXERF/","QCertBench.APPROXERF.statement":"QCertBench/APPROXERF/Main.lean#18","QCertBench.APPROXEXP":"QCertBench/APPROXEXP/","QCertBench.APPROXEXP.statement":"QCertBench/APPROXEXP/Main.lean#289","QCertBench.APPROXINV.statement":"QCertBench/APPROXINV/Main.lean#20","QCertBench.APPROXMONO":"QCertBench/APPROXMONO/","QCertBench.APPROXMONO.statement":"QCertBench/APPROXMONO/Main.lean#104","QCertBench.APPROXREFL.statement":"QCertBench/APPROXREFL/Main.lean#26","QCertBench.APPROXSIGN":"QCertBench/APPROXSIGN/","QCertBench.APPROXSIGN.lemma25":"QCertBench/APPROXSIGN/Gslw.lean#41","QCertBench.APPROXSIGN.lemma29":"QCertBench/APPROXSIGN/Gslw.lean#108","QCertBench.APPROXSIGN.statement":"QCertBench/APPROXSIGN/Main.lean#22","QCertBench.APPROXTAYLOR.statement":"QCertBench/APPROXTAYLOR/Main.lean#19","QCertBench.AQFT.Derived":"QCertBench/AQFT/Derived.lean#72","QCertBench.AQFT.derived":"QCertBench/AQFT/Main.lean#22","QCertBench.AQFT.statement":"QCertBench/AQFT/Main.lean#19","QCertBench.ARITH.statement":"QCertBench/ARITH/Main.lean#13","QCertBench.BACKTRACK.statement":"QCertBench/BACKTRACK/Main.lean#235","QCertBench.BBHTAVG.statement":"QCertBench/BBHTAVG/Main.lean#79","QCertBench.BBQRAM.statement":"QCertBench/BBQRAM/Main.lean#167","QCertBench.BBSTATEPREP.reflections_example":"QCertBench/BBSTATEPREP/Sanity.lean#153","QCertBench.BBSTATEPREP.statement":"QCertBench/BBSTATEPREP/Main.lean#17","QCertBench.BEGRAM.Lemma47":"QCertBench/BEGRAM/Statement.lean#28","QCertBench.BEGRAM.lemma47":"QCertBench/BEGRAM/Main.lean#35","QCertBench.BELINCOMB.lemma52":"QCertBench/BELINCOMB/Basic.lean#194","QCertBench.BELINCOMB.statement":"QCertBench/BELINCOMB/Main.lean#13","QCertBench.BEPROD.lemma53":"QCertBench/BEPROD/Basic.lean#227","QCertBench.BEPROD.statement":"QCertBench/BEPROD/Main.lean#14","QCertBench.BESPARSE.statement":"QCertBench/BESPARSE/Main.lean#358","QCertBench.BHMTPHASE.statement":"QCertBench/BHMTPHASE/Main.lean#15","QCertBench.BKDEPTH.statement":"QCertBench/BKDEPTH/Main.lean#17","QCertBench.BLOCKENC.Sanity":"QCertBench/BLOCKENC/Sanity.lean","QCertBench.BLOCKENC.normBound":"QCertBench/BLOCKENC/Basic.lean#100","QCertBench.BLOCKENC.statement":"QCertBench/BLOCKENC/Main.lean#14","QCertBench.BOUCHET.statement":"QCertBench/BOUCHET/Main.lean#16","QCertBench.BOUNDEDSIM.statement":"QCertBench/BOUNDEDSIM/Main.lean#15","QCertBench.BSSDP.statement":"QCertBench/BSSDP/Main.lean#21","QCertBench.CARLEMAN.statement":"QCertBench/CARLEMAN/Main.lean#19","QCertBench.CARLEMANLIN.statement":"QCertBench/CARLEMANLIN/Main.lean#25","QCertBench.CASQLSP.statement":"QCertBench/CASQLSP/Main.lean#76","QCertBench.CAUCHY.statement":"QCertBench/CAUCHY/Main.lean#339","QCertBench.CENTRALPATH.statement":"QCertBench/CENTRALPATH/Main.lean#15","QCertBench.CHEBTRUNC.statement":"QCertBench/CHEBTRUNC/Main.lean#12","QCertBench.CIRCTOPATTERN.statement":"QCertBench/CIRCTOPATTERN/Main.lean#22","QCertBench.CIRCUIT.statement":"QCertBench/CIRCUIT/Main.lean#18","QCertBench.CKSCHEB.statement":"QCertBench/CKSCHEB/Main.lean#17","QCertBench.CKSFOURIER.statement":"QCertBench/CKSFOURIER/Main.lean#18","QCertBench.CLIFFORDROUND.statement":"QCertBench/CLIFFORDROUND/Main.lean#25","QCertBench.CLOCK.statement":"QCertBench/CLOCK/Main.lean#14","QCertBench.CLUSTER.statement":"QCertBench/CLUSTER/Main.lean#26","QCertBench.CLUSTER2DUNIV.Sanity.appA_counterexample":"QCertBench/CLUSTER2DUNIV/Sanity.lean#229","QCertBench.CLUSTER2DUNIV.statement":"QCertBench/CLUSTER2DUNIV/Main.lean#13","QCertBench.CLUSTERGATES.statement":"QCertBench/CLUSTERGATES/Main.lean#23","QCertBench.CLUSTERLAYOUT.statement":"QCertBench/CLUSTERLAYOUT/Main.lean#16","QCertBench.CODEACCESS":"QCertBench/CODEACCESS/","QCertBench.COMPACTIFY.statement":"QCertBench/COMPACTIFY/Main.lean#22","QCertBench.COMPORACLE.statement":"QCertBench/COMPORACLE/Main.lean#56","QCertBench.CONV.CirculantDiagonal":"QCertBench/CONV/Statement.lean#71","QCertBench.CONV.Derived":"QCertBench/CONV/Statement.lean#91","QCertBench.CONV.derived":"QCertBench/CONV/Main.lean#139","QCertBench.CONV.statement":"QCertBench/CONV/Main.lean#70","QCertBench.COUNT.statement":"QCertBench/COUNT/Main.lean#15","QCertBench.CPTP.statement":"QCertBench/CPTP/Main.lean#17","QCertBench.CROT.statement":"QCertBench/CROT/Main.lean#14","QCertBench.CTDTWALK.statement":"QCertBench/CTDTWALK/Main.lean#24","QCertBench.CTDTWALK.theorem1":"QCertBench/CTDTWALK/Theorems.lean#23","QCertBench.CTDTWALK.theorem2":"QCertBench/CTDTWALK/Theorems.lean#28","QCertBench.CTQWSEARCH.statement":"QCertBench/CTQWSEARCH/Main.lean#15","QCertBench.CZCNOTPAT.statement":"QCertBench/CZCNOTPAT/Main.lean#24","QCertBench.DENSITY.Purification":"QCertBench/DENSITY/Statement.lean#128","QCertBench.DENSITY.Sanity.not_exists_isPurification_one":"QCertBench/DENSITY/Sanity.lean#111","QCertBench.DENSITY.statement":"QCertBench/DENSITY/Main.lean#15","QCertBench.DENSITY.sum_qubits_add":"QCertBench/DENSITY/Basic.lean#174","QCertBench.DFE.statement":"QCertBench/DFE/Main.lean#16","QCertBench.DFT.Sanity.zmod_dft_eq":"QCertBench/DFT/Sanity.lean#37","QCertBench.DFT.statement":"QCertBench/DFT/Main.lean#12","QCertBench.DFT.sum_star_root_pow_mul_root_pow":"QCertBench/DFT/Basic.lean#73","QCertBench.DIAMOND.statement":"QCertBench/DIAMOND/Main.lean#19","QCertBench.DILATION.dilation":"QCertBench/DILATION/Defs.lean#35","QCertBench.DISCADIAB.statement":"QCertBench/DISCADIAB/Main.lean#27","QCertBench.DLBMINEXACT.statement":"QCertBench/DLBMINEXACT/Main.lean#14","QCertBench.DLOG.statement":"QCertBench/DLOG/Main.lean#23","QCertBench.DME.statement":"QCertBench/DME/Main.lean#15","QCertBench.DMELOWER.statement":"QCertBench/DMELOWER/Main.lean#23","QCertBench.DUHAMEL.statement":"QCertBench/DUHAMEL/Main.lean#12","QCertBench.DYSONSIM.statement":"QCertBench/DYSONSIM/Main.lean#18","QCertBench.DYSONSIM.theorem3":"QCertBench/DYSONSIM/Main.lean#14","QCertBench.DYSONTRUNC.statement":"QCertBench/DYSONTRUNC/Main.lean#258","QCertBench.EFFGAP.display_false":"QCertBench/EFFGAP/Sanity.lean#206","QCertBench.EFFGAP.not_mon18_bound_of_neg":"QCertBench/EFFGAP/Sanity.lean#176","QCertBench.EFFGAP.statement":"QCertBench/EFFGAP/Main.lean#27","QCertBench.EIGFILTER.statement":"QCertBench/EIGFILTER/Main.lean#24","QCertBench.ELECWALK.statement":"QCertBench/ELECWALK/Main.lean#87","QCertBench.ENTWIDTH.statement":"QCertBench/ENTWIDTH/Main.lean#15","QCertBench.EWRANKWIDTH.statement":"QCertBench/EWRANKWIDTH/Main.lean#14","QCertBench.EWUNBOUNDED.statement":"QCertBench/EWUNBOUNDED/Main.lean#19","QCertBench.EXACTUNIV.statement":"QCertBench/EXACTUNIV/Main.lean#15","QCertBench.FACTORRED.statement":"QCertBench/FACTORRED/Main.lean#14","QCertBench.FEJERRIESZ.statement":"QCertBench/FEJERRIESZ/Main.lean#18","QCertBench.FIDELITY.statement":"QCertBench/FIDELITY/Main.lean#15","QCertBench.FIXEDPOINT.statement":"QCertBench/FIXEDPOINT/Main.lean#21","QCertBench.FLAGGED.GoldenThompson":"QCertBench/FLAGGED/GoldenThompson.lean#42","QCertBench.FLOW.statement":"QCertBench/FLOW/Main.lean#76","QCertBench.FOURIER1X.statement":"QCertBench/FOURIER1X/Main.lean#18","QCertBench.FOURIERLOW.band_iff":"QCertBench/FOURIERLOW/Sanity.lean#147","QCertBench.FOURIERLOW.statement":"QCertBench/FOURIERLOW/Main.lean#206","QCertBench.FPAA.statement":"QCertBench/FPAA/Main.lean#59","QCertBench.FPAA.trace_prodBelow":"QCertBench/FPAA/Trace.lean#177","QCertBench.FPAA.widthBound_proof":"QCertBench/FPAA/Cheb.lean#147","QCertBench.FVDG.mixed_example":"QCertBench/FVDG/Sanity.lean#122","QCertBench.FVDG.statement":"QCertBench/FVDG/Main.lean#121","QCertBench.FVDG.traceNorm_trB_le":"QCertBench/FVDG/Basic.lean#76","QCertBench.GADGETTHM.statement":"QCertBench/GADGETTHM/Main.lean#15","QCertBench.GAPPEDPE.statement":"QCertBench/GAPPEDPE/Main.lean#213","QCertBench.GENTLEMEAS.Sanity.remark_false":"QCertBench/GENTLEMEAS/Sanity.lean#121","QCertBench.GENTLEMEAS.statement":"QCertBench/GENTLEMEAS/Main.lean#16","QCertBench.GFEUSELESS.statement":"QCertBench/GFEUSELESS/Main.lean#54","QCertBench.GFLOW.statement":"QCertBench/GFLOW/Main.lean#80","QCertBench.GLSSOLVER.Defs":"QCertBench/GLSSOLVER/Defs.lean","QCertBench.GQSP.statement":"QCertBench/GQSP/Main.lean#37","QCertBench.GR.printed_f_negative":"QCertBench/GR/Sanity.lean#240","QCertBench.GR.rounded_half_one_not_exact":"QCertBench/GR/Sanity.lean#284","QCertBench.GR.statement":"QCertBench/GR/Main.lean#18","QCertBench.GRAPHBASIS.statement":"QCertBench/GRAPHBASIS/Main.lean#86","QCertBench.GRAPHCERT.statement":"QCertBench/GRAPHCERT/Main.lean#16","QCertBench.GRAPHSTATE.statement":"QCertBench/GRAPHSTATE/Main.lean#30","QCertBench.HADAMARDLEMMA.expansion":"QCertBench/HADAMARDLEMMA/Expansion.lean#61","QCertBench.HADAMARDLEMMA.statement":"QCertBench/HADAMARDLEMMA/Main.lean#45","QCertBench.HADAMARDTEST.statement":"QCertBench/HADAMARDTEST/Main.lean#15","QCertBench.HAMSIM.RowGivesColumn":"QCertBench/HAMSIM/Statement.lean#311","QCertBench.HAMSIM.statement":"QCertBench/HAMSIM/Main.lean#41","QCertBench.HELSTROM.statement":"QCertBench/HELSTROM/Main.lean#13","QCertBench.HHL.statement":"QCertBench/HHL/Main.lean#14","QCertBench.HUBBARDEND.statement":"QCertBench/HUBBARDEND/Main.lean#36","QCertBench.HUBBARDGEN.Statement":"QCertBench/HUBBARDGEN/Statement.lean#101","QCertBench.HUBBARDGEN.statement":"QCertBench/HUBBARDGEN/Main.lean#28","QCertBench.HUBBARDMBQC.statement":"QCertBench/HUBBARDMBQC/Main.lean#75","QCertBench.HYBRID.statement":"QCertBench/HYBRID/Main.lean#12","QCertBench.INTPIC.interactionU":"QCertBench/INTPIC/Statement.lean#60","QCertBench.INTPIC.statement":"QCertBench/INTPIC/Main.lean#15","QCertBench.INTPICSIM.statement":"QCertBench/INTPICSIM/Main.lean#12","QCertBench.JACOBIANGER.statement":"QCertBench/JACOBIANGER/Main.lean#17","QCertBench.JGADGET.Identities":"QCertBench/JGADGET/Identities.lean","QCertBench.JGADGET.statement":"QCertBench/JGADGET/Main.lean#50","QCertBench.JORDAN.statement":"QCertBench/JORDAN/Main.lean#21","QCertBench.JORDANGRAD.statement":"QCertBench/JORDANGRAD/Main.lean#18","QCertBench.JORDANROT.statement":"QCertBench/JORDANROT/Main.lean#22","QCertBench.JORDANWIGNER.statement":"QCertBench/JORDANWIGNER/Main.lean#22","QCertBench.JUNIV.Calc":"QCertBench/JUNIV/Calc.lean","QCertBench.JUNIV.statement":"QCertBench/JUNIV/Main.lean#12","QCertBench.KICKBACK.statement":"QCertBench/KICKBACK/Main.lean#13","QCertBench.KITAEVCHAIN.statement":"QCertBench/KITAEVCHAIN/Main.lean#21","QCertBench.KITAEVGEN.statement":"QCertBench/KITAEVGEN/Main.lean#16","QCertBench.KITAEVMBQC.statement":"QCertBench/KITAEVMBQC/Main.lean#15","QCertBench.KITAEVPE.statement":"QCertBench/KITAEVPE/Main.lean#153","QCertBench.KODIST.statement":"QCertBench/KODIST/Main.lean#16","QCertBench.KPTOMO.statement":"QCertBench/KPTOMO/Main.lean#241","QCertBench.KROVIODE.printed_false":"QCertBench/KROVIODE/Main.lean#26","QCertBench.KROVIODE.statement":"QCertBench/KROVIODE/Main.lean#22","QCertBench.LATTICEUNIV.statement":"QCertBench/LATTICEUNIV/Main.lean#15","QCertBench.LCHS.statement":"QCertBench/LCHS/Main.lean#13","QCertBench.LCU2.statement":"QCertBench/LCU2/Main.lean#13","QCertBench.LCUCW.statement":"QCertBench/LCUCW/Main.lean#23","QCertBench.LCUEXACT.Sanity.block_eq_of_agree":"QCertBench/LCUEXACT/Sanity.lean#146","QCertBench.LCUEXACT.statement":"QCertBench/LCUEXACT/Main.lean#15","QCertBench.LCUNONUNIT.statement":"QCertBench/LCUNONUNIT/Main.lean#29","QCertBench.LEARNGRAPH.statement":"QCertBench/LEARNGRAPH/Main.lean#18","QCertBench.LINDGIBBS.statement":"QCertBench/LINDGIBBS/Main.lean#20","QCertBench.LKSPREP.statement":"QCertBench/LKSPREP/Main.lean#17","QCertBench.LOCALCOMP.statement":"QCertBench/LOCALCOMP/Main.lean#47","QCertBench.LOCC.statement":"QCertBench/LOCC/Main.lean#22","QCertBench.LTQLSP.statement":"QCertBench/LTQLSP/Main.lean#73","QCertBench.MARKOV.contract":"QCertBench/MARKOV/Spectral.lean#367","QCertBench.MARKOV.statement":"QCertBench/MARKOV/Main.lean#18","QCertBench.MARKOV.statement2":"QCertBench/MARKOV/Main.lean#28","QCertBench.MATPOWER.statement":"QCertBench/MATPOWER/Main.lean#54","QCertBench.MBU.Main":"QCertBench/MBU/Main.lean","QCertBench.MBU.statement":"QCertBench/MBU/Main.lean#115","QCertBench.MCGATE.Statement":"QCertBench/MCGATE/Statement.lean#353","QCertBench.MCGATE.statement":"QCertBench/MCGATE/Main.lean#22","QCertBench.MEANBOUNDED.statement":"QCertBench/MEANBOUNDED/Main.lean#13","QCertBench.MEANSUBG.statement":"QCertBench/MEANSUBG/Main.lean#14","QCertBench.MEDIAN.statement":"QCertBench/MEDIAN/Main.lean#22","QCertBench.MEDMEANS.statement":"QCertBench/MEDMEANS/Main.lean#76","QCertBench.MINFIND.statement":"QCertBench/MINFIND/Main.lean#284","QCertBench.MMW.SDP.IsOracleOn":"QCertBench/MMW/Defs2.lean#37","QCertBench.MMW.statement":"QCertBench/MMW/Main.lean#18","QCertBench.MMW.statement2":"QCertBench/MMW/Main2.lean#19","QCertBench.MMW.statement3":"QCertBench/MMW/Main3.lean#22","QCertBench.MNRSSEARCH.Sanity.leak":"QCertBench/MNRSSEARCH/Sanity.lean#276","QCertBench.MNRSSEARCH.statement":"QCertBench/MNRSSEARCH/Main.lean#23","QCertBench.MODEXP.statement":"QCertBench/MODEXP/Main.lean#13","QCertBench.MPFSIM.statement":"QCertBench/MPFSIM/Main.lean#15","QCertBench.MPFWELL.abs_halfCoeff_le":"QCertBench/MPFWELL/Bounds.lean#146","QCertBench.MPFWELL.eq10":"QCertBench/MPFWELL/Bounds.lean#318","QCertBench.MPFWELL.statement":"QCertBench/MPFWELL/Main.lean#13","QCertBench.OAA.statement":"QCertBench/OAA/Main.lean#35","QCertBench.OAA2D.statement":"QCertBench/OAA2D/Main.lean#32","QCertBench.ODESOLVE.statement":"QCertBench/ODESOLVE/Main.lean#16","QCertBench.ODETAYLORLS.statement2":"QCertBench/ODETAYLORLS/Main.lean#27","QCertBench.ONEBITTELE":"QCertBench/ONEBITTELE/","QCertBench.ONEBITTELE.statement":"QCertBench/ONEBITTELE/Main.lean#14","QCertBench.OPENGRAPH.statement":"QCertBench/OPENGRAPH/Main.lean#32","QCertBench.ORDERFIND.statement":"QCertBench/ORDERFIND/Main.lean#36","QCertBench.OUTCOME.statement":"QCertBench/OUTCOME/Main.lean#14","QCertBench.PATCOMPOSE.statement":"QCertBench/PATCOMPOSE/Main.lean#14","QCertBench.PATTERN.statement":"QCertBench/PATTERN/Main.lean#30","QCertBench.PATTERN.statement2":"QCertBench/PATTERN/Main.lean#43","QCertBench.PATTERNSEM.statement":"QCertBench/PATTERNSEM/Main.lean#16","QCertBench.PAULI.avgOp_eq_ketbra":"QCertBench/PAULI/Stabilizer.lean#231","QCertBench.PAULI.exists_phase_not_circuit":"QCertBench/PAULI/Sanity.lean#299","QCertBench.PAULI.not_literal_generation":"QCertBench/PAULI/Sanity.lean#237","QCertBench.PAULI.statement":"QCertBench/PAULI/Main.lean#22","QCertBench.PAULIYZ.statement":"QCertBench/PAULIYZ/Main.lean#41","QCertBench.PDEFDM.statement":"QCertBench/PDEFDM/Main.lean#17","QCertBench.PDESPECTRAL.statement":"QCertBench/PDESPECTRAL/Main.lean#25","QCertBench.PHASEREFL.statement":"QCertBench/PHASEREFL/Main.lean#23","QCertBench.POLYMETHOD.statement":"QCertBench/POLYMETHOD/Main.lean#25","QCertBench.PWGIBBS.statement":"QCertBench/PWGIBBS/Main.lean#22","QCertBench.QDETBAL.statement":"QCertBench/QDETBAL/Main.lean#18","QCertBench.QDLBM.statement":"QCertBench/QDLBM/Main.lean#14","QCertBench.QDRIFT.Sanity.b13_equality_false":"QCertBench/QDRIFT/Sanity.lean#112","QCertBench.QDRIFT.statement":"QCertBench/QDRIFT/Main.lean#15","QCertBench.QETU.statement":"QCertBench/QETU/Main.lean#23","QCertBench.QEVT.printed_false":"QCertBench/QEVT/Sanity.lean#121","QCertBench.QEVT.statement":"QCertBench/QEVT/Main.lean#24","QCertBench.QFT.statement":"QCertBench/QFT/Main.lean#14","QCertBench.QFTADDER.statement":"QCertBench/QFTADDER/Main.lean#13","QCertBench.QHDCONVEX.lemma2":"QCertBench/QHDCONVEX/Lemmas.lean#94","QCertBench.QHDCONVEX.statement":"QCertBench/QHDCONVEX/Main.lean#33","QCertBench.QHDGLOBAL.statement":"QCertBench/QHDGLOBAL/Main.lean#14","QCertBench.QLSFROMAPPROX.statement":"QCertBench/QLSFROMAPPROX/Main.lean#18","QCertBench.QLSP.statement":"QCertBench/QLSP/Main.lean#18","QCertBench.QMETRO.statement":"QCertBench/QMETRO/Main.lean#19","QCertBench.QPE.statement":"QCertBench/QPE/Main.lean#14","QCertBench.QREJSAMP.statement":"QCertBench/QREJSAMP/Main.lean#22","QCertBench.QROM.statement":"QCertBench/QROM/Main.lean#522","QCertBench.QSP.statement":"QCertBench/QSP/Main.lean#50","QCertBench.QSPCHAR.statement":"QCertBench/QSPCHAR/Main.lean#12","QCertBench.QSPREAL.statement":"QCertBench/QSPREAL/Main.lean#14","QCertBench.QSPSYM.Defs":"QCertBench/QSPSYM/Defs.lean","QCertBench.QSPSYM.statement":"QCertBench/QSPSYM/Main.lean#14","QCertBench.QSPSYM.sym_exists":"QCertBench/QSPSYM/SymExists.lean#152","QCertBench.QSVT.statement":"QCertBench/QSVT/Main.lean#27","QCertBench.QSVTGIBBS.Sanity.printed_false":"QCertBench/QSVTGIBBS/Sanity.lean#448","QCertBench.QSVTGIBBS.statement":"QCertBench/QSVTGIBBS/Main.lean#22","QCertBench.QSVTGIBBS.statement2":"QCertBench/QSVTGIBBS/Main.lean#18","QCertBench.QUBITIZATION.statement":"QCertBench/QUBITIZATION/Main.lean#17","QCertBench.QUBSIM.statement":"QCertBench/QUBSIM/Main.lean#398","QCertBench.QUERYPOLY.statement":"QCertBench/QUERYPOLY/Main.lean#324","QCertBench.QUNIONBOUND.statement":"QCertBench/QUNIONBOUND/Main.lean#20","QCertBench.Query":"QCertBench/AA/Query.lean#49","QCertBench.RANDDEPHASE.statement":"QCertBench/RANDDEPHASE/Main.lean#13","QCertBench.RANKWIDTH.statement":"QCertBench/RANKWIDTH/Main.lean#14","QCertBench.RIESZ.statement":"QCertBench/RIESZ/Main.lean#273","QCertBench.RMWEAK.statement":"QCertBench/RMWEAK/Main.lean#192","QCertBench.ROAA.lemma14":"QCertBench/ROAA/Basic.lean#413","QCertBench.ROAA.statement":"QCertBench/ROAA/Main.lean#10","QCertBench.ROT2.statement":"QCertBench/ROT2/Main.lean#16","QCertBench.SCHMIDTGRAPH.statement":"QCertBench/SCHMIDTGRAPH/Main.lean#34","QCertBench.SCHROD.statement":"QCertBench/SCHROD/Main.lean#19","QCertBench.SHADOWS.statement":"QCertBench/SHADOWS/Main.lean#33","QCertBench.SIGNALSHIFT.statement":"QCertBench/SIGNALSHIFT/Main.lean#19","QCertBench.SK.statement":"QCertBench/SK/Main.lean#45","QCertBench.SMOOTHHAM.statement":"QCertBench/SMOOTHHAM/Main.lean#112","QCertBench.SPANALG.statement":"QCertBench/SPANALG/Main.lean#25","QCertBench.SSOHAM.Model":"QCertBench/SSOHAM/Model.lean","QCertBench.SSOHAM.statement":"QCertBench/SSOHAM/Main.lean#21","QCertBench.SSOLCU.statement":"QCertBench/SSOLCU/Main.lean#19","QCertBench.SSOORACLE.statement":"QCertBench/SSOORACLE/Main.lean#14","QCertBench.SSOORACLE.statementWalk":"QCertBench/SSOORACLE/MainWalk.lean#44","QCertBench.SSOPATH.statement":"QCertBench/SSOPATH/Main.lean#16","QCertBench.SSOQLSP.statement":"QCertBench/SSOQLSP/Main.lean#247","QCertBench.SSOQLSP.traceNorm_trA_le":"QCertBench/SSOQLSP/PartialTrace.lean#34","QCertBench.SSOSIM.Sanity.hyps_all":"QCertBench/SSOSIM/Sanity.lean#160","QCertBench.SSOSIM.statement":"QCertBench/SSOSIM/Main.lean#196","QCertBench.SSOTIME.statement":"QCertBench/SSOTIME/Main.lean#21","QCertBench.STABSIM.odd_rowsum_call":"QCertBench/STABSIM/Sanity.lean#310","QCertBench.STABSIM.proposition3":"QCertBench/STABSIM/Simulation.lean#217","QCertBench.STABSIM.rows_not_generate":"QCertBench/STABSIM/Sanity.lean#293","QCertBench.STABSIM.statement":"QCertBench/STABSIM/Main.lean#31","QCertBench.STABSIM.statement2":"QCertBench/STABSIM/Main.lean#26","QCertBench.STABTOGRAPH.statement":"QCertBench/STABTOGRAPH/Main.lean#14","QCertBench.STANDARD.statement":"QCertBench/STANDARD/Main.lean#27","QCertBench.SVD.statement":"QCertBench/SVD/Main.lean#16","QCertBench.SVROBUST.statement":"QCertBench/SVROBUST/Main.lean#21","QCertBench.SYMMPOLY.statement":"QCertBench/SYMMPOLY/Main.lean#40","QCertBench.SZEGEDYDETECT.statement":"QCertBench/SZEGEDYDETECT/Main.lean#215","QCertBench.SZEGEDYSPEC.statement":"QCertBench/SZEGEDYSPEC/Main.lean#46","QCertBench.TAYLORGATES":"QCertBench/TAYLORGATES/","QCertBench.TAYLORGATES.statement":"QCertBench/TAYLORGATES/Main.lean#30","QCertBench.TAYLORSIM.statement":"QCertBench/TAYLORSIM/Main.lean#12","QCertBench.TELEPORT.Outcomes":"QCertBench/TELEPORT/Statement.lean#103","QCertBench.TELEPORT.statement":"QCertBench/TELEPORT/Main.lean#139","QCertBench.TORDERED.Linear":"QCertBench/TORDERED/Linear.lean","QCertBench.TORDERED.statement":"QCertBench/TORDERED/Main.lean#13","QCertBench.TRACEDIST.statement":"QCertBench/TRACEDIST/Main.lean#15","QCertBench.TROTTER.statement":"QCertBench/TROTTER/Main.lean#16","QCertBench.TROTTERCOMM.statement":"QCertBench/TROTTERCOMM/Main.lean#24","QCertBench.TROTTERCOMM.statement2":"QCertBench/TROTTERCOMM/Main.lean#20","QCertBench.TROTTERORDER.statement":"QCertBench/TROTTERORDER/Main.lean#13","QCertBench.UHLMANN.rank_Q_needed":"QCertBench/UHLMANN/Sanity.lean#87","QCertBench.UHLMANN.statement":"QCertBench/UHLMANN/Main.lean#88","QCertBench.UNCOMPUTE.statement":"QCertBench/UNCOMPUTE/Main.lean#16","QCertBench.UNIVRESOURCE.Protocol":"QCertBench/UNIVRESOURCE/Model.lean#54","QCertBench.UNIVRESOURCE.statement":"QCertBench/UNIVRESOURCE/Main.lean#14","QCertBench.VREG.Sanity":"QCertBench/VREG/Sanity.lean","QCertBench.VREG.SiteProducts":"QCertBench/VREG/Statement.lean#74","QCertBench.VREG.statement":"QCertBench/VREG/Main.lean#20","QCertBench.VTAAPORT":"QCertBench/VTAAPORT/","QCertBench.VTAAPORT.statement":"QCertBench/VTAAPORT/Main.lean#401","QCertBench.VTAAPORT.statement2":"QCertBench/VTAAPORT/Main2.lean#251","QCertBench.VTAAPORT.statement3":"QCertBench/VTAAPORT/Main3.lean#18","QCertBench.VTQLSA.statement":"QCertBench/VTQLSA/Main.lean#13","QCertBench.WALKCHEB.blockForm_proof":"QCertBench/WALKCHEB/Chebyshev.lean#149","QCertBench.WALKCHEB.negativeDiagonal":"QCertBench/WALKCHEB/Main.lean#21","QCertBench.WALKCHEB.statement":"QCertBench/WALKCHEB/Main.lean#16","QCertBench.ZZPATTERN.statement":"QCertBench/ZZPATTERN/Main.lean#14","QCertBench/AA/Query.lean":"QCertBench/AA/Query.lean","QCertBench/ADDERS/Statement.lean":"QCertBench/ADDERS/Statement.lean","QCertBench/ADIABATIC/Statement.lean":"QCertBench/ADIABATIC/Statement.lean","QCertBench/ADVGEN/Model.lean":"QCertBench/ADVGEN/Model.lean","QCertBench/ADVPOS/Model.lean":"QCertBench/ADVPOS/Model.lean","QCertBench/AGGWTOMO/Model.lean":"QCertBench/AGGWTOMO/Model.lean","QCertBench/AGGWTOMO/Statement.lean":"QCertBench/AGGWTOMO/Statement.lean","QCertBench/ANGLEERROR/Model.lean":"QCertBench/ANGLEERROR/Model.lean","QCertBench/APPROXERF/Model.lean":"QCertBench/APPROXERF/Model.lean","QCertBench/APPROXEXP/Statement.lean":"QCertBench/APPROXEXP/Statement.lean","QCertBench/APPROXMONO/Statement.lean":"QCertBench/APPROXMONO/Statement.lean","QCertBench/AQFT/Defs.lean":"QCertBench/AQFT/Defs.lean","QCertBench/BBQRAM/Model.lean":"QCertBench/BBQRAM/Model.lean","QCertBench/BELINCOMB/Model.lean":"QCertBench/BELINCOMB/Model.lean","QCertBench/BEPROD/Model.lean":"QCertBench/BEPROD/Model.lean","QCertBench/BEPROD/Statement.lean":"QCertBench/BEPROD/Statement.lean","QCertBench/BESPARSE/Model.lean":"QCertBench/BESPARSE/Model.lean","QCertBench/BLOCKENC/Model.lean":"QCertBench/BLOCKENC/Model.lean","QCertBench/CASQLSP/Model.lean":"QCertBench/CASQLSP/Model.lean","QCertBench/CASQLSP/Statement.lean":"QCertBench/CASQLSP/Statement.lean","QCertBench/CIRCUIT/Model.lean":"QCertBench/CIRCUIT/Model.lean","QCertBench/CKSCHEB/Defs.lean":"QCertBench/CKSCHEB/Defs.lean","QCertBench/CLUSTER/Model.lean":"QCertBench/CLUSTER/Model.lean","QCertBench/CLUSTERGATES/Defs.lean":"QCertBench/CLUSTERGATES/Defs.lean","QCertBench/COMPACTIFY/Model.lean":"QCertBench/COMPACTIFY/Model.lean","QCertBench/CONV/Defs.lean":"QCertBench/CONV/Defs.lean","QCertBench/CPTP/Model.lean":"QCertBench/CPTP/Model.lean","QCertBench/CTQWSEARCH/Statement.lean":"QCertBench/CTQWSEARCH/Statement.lean","QCertBench/CZCNOTPAT/Model.lean":"QCertBench/CZCNOTPAT/Model.lean","QCertBench/DENSITY/Model.lean":"QCertBench/DENSITY/Model.lean","QCertBench/DFE/Defs.lean":"QCertBench/DFE/Defs.lean","QCertBench/DFT/Defs.lean":"QCertBench/DFT/Defs.lean","QCertBench/DIAMOND/Model.lean":"QCertBench/DIAMOND/Model.lean","QCertBench/DLOG/Defs.lean":"QCertBench/DLOG/Defs.lean","QCertBench/DYSONSIM/Statement.lean":"QCertBench/DYSONSIM/Statement.lean","QCertBench/DYSONTRUNC/Statement.lean":"QCertBench/DYSONTRUNC/Statement.lean","QCertBench/EFFGAP/Statement.lean":"QCertBench/EFFGAP/Statement.lean","QCertBench/ELECWALK/Statement.lean":"QCertBench/ELECWALK/Statement.lean","QCertBench/EWUNBOUNDED/Model.lean":"QCertBench/EWUNBOUNDED/Model.lean","QCertBench/EXACTUNIV/Model.lean":"QCertBench/EXACTUNIV/Model.lean","QCertBench/FIDELITY/Model.lean":"QCertBench/FIDELITY/Model.lean","QCertBench/FOURIER1X/Defs.lean":"QCertBench/FOURIER1X/Defs.lean","QCertBench/FOURIERLOW/Statement.lean":"QCertBench/FOURIERLOW/Statement.lean","QCertBench/FPAA/Statement.lean":"QCertBench/FPAA/Statement.lean","QCertBench/GAPPEDPE/Model.lean":"QCertBench/GAPPEDPE/Model.lean","QCertBench/GQSP/Statement.lean":"QCertBench/GQSP/Statement.lean","QCertBench/GRAPHBASIS/Model.lean":"QCertBench/GRAPHBASIS/Model.lean","QCertBench/GRAPHSTATE/Model.lean":"QCertBench/GRAPHSTATE/Model.lean","QCertBench/HADAMARDLEMMA/Statement.lean":"QCertBench/HADAMARDLEMMA/Statement.lean","QCertBench/HAMSIM/Sparse.lean":"QCertBench/HAMSIM/Sparse.lean","QCertBench/HELSTROM/Model.lean":"QCertBench/HELSTROM/Model.lean","QCertBench/HUBBARDGEN/Model.lean":"QCertBench/HUBBARDGEN/Model.lean","QCertBench/HUBBARDMBQC/Model.lean":"QCertBench/HUBBARDMBQC/Model.lean","QCertBench/INTPIC/Statement.lean":"QCertBench/INTPIC/Statement.lean","QCertBench/JACOBIANGER/Statement.lean":"QCertBench/JACOBIANGER/Statement.lean","QCertBench/JORDAN/Blocks.lean":"QCertBench/JORDAN/Blocks.lean","QCertBench/JORDAN/Statement.lean":"QCertBench/JORDAN/Statement.lean","QCertBench/JORDANROT/Statement.lean":"QCertBench/JORDANROT/Statement.lean","QCertBench/JORDANWIGNER/Model.lean":"QCertBench/JORDANWIGNER/Model.lean","QCertBench/KITAEVCHAIN/Framework.lean":"QCertBench/KITAEVCHAIN/Framework.lean","QCertBench/KITAEVGEN/Model.lean":"QCertBench/KITAEVGEN/Model.lean","QCertBench/KITAEVMBQC/Model.lean":"QCertBench/KITAEVMBQC/Model.lean","QCertBench/KITAEVPE/Defs.lean":"QCertBench/KITAEVPE/Defs.lean","QCertBench/KPTOMO/Model.lean":"QCertBench/KPTOMO/Model.lean","QCertBench/KPTOMO/Statement.lean":"QCertBench/KPTOMO/Statement.lean","QCertBench/KROVIODE/Defs.lean":"QCertBench/KROVIODE/Defs.lean","QCertBench/LCHS/Statement.lean":"QCertBench/LCHS/Statement.lean","QCertBench/LCU2/Defs.lean":"QCertBench/LCU2/Defs.lean","QCertBench/LCUCW/Defs.lean":"QCertBench/LCUCW/Defs.lean","QCertBench/LCUNONUNIT/Model.lean":"QCertBench/LCUNONUNIT/Model.lean","QCertBench/LEARNGRAPH/Defs.lean":"QCertBench/LEARNGRAPH/Defs.lean","QCertBench/LKSPREP/Statement.lean":"QCertBench/LKSPREP/Statement.lean","QCertBench/LOCALCOMP/Model.lean":"QCertBench/LOCALCOMP/Model.lean","QCertBench/LOCALCOMP/Statement.lean":"QCertBench/LOCALCOMP/Statement.lean","QCertBench/MARKOV/Statement.lean":"QCertBench/MARKOV/Statement.lean","QCertBench/MATPOWER/Model.lean":"QCertBench/MATPOWER/Model.lean","QCertBench/MBU/Statement.lean":"QCertBench/MBU/Statement.lean","QCertBench/MCGATE/Statement.lean":"QCertBench/MCGATE/Statement.lean","QCertBench/MEDIAN/Tail.lean":"QCertBench/MEDIAN/Tail.lean","QCertBench/MINFIND/Statement.lean":"QCertBench/MINFIND/Statement.lean","QCertBench/MODEXP/Statement.lean":"QCertBench/MODEXP/Statement.lean","QCertBench/OAA/Statement.lean":"QCertBench/OAA/Statement.lean","QCertBench/OAA2D/Statement.lean":"QCertBench/OAA2D/Statement.lean","QCertBench/ODESOLVE/Model.lean":"QCertBench/ODESOLVE/Model.lean","QCertBench/ONEBITTELE/Model.lean":"QCertBench/ONEBITTELE/Model.lean","QCertBench/OPENGRAPH/Model.lean":"QCertBench/OPENGRAPH/Model.lean","QCertBench/PATCOMPOSE/Model.lean":"QCertBench/PATCOMPOSE/Model.lean","QCertBench/PATTERN/Model.lean":"QCertBench/PATTERN/Model.lean","QCertBench/PATTERNSEM/Model.lean":"QCertBench/PATTERNSEM/Model.lean","QCertBench/PAULI/Model.lean":"QCertBench/PAULI/Model.lean","QCertBench/PAULIYZ/Defs.lean":"QCertBench/PAULIYZ/Defs.lean","QCertBench/PINVSTATE/Defs.lean":"QCertBench/PINVSTATE/Defs.lean","QCertBench/POLYMETHOD/Statement.lean":"QCertBench/POLYMETHOD/Statement.lean","QCertBench/QETU/Defs.lean":"QCertBench/QETU/Defs.lean","QCertBench/QEVT/Statement.lean":"QCertBench/QEVT/Statement.lean","QCertBench/QFT/Defs.lean":"QCertBench/QFT/Defs.lean","QCertBench/QFTADDER/Statement.lean":"QCertBench/QFTADDER/Statement.lean","QCertBench/QHDGLOBAL/Statement.lean":"QCertBench/QHDGLOBAL/Statement.lean","QCertBench/QLSFROMAPPROX/Defs.lean":"QCertBench/QLSFROMAPPROX/Defs.lean","QCertBench/QLSP/Model.lean":"QCertBench/QLSP/Model.lean","QCertBench/QLSP/StatePrep.lean":"QCertBench/QLSP/StatePrep.lean","QCertBench/QREJSAMP/Defs.lean":"QCertBench/QREJSAMP/Defs.lean","QCertBench/QROM/Statement.lean":"QCertBench/QROM/Statement.lean","QCertBench/QSPSYM/Defs.lean":"QCertBench/QSPSYM/Defs.lean","QCertBench/QUBITIZATION/Model.lean":"QCertBench/QUBITIZATION/Model.lean","QCertBench/QUERYPOLY/Model.lean":"QCertBench/QUERYPOLY/Model.lean","QCertBench/QUERYPOLY/Statement.lean":"QCertBench/QUERYPOLY/Statement.lean","QCertBench/QUNIONBOUND/Statement.lean":"QCertBench/QUNIONBOUND/Statement.lean","QCertBench/RANDDEPHASE/Statement.lean":"QCertBench/RANDDEPHASE/Statement.lean","QCertBench/SCHMIDTGRAPH/Defs.lean":"QCertBench/SCHMIDTGRAPH/Defs.lean","QCertBench/SCHROD/Defs.lean":"QCertBench/SCHROD/Defs.lean","QCertBench/SHADOWS/Statement.lean":"QCertBench/SHADOWS/Statement.lean","QCertBench/SIGNALSHIFT/Defs.lean":"QCertBench/SIGNALSHIFT/Defs.lean","QCertBench/SK/Defs.lean":"QCertBench/SK/Defs.lean","QCertBench/SPANALG/Defs.lean":"QCertBench/SPANALG/Defs.lean","QCertBench/SSOHAM/Model.lean":"QCertBench/SSOHAM/Model.lean","QCertBench/SSOHAM/Statement.lean":"QCertBench/SSOHAM/Statement.lean","QCertBench/SSOLCU/Statement.lean":"QCertBench/SSOLCU/Statement.lean","QCertBench/SSOORACLE/StatementWalk.lean":"QCertBench/SSOORACLE/StatementWalk.lean","QCertBench/STABTOGRAPH/Model.lean":"QCertBench/STABTOGRAPH/Model.lean","QCertBench/SVD/Model.lean":"QCertBench/SVD/Model.lean","QCertBench/SZEGEDYDETECT/Statement.lean":"QCertBench/SZEGEDYDETECT/Statement.lean","QCertBench/SZEGEDYSPEC/Statement.lean":"QCertBench/SZEGEDYSPEC/Statement.lean","QCertBench/TAYLORSIM/Statement.lean":"QCertBench/TAYLORSIM/Statement.lean","QCertBench/TELEPORT/Model.lean":"QCertBench/TELEPORT/Model.lean","QCertBench/TELEPORT/Statement.lean":"QCertBench/TELEPORT/Statement.lean","QCertBench/TRACEDIST/Model.lean":"QCertBench/TRACEDIST/Model.lean","QCertBench/TROTTER/Statement.lean":"QCertBench/TROTTER/Statement.lean","QCertBench/UNIVRESOURCE/Model.lean":"QCertBench/UNIVRESOURCE/Model.lean","QCertBench/VREG/Model.lean":"QCertBench/VREG/Model.lean","QCertBench/VTAAPORT/Statement.lean":"QCertBench/VTAAPORT/Statement.lean","QCertBench/VTQLSA/Model.lean":"QCertBench/VTQLSA/Model.lean","QCertBench/WALKCHEB/Model.lean":"QCertBench/WALKCHEB/Model.lean","QCertBench/ZZPATTERN/Model.lean":"QCertBench/ZZPATTERN/Model.lean"}}</script>
+<script id="meta" type="application/json">{"file":"BLOCK_LIBRARY_2026-12-02-2.json","version":"2026-12-02-2","pages":[],"repo":"https://github.com/ZeguanWu/qalglib","ref":"main","leanPath":"lean","site":"https://zeguanwu.github.io/qalglib/","ga":"G-CV78PKK8ZP","leanItems":["AA","AAEXACT","AATIGHT","AAUNK","ABHSP","ADAPTIVE","ADDERS","ADIABATIC","ADVGEN","ADVPOS","AE","AGGWSDP","AGGWTOMO","AMPTRANS","ANGLEERROR","APPROXERF","APPROXEXP","APPROXINV","APPROXMONO","APPROXREFL","APPROXSIGN","APPROXTAYLOR","AQFT","ARITH","BACKTRACK","BBHTAVG","BBQRAM","BBSTATEPREP","BEGRAM","BELINCOMB","BEPROD","BESPARSE","BHMTPHASE","BKDEPTH","BLOCKENC","BOUCHET","BOUNDEDSIM","BSSDP","CARLEMAN","CARLEMANLIN","CASQLSP","CAUCHY","CENTRALPATH","CHEBTRUNC","CIRCTOPATTERN","CIRCUIT","CKSCHEB","CKSFOURIER","CLIFFORDROUND","CLOCK","CLUSTER","CLUSTER2DUNIV","CLUSTERGATES","CLUSTERLAYOUT","CODEACCESS","COMPACTIFY","COMPORACLE","CONV","COUNT","CPTP","CROT","CTDTWALK","CTQWSEARCH","CZCNOTPAT","DENSITY","DFE","DFT","DIAMOND","DILATION","DISCADIAB","DLBMINEXACT","DLOG","DME","DMELOWER","DUHAMEL","DYSONSIM","DYSONTRUNC","EFFGAP","EIGFILTER","ELECWALK","ENTWIDTH","EWRANKWIDTH","EWUNBOUNDED","EXACTUNIV","FACTORRED","FEJERRIESZ","FIDELITY","FIXEDPOINT","FLAGGED","FLOW","FOURIER1X","FOURIERLOW","FPAA","FVDG","GADGETTHM","GAPPEDPE","GENTLEMEAS","GFEUSELESS","GFLOW","GLSSOLVER","GQSP","GR","GRAPHBASIS","GRAPHCERT","GRAPHSTATE","HADAMARDLEMMA","HADAMARDTEST","HAMSIM","HELSTROM","HHL","HUBBARDEND","HUBBARDGEN","HUBBARDMBQC","HYBRID","INTPIC","INTPICSIM","JACOBIANGER","JGADGET","JORDAN","JORDANGRAD","JORDANROT","JORDANWIGNER","JUNIV","KICKBACK","KITAEVCHAIN","KITAEVGEN","KITAEVMBQC","KITAEVPE","KODIST","KPTOMO","KROVIODE","LATTICEUNIV","LCHS","LCU2","LCUCW","LCUEXACT","LCUNONUNIT","LEARNGRAPH","LINDGIBBS","LKSPREP","LOCALCOMP","LOCC","LTQLSP","MARKOV","MATPOWER","MBU","MCGATE","MEANBOUNDED","MEANSUBG","MEDIAN","MEDMEANS","MINFIND","MMW","MNRSSEARCH","MODEXP","MPFSIM","MPFWELL","OAA","OAA2D","ODESOLVE","ODETAYLORLS","ONEBITTELE","OPENGRAPH","ORDERFIND","OUTCOME","PATCOMPOSE","PATTERN","PATTERNSEM","PAULI","PAULIYZ","PDEFDM","PDESPECTRAL","PHASEREFL","PINVSTATE","POLYMETHOD","PWGIBBS","QDETBAL","QDLBM","QDRIFT","QETU","QEVT","QFT","QFTADDER","QHDCONVEX","QHDGLOBAL","QLSFROMAPPROX","QLSP","QMETRO","QPE","QREJSAMP","QROM","QSP","QSPCHAR","QSPREAL","QSPSYM","QSVT","QSVTGIBBS","QUBITIZATION","QUBSIM","QUERYPOLY","QUNIONBOUND","RANDDEPHASE","RANKWIDTH","RIESZ","RMWEAK","ROAA","ROT2","SCHMIDTGRAPH","SCHROD","SHADOWS","SIGNALSHIFT","SK","SMOOTHHAM","SPANALG","SSOHAM","SSOLCU","SSOORACLE","SSOPATH","SSOQLSP","SSOSIM","SSOTIME","STABSIM","STABTOGRAPH","STANDARD","SVD","SVROBUST","SYMMPOLY","SZEGEDYDETECT","SZEGEDYSPEC","TAYLORGATES","TAYLORSIM","TELEPORT","TORDERED","TRACEDIST","TROTTER","TROTTERCOMM","TROTTERORDER","UHLMANN","UNCOMPUTE","UNIVRESOURCE","VREG","VTAAPORT","VTQLSA","WALKCHEB","ZZPATTERN"],"leanIndex":{"QCertBench.AA.statement":"QCertBench/AA/Main.lean#20","QCertBench.AAEXACT.Eq12Range":"QCertBench/AAEXACT/Statement.lean#320","QCertBench.AAEXACT.statement":"QCertBench/AAEXACT/Main.lean#18","QCertBench.AATIGHT.statement":"QCertBench/AATIGHT/Main.lean#104","QCertBench.AAUNK.statement":"QCertBench/AAUNK/Main.lean#86","QCertBench.AAUNK.statement2":"QCertBench/AAUNK/Lower.lean#240","QCertBench.AAUNK.theorem3Lower_proof":"QCertBench/AAUNK/Lower.lean#147","QCertBench.ABHSP.statement":"QCertBench/ABHSP/Main.lean#279","QCertBench.ADDERS.statement":"QCertBench/ADDERS/Main.lean#14","QCertBench.ADIABATIC":"QCertBench/ADIABATIC/","QCertBench.ADIABATIC.statement":"QCertBench/ADIABATIC/Main.lean#586","QCertBench.ADVGEN.statement":"QCertBench/ADVGEN/Main.lean#391","QCertBench.ADVPOS.statement":"QCertBench/ADVPOS/Main.lean#300","QCertBench.AE.statement":"QCertBench/AE/Main.lean#14","QCertBench.AGGWSDP.statement":"QCertBench/AGGWSDP/Main.lean#19","QCertBench.AGGWTOMO.statement":"QCertBench/AGGWTOMO/Main.lean#73","QCertBench.AMPTRANS.statement":"QCertBench/AMPTRANS/Main.lean#16","QCertBench.ANGLEERROR.statement":"QCertBench/ANGLEERROR/Main.lean#15","QCertBench.APPROXERF":"QCertBench/APPROXERF/","QCertBench.APPROXERF.statement":"QCertBench/APPROXERF/Main.lean#18","QCertBench.APPROXEXP":"QCertBench/APPROXEXP/","QCertBench.APPROXEXP.statement":"QCertBench/APPROXEXP/Main.lean#289","QCertBench.APPROXINV.statement":"QCertBench/APPROXINV/Main.lean#20","QCertBench.APPROXMONO":"QCertBench/APPROXMONO/","QCertBench.APPROXMONO.statement":"QCertBench/APPROXMONO/Main.lean#104","QCertBench.APPROXREFL.statement":"QCertBench/APPROXREFL/Main.lean#26","QCertBench.APPROXSIGN":"QCertBench/APPROXSIGN/","QCertBench.APPROXSIGN.lemma25":"QCertBench/APPROXSIGN/Gslw.lean#41","QCertBench.APPROXSIGN.lemma29":"QCertBench/APPROXSIGN/Gslw.lean#108","QCertBench.APPROXSIGN.statement":"QCertBench/APPROXSIGN/Main.lean#22","QCertBench.APPROXTAYLOR.statement":"QCertBench/APPROXTAYLOR/Main.lean#19","QCertBench.AQFT.Derived":"QCertBench/AQFT/Derived.lean#72","QCertBench.AQFT.derived":"QCertBench/AQFT/Main.lean#22","QCertBench.AQFT.statement":"QCertBench/AQFT/Main.lean#19","QCertBench.ARITH.statement":"QCertBench/ARITH/Main.lean#13","QCertBench.BACKTRACK.statement":"QCertBench/BACKTRACK/Main.lean#235","QCertBench.BBHTAVG.statement":"QCertBench/BBHTAVG/Main.lean#79","QCertBench.BBQRAM.statement":"QCertBench/BBQRAM/Main.lean#167","QCertBench.BBSTATEPREP.reflections_example":"QCertBench/BBSTATEPREP/Sanity.lean#153","QCertBench.BBSTATEPREP.statement":"QCertBench/BBSTATEPREP/Main.lean#17","QCertBench.BEGRAM.Lemma47":"QCertBench/BEGRAM/Statement.lean#28","QCertBench.BEGRAM.lemma47":"QCertBench/BEGRAM/Main.lean#35","QCertBench.BELINCOMB.lemma52":"QCertBench/BELINCOMB/Basic.lean#194","QCertBench.BELINCOMB.statement":"QCertBench/BELINCOMB/Main.lean#13","QCertBench.BEPROD.lemma53":"QCertBench/BEPROD/Basic.lean#227","QCertBench.BEPROD.statement":"QCertBench/BEPROD/Main.lean#14","QCertBench.BESPARSE.statement":"QCertBench/BESPARSE/Main.lean#358","QCertBench.BHMTPHASE.statement":"QCertBench/BHMTPHASE/Main.lean#15","QCertBench.BKDEPTH.statement":"QCertBench/BKDEPTH/Main.lean#17","QCertBench.BLOCKENC.Sanity":"QCertBench/BLOCKENC/Sanity.lean","QCertBench.BLOCKENC.normBound":"QCertBench/BLOCKENC/Basic.lean#100","QCertBench.BLOCKENC.statement":"QCertBench/BLOCKENC/Main.lean#14","QCertBench.BOUCHET.statement":"QCertBench/BOUCHET/Main.lean#16","QCertBench.BOUNDEDSIM.statement":"QCertBench/BOUNDEDSIM/Main.lean#15","QCertBench.BSSDP.statement":"QCertBench/BSSDP/Main.lean#21","QCertBench.CARLEMAN.statement":"QCertBench/CARLEMAN/Main.lean#19","QCertBench.CARLEMANLIN.statement":"QCertBench/CARLEMANLIN/Main.lean#25","QCertBench.CASQLSP.statement":"QCertBench/CASQLSP/Main.lean#76","QCertBench.CAUCHY.statement":"QCertBench/CAUCHY/Main.lean#339","QCertBench.CENTRALPATH.statement":"QCertBench/CENTRALPATH/Main.lean#15","QCertBench.CHEBTRUNC.statement":"QCertBench/CHEBTRUNC/Main.lean#12","QCertBench.CIRCTOPATTERN.statement":"QCertBench/CIRCTOPATTERN/Main.lean#22","QCertBench.CIRCUIT.statement":"QCertBench/CIRCUIT/Main.lean#18","QCertBench.CKSCHEB.statement":"QCertBench/CKSCHEB/Main.lean#17","QCertBench.CKSFOURIER.statement":"QCertBench/CKSFOURIER/Main.lean#18","QCertBench.CLIFFORDROUND.statement":"QCertBench/CLIFFORDROUND/Main.lean#25","QCertBench.CLOCK.statement":"QCertBench/CLOCK/Main.lean#14","QCertBench.CLUSTER.statement":"QCertBench/CLUSTER/Main.lean#26","QCertBench.CLUSTER2DUNIV.Sanity.appA_counterexample":"QCertBench/CLUSTER2DUNIV/Sanity.lean#229","QCertBench.CLUSTER2DUNIV.statement":"QCertBench/CLUSTER2DUNIV/Main.lean#13","QCertBench.CLUSTERGATES.statement":"QCertBench/CLUSTERGATES/Main.lean#23","QCertBench.CLUSTERLAYOUT.statement":"QCertBench/CLUSTERLAYOUT/Main.lean#16","QCertBench.CODEACCESS":"QCertBench/CODEACCESS/","QCertBench.COMPACTIFY.statement":"QCertBench/COMPACTIFY/Main.lean#22","QCertBench.COMPORACLE.statement":"QCertBench/COMPORACLE/Main.lean#56","QCertBench.CONV.CirculantDiagonal":"QCertBench/CONV/Statement.lean#71","QCertBench.CONV.Derived":"QCertBench/CONV/Statement.lean#91","QCertBench.CONV.derived":"QCertBench/CONV/Main.lean#139","QCertBench.CONV.statement":"QCertBench/CONV/Main.lean#70","QCertBench.COUNT.statement":"QCertBench/COUNT/Main.lean#15","QCertBench.CPTP.statement":"QCertBench/CPTP/Main.lean#17","QCertBench.CROT.statement":"QCertBench/CROT/Main.lean#14","QCertBench.CTDTWALK.statement":"QCertBench/CTDTWALK/Main.lean#24","QCertBench.CTDTWALK.theorem1":"QCertBench/CTDTWALK/Theorems.lean#23","QCertBench.CTDTWALK.theorem2":"QCertBench/CTDTWALK/Theorems.lean#28","QCertBench.CTQWSEARCH.statement":"QCertBench/CTQWSEARCH/Main.lean#15","QCertBench.CZCNOTPAT.statement":"QCertBench/CZCNOTPAT/Main.lean#24","QCertBench.DENSITY.Purification":"QCertBench/DENSITY/Statement.lean#128","QCertBench.DENSITY.Sanity.not_exists_isPurification_one":"QCertBench/DENSITY/Sanity.lean#111","QCertBench.DENSITY.statement":"QCertBench/DENSITY/Main.lean#15","QCertBench.DENSITY.sum_qubits_add":"QCertBench/DENSITY/Basic.lean#174","QCertBench.DFE.statement":"QCertBench/DFE/Main.lean#16","QCertBench.DFT.Sanity.zmod_dft_eq":"QCertBench/DFT/Sanity.lean#37","QCertBench.DFT.statement":"QCertBench/DFT/Main.lean#12","QCertBench.DFT.sum_star_root_pow_mul_root_pow":"QCertBench/DFT/Basic.lean#73","QCertBench.DIAMOND.statement":"QCertBench/DIAMOND/Main.lean#19","QCertBench.DILATION.dilation":"QCertBench/DILATION/Defs.lean#35","QCertBench.DISCADIAB.statement":"QCertBench/DISCADIAB/Main.lean#27","QCertBench.DLBMINEXACT.statement":"QCertBench/DLBMINEXACT/Main.lean#14","QCertBench.DLOG.statement":"QCertBench/DLOG/Main.lean#23","QCertBench.DME.statement":"QCertBench/DME/Main.lean#15","QCertBench.DMELOWER.statement":"QCertBench/DMELOWER/Main.lean#23","QCertBench.DUHAMEL.statement":"QCertBench/DUHAMEL/Main.lean#12","QCertBench.DYSONSIM.statement":"QCertBench/DYSONSIM/Main.lean#18","QCertBench.DYSONSIM.theorem3":"QCertBench/DYSONSIM/Main.lean#14","QCertBench.DYSONTRUNC.statement":"QCertBench/DYSONTRUNC/Main.lean#258","QCertBench.EFFGAP.display_false":"QCertBench/EFFGAP/Sanity.lean#206","QCertBench.EFFGAP.not_mon18_bound_of_neg":"QCertBench/EFFGAP/Sanity.lean#176","QCertBench.EFFGAP.statement":"QCertBench/EFFGAP/Main.lean#27","QCertBench.EIGFILTER.statement":"QCertBench/EIGFILTER/Main.lean#24","QCertBench.ELECWALK.statement":"QCertBench/ELECWALK/Main.lean#87","QCertBench.ENTWIDTH.statement":"QCertBench/ENTWIDTH/Main.lean#15","QCertBench.EWRANKWIDTH.statement":"QCertBench/EWRANKWIDTH/Main.lean#14","QCertBench.EWUNBOUNDED.statement":"QCertBench/EWUNBOUNDED/Main.lean#19","QCertBench.EXACTUNIV.statement":"QCertBench/EXACTUNIV/Main.lean#15","QCertBench.FACTORRED.statement":"QCertBench/FACTORRED/Main.lean#14","QCertBench.FEJERRIESZ.statement":"QCertBench/FEJERRIESZ/Main.lean#18","QCertBench.FIDELITY.statement":"QCertBench/FIDELITY/Main.lean#15","QCertBench.FIXEDPOINT.statement":"QCertBench/FIXEDPOINT/Main.lean#21","QCertBench.FLAGGED.GoldenThompson":"QCertBench/FLAGGED/GoldenThompson.lean#42","QCertBench.FLOW.statement":"QCertBench/FLOW/Main.lean#76","QCertBench.FOURIER1X.statement":"QCertBench/FOURIER1X/Main.lean#18","QCertBench.FOURIERLOW.band_iff":"QCertBench/FOURIERLOW/Sanity.lean#147","QCertBench.FOURIERLOW.statement":"QCertBench/FOURIERLOW/Main.lean#206","QCertBench.FPAA.statement":"QCertBench/FPAA/Main.lean#59","QCertBench.FPAA.trace_prodBelow":"QCertBench/FPAA/Trace.lean#177","QCertBench.FPAA.widthBound_proof":"QCertBench/FPAA/Cheb.lean#147","QCertBench.FVDG.mixed_example":"QCertBench/FVDG/Sanity.lean#122","QCertBench.FVDG.statement":"QCertBench/FVDG/Main.lean#121","QCertBench.FVDG.traceNorm_trB_le":"QCertBench/FVDG/Basic.lean#76","QCertBench.GADGETTHM.statement":"QCertBench/GADGETTHM/Main.lean#15","QCertBench.GAPPEDPE.statement":"QCertBench/GAPPEDPE/Main.lean#213","QCertBench.GENTLEMEAS.Sanity.remark_false":"QCertBench/GENTLEMEAS/Sanity.lean#121","QCertBench.GENTLEMEAS.statement":"QCertBench/GENTLEMEAS/Main.lean#16","QCertBench.GFEUSELESS.statement":"QCertBench/GFEUSELESS/Main.lean#54","QCertBench.GFLOW.statement":"QCertBench/GFLOW/Main.lean#80","QCertBench.GLSSOLVER.Defs":"QCertBench/GLSSOLVER/Defs.lean","QCertBench.GQSP.statement":"QCertBench/GQSP/Main.lean#37","QCertBench.GR.printed_f_negative":"QCertBench/GR/Sanity.lean#240","QCertBench.GR.rounded_half_one_not_exact":"QCertBench/GR/Sanity.lean#284","QCertBench.GR.statement":"QCertBench/GR/Main.lean#18","QCertBench.GRAPHBASIS.statement":"QCertBench/GRAPHBASIS/Main.lean#86","QCertBench.GRAPHCERT.statement":"QCertBench/GRAPHCERT/Main.lean#16","QCertBench.GRAPHSTATE.statement":"QCertBench/GRAPHSTATE/Main.lean#30","QCertBench.HADAMARDLEMMA.expansion":"QCertBench/HADAMARDLEMMA/Expansion.lean#61","QCertBench.HADAMARDLEMMA.statement":"QCertBench/HADAMARDLEMMA/Main.lean#45","QCertBench.HADAMARDTEST.statement":"QCertBench/HADAMARDTEST/Main.lean#15","QCertBench.HAMSIM.RowGivesColumn":"QCertBench/HAMSIM/Statement.lean#311","QCertBench.HAMSIM.statement":"QCertBench/HAMSIM/Main.lean#41","QCertBench.HELSTROM.statement":"QCertBench/HELSTROM/Main.lean#13","QCertBench.HHL.statement":"QCertBench/HHL/Main.lean#14","QCertBench.HUBBARDEND.statement":"QCertBench/HUBBARDEND/Main.lean#36","QCertBench.HUBBARDGEN.Statement":"QCertBench/HUBBARDGEN/Statement.lean#101","QCertBench.HUBBARDGEN.statement":"QCertBench/HUBBARDGEN/Main.lean#28","QCertBench.HUBBARDMBQC.statement":"QCertBench/HUBBARDMBQC/Main.lean#75","QCertBench.HYBRID.statement":"QCertBench/HYBRID/Main.lean#12","QCertBench.INTPIC.interactionU":"QCertBench/INTPIC/Statement.lean#60","QCertBench.INTPIC.statement":"QCertBench/INTPIC/Main.lean#15","QCertBench.INTPICSIM.statement":"QCertBench/INTPICSIM/Main.lean#12","QCertBench.JACOBIANGER.statement":"QCertBench/JACOBIANGER/Main.lean#17","QCertBench.JGADGET.Identities":"QCertBench/JGADGET/Identities.lean","QCertBench.JGADGET.statement":"QCertBench/JGADGET/Main.lean#50","QCertBench.JORDAN.statement":"QCertBench/JORDAN/Main.lean#21","QCertBench.JORDANGRAD.statement":"QCertBench/JORDANGRAD/Main.lean#18","QCertBench.JORDANROT.statement":"QCertBench/JORDANROT/Main.lean#22","QCertBench.JORDANWIGNER.statement":"QCertBench/JORDANWIGNER/Main.lean#22","QCertBench.JUNIV.Calc":"QCertBench/JUNIV/Calc.lean","QCertBench.JUNIV.statement":"QCertBench/JUNIV/Main.lean#12","QCertBench.KICKBACK.statement":"QCertBench/KICKBACK/Main.lean#13","QCertBench.KITAEVCHAIN.statement":"QCertBench/KITAEVCHAIN/Main.lean#21","QCertBench.KITAEVGEN.statement":"QCertBench/KITAEVGEN/Main.lean#16","QCertBench.KITAEVMBQC.statement":"QCertBench/KITAEVMBQC/Main.lean#15","QCertBench.KITAEVPE.statement":"QCertBench/KITAEVPE/Main.lean#153","QCertBench.KODIST.statement":"QCertBench/KODIST/Main.lean#16","QCertBench.KPTOMO.statement":"QCertBench/KPTOMO/Main.lean#241","QCertBench.KROVIODE.printed_false":"QCertBench/KROVIODE/Main.lean#26","QCertBench.KROVIODE.statement":"QCertBench/KROVIODE/Main.lean#22","QCertBench.LATTICEUNIV.statement":"QCertBench/LATTICEUNIV/Main.lean#15","QCertBench.LCHS.statement":"QCertBench/LCHS/Main.lean#13","QCertBench.LCU2.statement":"QCertBench/LCU2/Main.lean#13","QCertBench.LCUCW.statement":"QCertBench/LCUCW/Main.lean#23","QCertBench.LCUEXACT.Sanity.block_eq_of_agree":"QCertBench/LCUEXACT/Sanity.lean#146","QCertBench.LCUEXACT.statement":"QCertBench/LCUEXACT/Main.lean#15","QCertBench.LCUNONUNIT.statement":"QCertBench/LCUNONUNIT/Main.lean#29","QCertBench.LEARNGRAPH.statement":"QCertBench/LEARNGRAPH/Main.lean#18","QCertBench.LINDGIBBS.statement":"QCertBench/LINDGIBBS/Main.lean#20","QCertBench.LKSPREP.statement":"QCertBench/LKSPREP/Main.lean#17","QCertBench.LOCALCOMP.statement":"QCertBench/LOCALCOMP/Main.lean#47","QCertBench.LOCC.statement":"QCertBench/LOCC/Main.lean#22","QCertBench.LTQLSP.statement":"QCertBench/LTQLSP/Main.lean#73","QCertBench.MARKOV.contract":"QCertBench/MARKOV/Spectral.lean#367","QCertBench.MARKOV.statement":"QCertBench/MARKOV/Main.lean#18","QCertBench.MARKOV.statement2":"QCertBench/MARKOV/Main.lean#28","QCertBench.MATPOWER.statement":"QCertBench/MATPOWER/Main.lean#54","QCertBench.MBU.Main":"QCertBench/MBU/Main.lean","QCertBench.MBU.statement":"QCertBench/MBU/Main.lean#115","QCertBench.MCGATE.Statement":"QCertBench/MCGATE/Statement.lean#353","QCertBench.MCGATE.statement":"QCertBench/MCGATE/Main.lean#22","QCertBench.MEANBOUNDED.statement":"QCertBench/MEANBOUNDED/Main.lean#13","QCertBench.MEANSUBG.statement":"QCertBench/MEANSUBG/Main.lean#14","QCertBench.MEDIAN.statement":"QCertBench/MEDIAN/Main.lean#22","QCertBench.MEDMEANS.statement":"QCertBench/MEDMEANS/Main.lean#76","QCertBench.MINFIND.statement":"QCertBench/MINFIND/Main.lean#284","QCertBench.MMW.SDP.IsOracleOn":"QCertBench/MMW/Defs2.lean#37","QCertBench.MMW.statement":"QCertBench/MMW/Main.lean#18","QCertBench.MMW.statement2":"QCertBench/MMW/Main2.lean#19","QCertBench.MMW.statement3":"QCertBench/MMW/Main3.lean#22","QCertBench.MNRSSEARCH.Sanity.leak":"QCertBench/MNRSSEARCH/Sanity.lean#276","QCertBench.MNRSSEARCH.statement":"QCertBench/MNRSSEARCH/Main.lean#23","QCertBench.MODEXP.statement":"QCertBench/MODEXP/Main.lean#13","QCertBench.MPFSIM.statement":"QCertBench/MPFSIM/Main.lean#15","QCertBench.MPFWELL.abs_halfCoeff_le":"QCertBench/MPFWELL/Bounds.lean#146","QCertBench.MPFWELL.eq10":"QCertBench/MPFWELL/Bounds.lean#318","QCertBench.MPFWELL.statement":"QCertBench/MPFWELL/Main.lean#13","QCertBench.OAA.statement":"QCertBench/OAA/Main.lean#35","QCertBench.OAA2D.statement":"QCertBench/OAA2D/Main.lean#32","QCertBench.ODESOLVE.statement":"QCertBench/ODESOLVE/Main.lean#16","QCertBench.ODETAYLORLS.statement2":"QCertBench/ODETAYLORLS/Main.lean#27","QCertBench.ONEBITTELE":"QCertBench/ONEBITTELE/","QCertBench.ONEBITTELE.statement":"QCertBench/ONEBITTELE/Main.lean#14","QCertBench.OPENGRAPH.statement":"QCertBench/OPENGRAPH/Main.lean#32","QCertBench.ORDERFIND.statement":"QCertBench/ORDERFIND/Main.lean#36","QCertBench.OUTCOME.statement":"QCertBench/OUTCOME/Main.lean#14","QCertBench.PATCOMPOSE.statement":"QCertBench/PATCOMPOSE/Main.lean#14","QCertBench.PATTERN.statement":"QCertBench/PATTERN/Main.lean#30","QCertBench.PATTERN.statement2":"QCertBench/PATTERN/Main.lean#43","QCertBench.PATTERNSEM.statement":"QCertBench/PATTERNSEM/Main.lean#16","QCertBench.PAULI.avgOp_eq_ketbra":"QCertBench/PAULI/Stabilizer.lean#231","QCertBench.PAULI.exists_phase_not_circuit":"QCertBench/PAULI/Sanity.lean#299","QCertBench.PAULI.not_literal_generation":"QCertBench/PAULI/Sanity.lean#237","QCertBench.PAULI.statement":"QCertBench/PAULI/Main.lean#22","QCertBench.PAULIYZ.statement":"QCertBench/PAULIYZ/Main.lean#41","QCertBench.PDEFDM.statement":"QCertBench/PDEFDM/Main.lean#17","QCertBench.PDESPECTRAL.statement":"QCertBench/PDESPECTRAL/Main.lean#25","QCertBench.PHASEREFL.statement":"QCertBench/PHASEREFL/Main.lean#23","QCertBench.POLYMETHOD.statement":"QCertBench/POLYMETHOD/Main.lean#25","QCertBench.PWGIBBS.statement":"QCertBench/PWGIBBS/Main.lean#22","QCertBench.QDETBAL.statement":"QCertBench/QDETBAL/Main.lean#18","QCertBench.QDLBM.statement":"QCertBench/QDLBM/Main.lean#14","QCertBench.QDRIFT.Sanity.b13_equality_false":"QCertBench/QDRIFT/Sanity.lean#112","QCertBench.QDRIFT.statement":"QCertBench/QDRIFT/Main.lean#15","QCertBench.QETU.statement":"QCertBench/QETU/Main.lean#23","QCertBench.QEVT.printed_false":"QCertBench/QEVT/Sanity.lean#121","QCertBench.QEVT.statement":"QCertBench/QEVT/Main.lean#24","QCertBench.QFT.statement":"QCertBench/QFT/Main.lean#14","QCertBench.QFTADDER.statement":"QCertBench/QFTADDER/Main.lean#13","QCertBench.QHDCONVEX.lemma2":"QCertBench/QHDCONVEX/Lemmas.lean#94","QCertBench.QHDCONVEX.statement":"QCertBench/QHDCONVEX/Main.lean#33","QCertBench.QHDGLOBAL.statement":"QCertBench/QHDGLOBAL/Main.lean#14","QCertBench.QLSFROMAPPROX.statement":"QCertBench/QLSFROMAPPROX/Main.lean#18","QCertBench.QLSP.statement":"QCertBench/QLSP/Main.lean#18","QCertBench.QMETRO.statement":"QCertBench/QMETRO/Main.lean#19","QCertBench.QPE.statement":"QCertBench/QPE/Main.lean#14","QCertBench.QREJSAMP.statement":"QCertBench/QREJSAMP/Main.lean#22","QCertBench.QROM.statement":"QCertBench/QROM/Main.lean#522","QCertBench.QSP.statement":"QCertBench/QSP/Main.lean#50","QCertBench.QSPCHAR.statement":"QCertBench/QSPCHAR/Main.lean#12","QCertBench.QSPREAL.statement":"QCertBench/QSPREAL/Main.lean#14","QCertBench.QSPSYM.Defs":"QCertBench/QSPSYM/Defs.lean","QCertBench.QSPSYM.statement":"QCertBench/QSPSYM/Main.lean#14","QCertBench.QSPSYM.sym_exists":"QCertBench/QSPSYM/SymExists.lean#152","QCertBench.QSVT.statement":"QCertBench/QSVT/Main.lean#27","QCertBench.QSVTGIBBS.Sanity.printed_false":"QCertBench/QSVTGIBBS/Sanity.lean#448","QCertBench.QSVTGIBBS.statement":"QCertBench/QSVTGIBBS/Main.lean#22","QCertBench.QSVTGIBBS.statement2":"QCertBench/QSVTGIBBS/Main.lean#18","QCertBench.QUBITIZATION.statement":"QCertBench/QUBITIZATION/Main.lean#17","QCertBench.QUBSIM.statement":"QCertBench/QUBSIM/Main.lean#398","QCertBench.QUERYPOLY.statement":"QCertBench/QUERYPOLY/Main.lean#324","QCertBench.QUNIONBOUND.statement":"QCertBench/QUNIONBOUND/Main.lean#20","QCertBench.Query":"QCertBench/AA/Query.lean#49","QCertBench.RANDDEPHASE.statement":"QCertBench/RANDDEPHASE/Main.lean#13","QCertBench.RANKWIDTH.statement":"QCertBench/RANKWIDTH/Main.lean#14","QCertBench.RIESZ.statement":"QCertBench/RIESZ/Main.lean#273","QCertBench.RMWEAK.statement":"QCertBench/RMWEAK/Main.lean#192","QCertBench.ROAA.lemma14":"QCertBench/ROAA/Basic.lean#413","QCertBench.ROAA.statement":"QCertBench/ROAA/Main.lean#10","QCertBench.ROT2.statement":"QCertBench/ROT2/Main.lean#16","QCertBench.SCHMIDTGRAPH.statement":"QCertBench/SCHMIDTGRAPH/Main.lean#34","QCertBench.SCHROD.statement":"QCertBench/SCHROD/Main.lean#19","QCertBench.SHADOWS.statement":"QCertBench/SHADOWS/Main.lean#33","QCertBench.SIGNALSHIFT.statement":"QCertBench/SIGNALSHIFT/Main.lean#19","QCertBench.SK.statement":"QCertBench/SK/Main.lean#45","QCertBench.SMOOTHHAM.statement":"QCertBench/SMOOTHHAM/Main.lean#112","QCertBench.SPANALG.statement":"QCertBench/SPANALG/Main.lean#25","QCertBench.SSOHAM.Model":"QCertBench/SSOHAM/Model.lean","QCertBench.SSOHAM.statement":"QCertBench/SSOHAM/Main.lean#21","QCertBench.SSOLCU.statement":"QCertBench/SSOLCU/Main.lean#19","QCertBench.SSOORACLE.statement":"QCertBench/SSOORACLE/Main.lean#14","QCertBench.SSOORACLE.statementWalk":"QCertBench/SSOORACLE/MainWalk.lean#44","QCertBench.SSOPATH.statement":"QCertBench/SSOPATH/Main.lean#16","QCertBench.SSOQLSP.statement":"QCertBench/SSOQLSP/Main.lean#247","QCertBench.SSOQLSP.traceNorm_trA_le":"QCertBench/SSOQLSP/PartialTrace.lean#34","QCertBench.SSOSIM.Sanity.hyps_all":"QCertBench/SSOSIM/Sanity.lean#160","QCertBench.SSOSIM.statement":"QCertBench/SSOSIM/Main.lean#196","QCertBench.SSOTIME.statement":"QCertBench/SSOTIME/Main.lean#21","QCertBench.STABSIM.odd_rowsum_call":"QCertBench/STABSIM/Sanity.lean#310","QCertBench.STABSIM.proposition3":"QCertBench/STABSIM/Simulation.lean#217","QCertBench.STABSIM.rows_not_generate":"QCertBench/STABSIM/Sanity.lean#293","QCertBench.STABSIM.statement":"QCertBench/STABSIM/Main.lean#31","QCertBench.STABSIM.statement2":"QCertBench/STABSIM/Main.lean#26","QCertBench.STABTOGRAPH.statement":"QCertBench/STABTOGRAPH/Main.lean#14","QCertBench.STANDARD.statement":"QCertBench/STANDARD/Main.lean#27","QCertBench.SVD.statement":"QCertBench/SVD/Main.lean#16","QCertBench.SVROBUST.statement":"QCertBench/SVROBUST/Main.lean#21","QCertBench.SYMMPOLY.statement":"QCertBench/SYMMPOLY/Main.lean#40","QCertBench.SZEGEDYDETECT.statement":"QCertBench/SZEGEDYDETECT/Main.lean#215","QCertBench.SZEGEDYSPEC.statement":"QCertBench/SZEGEDYSPEC/Main.lean#46","QCertBench.TAYLORGATES":"QCertBench/TAYLORGATES/","QCertBench.TAYLORGATES.statement":"QCertBench/TAYLORGATES/Main.lean#30","QCertBench.TAYLORSIM.statement":"QCertBench/TAYLORSIM/Main.lean#12","QCertBench.TELEPORT.Outcomes":"QCertBench/TELEPORT/Statement.lean#103","QCertBench.TELEPORT.statement":"QCertBench/TELEPORT/Main.lean#139","QCertBench.TORDERED.Linear":"QCertBench/TORDERED/Linear.lean","QCertBench.TORDERED.statement":"QCertBench/TORDERED/Main.lean#13","QCertBench.TRACEDIST.statement":"QCertBench/TRACEDIST/Main.lean#15","QCertBench.TROTTER.statement":"QCertBench/TROTTER/Main.lean#16","QCertBench.TROTTERCOMM.statement":"QCertBench/TROTTERCOMM/Main.lean#24","QCertBench.TROTTERCOMM.statement2":"QCertBench/TROTTERCOMM/Main.lean#20","QCertBench.TROTTERORDER.statement":"QCertBench/TROTTERORDER/Main.lean#13","QCertBench.UHLMANN.rank_Q_needed":"QCertBench/UHLMANN/Sanity.lean#87","QCertBench.UHLMANN.statement":"QCertBench/UHLMANN/Main.lean#88","QCertBench.UNCOMPUTE.statement":"QCertBench/UNCOMPUTE/Main.lean#16","QCertBench.UNIVRESOURCE.Protocol":"QCertBench/UNIVRESOURCE/Model.lean#54","QCertBench.UNIVRESOURCE.statement":"QCertBench/UNIVRESOURCE/Main.lean#14","QCertBench.VREG.Sanity":"QCertBench/VREG/Sanity.lean","QCertBench.VREG.SiteProducts":"QCertBench/VREG/Statement.lean#74","QCertBench.VREG.statement":"QCertBench/VREG/Main.lean#20","QCertBench.VTAAPORT":"QCertBench/VTAAPORT/","QCertBench.VTAAPORT.statement":"QCertBench/VTAAPORT/Main.lean#401","QCertBench.VTAAPORT.statement2":"QCertBench/VTAAPORT/Main2.lean#251","QCertBench.VTAAPORT.statement3":"QCertBench/VTAAPORT/Main3.lean#18","QCertBench.VTQLSA.statement":"QCertBench/VTQLSA/Main.lean#13","QCertBench.WALKCHEB.blockForm_proof":"QCertBench/WALKCHEB/Chebyshev.lean#149","QCertBench.WALKCHEB.negativeDiagonal":"QCertBench/WALKCHEB/Main.lean#21","QCertBench.WALKCHEB.statement":"QCertBench/WALKCHEB/Main.lean#16","QCertBench.ZZPATTERN.statement":"QCertBench/ZZPATTERN/Main.lean#14","QCertBench/AA/Query.lean":"QCertBench/AA/Query.lean","QCertBench/ADDERS/Statement.lean":"QCertBench/ADDERS/Statement.lean","QCertBench/ADIABATIC/Statement.lean":"QCertBench/ADIABATIC/Statement.lean","QCertBench/ADVGEN/Model.lean":"QCertBench/ADVGEN/Model.lean","QCertBench/ADVPOS/Model.lean":"QCertBench/ADVPOS/Model.lean","QCertBench/AGGWTOMO/Model.lean":"QCertBench/AGGWTOMO/Model.lean","QCertBench/AGGWTOMO/Statement.lean":"QCertBench/AGGWTOMO/Statement.lean","QCertBench/ANGLEERROR/Model.lean":"QCertBench/ANGLEERROR/Model.lean","QCertBench/APPROXERF/Model.lean":"QCertBench/APPROXERF/Model.lean","QCertBench/APPROXEXP/Statement.lean":"QCertBench/APPROXEXP/Statement.lean","QCertBench/APPROXMONO/Statement.lean":"QCertBench/APPROXMONO/Statement.lean","QCertBench/AQFT/Defs.lean":"QCertBench/AQFT/Defs.lean","QCertBench/BBQRAM/Model.lean":"QCertBench/BBQRAM/Model.lean","QCertBench/BELINCOMB/Model.lean":"QCertBench/BELINCOMB/Model.lean","QCertBench/BEPROD/Model.lean":"QCertBench/BEPROD/Model.lean","QCertBench/BEPROD/Statement.lean":"QCertBench/BEPROD/Statement.lean","QCertBench/BESPARSE/Model.lean":"QCertBench/BESPARSE/Model.lean","QCertBench/BLOCKENC/Model.lean":"QCertBench/BLOCKENC/Model.lean","QCertBench/CASQLSP/Model.lean":"QCertBench/CASQLSP/Model.lean","QCertBench/CASQLSP/Statement.lean":"QCertBench/CASQLSP/Statement.lean","QCertBench/CIRCUIT/Model.lean":"QCertBench/CIRCUIT/Model.lean","QCertBench/CKSCHEB/Defs.lean":"QCertBench/CKSCHEB/Defs.lean","QCertBench/CLUSTER/Model.lean":"QCertBench/CLUSTER/Model.lean","QCertBench/CLUSTERGATES/Defs.lean":"QCertBench/CLUSTERGATES/Defs.lean","QCertBench/COMPACTIFY/Model.lean":"QCertBench/COMPACTIFY/Model.lean","QCertBench/CONV/Defs.lean":"QCertBench/CONV/Defs.lean","QCertBench/CPTP/Model.lean":"QCertBench/CPTP/Model.lean","QCertBench/CTQWSEARCH/Statement.lean":"QCertBench/CTQWSEARCH/Statement.lean","QCertBench/CZCNOTPAT/Model.lean":"QCertBench/CZCNOTPAT/Model.lean","QCertBench/DENSITY/Model.lean":"QCertBench/DENSITY/Model.lean","QCertBench/DFE/Defs.lean":"QCertBench/DFE/Defs.lean","QCertBench/DFT/Defs.lean":"QCertBench/DFT/Defs.lean","QCertBench/DIAMOND/Model.lean":"QCertBench/DIAMOND/Model.lean","QCertBench/DLOG/Defs.lean":"QCertBench/DLOG/Defs.lean","QCertBench/DYSONSIM/Statement.lean":"QCertBench/DYSONSIM/Statement.lean","QCertBench/DYSONTRUNC/Statement.lean":"QCertBench/DYSONTRUNC/Statement.lean","QCertBench/EFFGAP/Statement.lean":"QCertBench/EFFGAP/Statement.lean","QCertBench/ELECWALK/Statement.lean":"QCertBench/ELECWALK/Statement.lean","QCertBench/EWUNBOUNDED/Model.lean":"QCertBench/EWUNBOUNDED/Model.lean","QCertBench/EXACTUNIV/Model.lean":"QCertBench/EXACTUNIV/Model.lean","QCertBench/FIDELITY/Model.lean":"QCertBench/FIDELITY/Model.lean","QCertBench/FOURIER1X/Defs.lean":"QCertBench/FOURIER1X/Defs.lean","QCertBench/FOURIERLOW/Statement.lean":"QCertBench/FOURIERLOW/Statement.lean","QCertBench/FPAA/Statement.lean":"QCertBench/FPAA/Statement.lean","QCertBench/GAPPEDPE/Model.lean":"QCertBench/GAPPEDPE/Model.lean","QCertBench/GQSP/Statement.lean":"QCertBench/GQSP/Statement.lean","QCertBench/GRAPHBASIS/Model.lean":"QCertBench/GRAPHBASIS/Model.lean","QCertBench/GRAPHSTATE/Model.lean":"QCertBench/GRAPHSTATE/Model.lean","QCertBench/HADAMARDLEMMA/Statement.lean":"QCertBench/HADAMARDLEMMA/Statement.lean","QCertBench/HAMSIM/Sparse.lean":"QCertBench/HAMSIM/Sparse.lean","QCertBench/HELSTROM/Model.lean":"QCertBench/HELSTROM/Model.lean","QCertBench/HUBBARDGEN/Model.lean":"QCertBench/HUBBARDGEN/Model.lean","QCertBench/HUBBARDMBQC/Model.lean":"QCertBench/HUBBARDMBQC/Model.lean","QCertBench/INTPIC/Statement.lean":"QCertBench/INTPIC/Statement.lean","QCertBench/JACOBIANGER/Statement.lean":"QCertBench/JACOBIANGER/Statement.lean","QCertBench/JORDAN/Blocks.lean":"QCertBench/JORDAN/Blocks.lean","QCertBench/JORDAN/Statement.lean":"QCertBench/JORDAN/Statement.lean","QCertBench/JORDANROT/Statement.lean":"QCertBench/JORDANROT/Statement.lean","QCertBench/JORDANWIGNER/Model.lean":"QCertBench/JORDANWIGNER/Model.lean","QCertBench/KITAEVCHAIN/Framework.lean":"QCertBench/KITAEVCHAIN/Framework.lean","QCertBench/KITAEVGEN/Model.lean":"QCertBench/KITAEVGEN/Model.lean","QCertBench/KITAEVMBQC/Model.lean":"QCertBench/KITAEVMBQC/Model.lean","QCertBench/KITAEVPE/Defs.lean":"QCertBench/KITAEVPE/Defs.lean","QCertBench/KPTOMO/Model.lean":"QCertBench/KPTOMO/Model.lean","QCertBench/KPTOMO/Statement.lean":"QCertBench/KPTOMO/Statement.lean","QCertBench/KROVIODE/Defs.lean":"QCertBench/KROVIODE/Defs.lean","QCertBench/LCHS/Statement.lean":"QCertBench/LCHS/Statement.lean","QCertBench/LCU2/Defs.lean":"QCertBench/LCU2/Defs.lean","QCertBench/LCUCW/Defs.lean":"QCertBench/LCUCW/Defs.lean","QCertBench/LCUNONUNIT/Model.lean":"QCertBench/LCUNONUNIT/Model.lean","QCertBench/LEARNGRAPH/Defs.lean":"QCertBench/LEARNGRAPH/Defs.lean","QCertBench/LKSPREP/Statement.lean":"QCertBench/LKSPREP/Statement.lean","QCertBench/LOCALCOMP/Model.lean":"QCertBench/LOCALCOMP/Model.lean","QCertBench/LOCALCOMP/Statement.lean":"QCertBench/LOCALCOMP/Statement.lean","QCertBench/MARKOV/Statement.lean":"QCertBench/MARKOV/Statement.lean","QCertBench/MATPOWER/Model.lean":"QCertBench/MATPOWER/Model.lean","QCertBench/MBU/Statement.lean":"QCertBench/MBU/Statement.lean","QCertBench/MCGATE/Statement.lean":"QCertBench/MCGATE/Statement.lean","QCertBench/MEDIAN/Tail.lean":"QCertBench/MEDIAN/Tail.lean","QCertBench/MINFIND/Statement.lean":"QCertBench/MINFIND/Statement.lean","QCertBench/MODEXP/Statement.lean":"QCertBench/MODEXP/Statement.lean","QCertBench/OAA/Statement.lean":"QCertBench/OAA/Statement.lean","QCertBench/OAA2D/Statement.lean":"QCertBench/OAA2D/Statement.lean","QCertBench/ODESOLVE/Model.lean":"QCertBench/ODESOLVE/Model.lean","QCertBench/ONEBITTELE/Model.lean":"QCertBench/ONEBITTELE/Model.lean","QCertBench/OPENGRAPH/Model.lean":"QCertBench/OPENGRAPH/Model.lean","QCertBench/PATCOMPOSE/Model.lean":"QCertBench/PATCOMPOSE/Model.lean","QCertBench/PATTERN/Model.lean":"QCertBench/PATTERN/Model.lean","QCertBench/PATTERNSEM/Model.lean":"QCertBench/PATTERNSEM/Model.lean","QCertBench/PAULI/Model.lean":"QCertBench/PAULI/Model.lean","QCertBench/PAULIYZ/Defs.lean":"QCertBench/PAULIYZ/Defs.lean","QCertBench/PINVSTATE/Defs.lean":"QCertBench/PINVSTATE/Defs.lean","QCertBench/POLYMETHOD/Statement.lean":"QCertBench/POLYMETHOD/Statement.lean","QCertBench/QETU/Defs.lean":"QCertBench/QETU/Defs.lean","QCertBench/QEVT/Statement.lean":"QCertBench/QEVT/Statement.lean","QCertBench/QFT/Defs.lean":"QCertBench/QFT/Defs.lean","QCertBench/QFTADDER/Statement.lean":"QCertBench/QFTADDER/Statement.lean","QCertBench/QHDGLOBAL/Statement.lean":"QCertBench/QHDGLOBAL/Statement.lean","QCertBench/QLSFROMAPPROX/Defs.lean":"QCertBench/QLSFROMAPPROX/Defs.lean","QCertBench/QLSP/Model.lean":"QCertBench/QLSP/Model.lean","QCertBench/QLSP/StatePrep.lean":"QCertBench/QLSP/StatePrep.lean","QCertBench/QREJSAMP/Defs.lean":"QCertBench/QREJSAMP/Defs.lean","QCertBench/QROM/Statement.lean":"QCertBench/QROM/Statement.lean","QCertBench/QSPSYM/Defs.lean":"QCertBench/QSPSYM/Defs.lean","QCertBench/QUBITIZATION/Model.lean":"QCertBench/QUBITIZATION/Model.lean","QCertBench/QUERYPOLY/Model.lean":"QCertBench/QUERYPOLY/Model.lean","QCertBench/QUERYPOLY/Statement.lean":"QCertBench/QUERYPOLY/Statement.lean","QCertBench/QUNIONBOUND/Statement.lean":"QCertBench/QUNIONBOUND/Statement.lean","QCertBench/RANDDEPHASE/Statement.lean":"QCertBench/RANDDEPHASE/Statement.lean","QCertBench/SCHMIDTGRAPH/Defs.lean":"QCertBench/SCHMIDTGRAPH/Defs.lean","QCertBench/SCHROD/Defs.lean":"QCertBench/SCHROD/Defs.lean","QCertBench/SHADOWS/Statement.lean":"QCertBench/SHADOWS/Statement.lean","QCertBench/SIGNALSHIFT/Defs.lean":"QCertBench/SIGNALSHIFT/Defs.lean","QCertBench/SK/Defs.lean":"QCertBench/SK/Defs.lean","QCertBench/SPANALG/Defs.lean":"QCertBench/SPANALG/Defs.lean","QCertBench/SSOHAM/Model.lean":"QCertBench/SSOHAM/Model.lean","QCertBench/SSOHAM/Statement.lean":"QCertBench/SSOHAM/Statement.lean","QCertBench/SSOLCU/Statement.lean":"QCertBench/SSOLCU/Statement.lean","QCertBench/SSOORACLE/StatementWalk.lean":"QCertBench/SSOORACLE/StatementWalk.lean","QCertBench/STABTOGRAPH/Model.lean":"QCertBench/STABTOGRAPH/Model.lean","QCertBench/SVD/Model.lean":"QCertBench/SVD/Model.lean","QCertBench/SZEGEDYDETECT/Statement.lean":"QCertBench/SZEGEDYDETECT/Statement.lean","QCertBench/SZEGEDYSPEC/Statement.lean":"QCertBench/SZEGEDYSPEC/Statement.lean","QCertBench/TAYLORSIM/Statement.lean":"QCertBench/TAYLORSIM/Statement.lean","QCertBench/TELEPORT/Model.lean":"QCertBench/TELEPORT/Model.lean","QCertBench/TELEPORT/Statement.lean":"QCertBench/TELEPORT/Statement.lean","QCertBench/TRACEDIST/Model.lean":"QCertBench/TRACEDIST/Model.lean","QCertBench/TROTTER/Statement.lean":"QCertBench/TROTTER/Statement.lean","QCertBench/UNIVRESOURCE/Model.lean":"QCertBench/UNIVRESOURCE/Model.lean","QCertBench/VREG/Model.lean":"QCertBench/VREG/Model.lean","QCertBench/VTAAPORT/Statement.lean":"QCertBench/VTAAPORT/Statement.lean","QCertBench/VTQLSA/Model.lean":"QCertBench/VTQLSA/Model.lean","QCertBench/WALKCHEB/Model.lean":"QCertBench/WALKCHEB/Model.lean","QCertBench/ZZPATTERN/Model.lean":"QCertBench/ZZPATTERN/Model.lean"}}</script>
 <script id="data" type="application/json">{
  "assembly" : {
   "AA" : {
@@ -15057,7 +15069,7 @@ body[data-route="graph"] .foot .wrap { margin-top: 0; border-top: 0; }
     "en" : "variable time amplitude amplification",
     "zh" : "可变时间振幅放大"
    },
-   "cat" : "alg",
+   "cat" : "amp",
    "cov" : {
     "L" : [
      "no",
@@ -16122,7 +16134,7 @@ body[data-route="graph"] .foot .wrap { margin-top: 0; border-top: 0; }
    "target" : "SHOR"
   },
   {
-   "cat" : "alg",
+   "cat" : "four",
    "cov" : {
     "L" : [
      "part",
@@ -19329,7 +19341,7 @@ body[data-route="graph"] .foot .wrap { margin-top: 0; border-top: 0; }
    }
   },
   {
-   "cat" : "alg",
+   "cat" : "de",
    "cov" : {
     "L" : [
      "no",
@@ -19374,7 +19386,7 @@ body[data-route="graph"] .foot .wrap { margin-top: 0; border-top: 0; }
    "target" : "ODE"
   },
   {
-   "cat" : "alg",
+   "cat" : "de",
    "cov" : {
     "L" : [
      "no",
@@ -19599,7 +19611,7 @@ body[data-route="graph"] .foot .wrap { margin-top: 0; border-top: 0; }
    }
   },
   {
-   "cat" : "alg",
+   "cat" : "de",
    "cov" : {
     "L" : [
      "no",
@@ -19927,7 +19939,7 @@ body[data-route="graph"] .foot .wrap { margin-top: 0; border-top: 0; }
    }
   },
   {
-   "cat" : "alg",
+   "cat" : "opt",
    "cov" : {
     "L" : [
      "no",
@@ -19972,7 +19984,7 @@ body[data-route="graph"] .foot .wrap { margin-top: 0; border-top: 0; }
    "target" : "SDP"
   },
   {
-   "cat" : "alg",
+   "cat" : "opt",
    "cov" : {
     "L" : [
      "no",
@@ -20113,7 +20125,7 @@ body[data-route="graph"] .foot .wrap { margin-top: 0; border-top: 0; }
    }
   },
   {
-   "cat" : "alg",
+   "cat" : "opt",
    "cov" : {
     "L" : [
      "no",
@@ -25023,9 +25035,9 @@ body[data-route="graph"] .foot .wrap { margin-top: 0; border-top: 0; }
  ],
  "categories" : [
   {
-   "en" : "Algorithm",
+   "en" : "Linear-system solvers",
    "id" : "alg",
-   "zh" : "算法"
+   "zh" : "线性方程组求解"
   },
   {
    "en" : "Problem, inputs and reductions",
@@ -35229,6 +35241,7 @@ body[data-route="graph"] .foot .wrap { margin-top: 0; border-top: 0; }
    "targets" : [
     "hhl"
    ],
+   "topic" : "linsys",
    "wave" : 0
   },
   {
@@ -35246,6 +35259,7 @@ body[data-route="graph"] .foot .wrap { margin-top: 0; border-top: 0; }
     "conv",
     "dft"
    ],
+   "topic" : "pe",
    "wave" : 0
   },
   {
@@ -35260,6 +35274,7 @@ body[data-route="graph"] .foot .wrap { margin-top: 0; border-top: 0; }
    "targets" : [
     "vtaa"
    ],
+   "topic" : "amp",
    "wave" : 0
   },
   {
@@ -35276,6 +35291,7 @@ body[data-route="graph"] .foot .wrap { margin-top: 0; border-top: 0; }
     "aa",
     "aaexact"
    ],
+   "topic" : "amp",
    "wave" : 1
   },
   {
@@ -35291,6 +35307,7 @@ body[data-route="graph"] .foot .wrap { margin-top: 0; border-top: 0; }
     "qpe",
     "kitaevpe"
    ],
+   "topic" : "pe",
    "wave" : 1
   },
   {
@@ -35305,6 +35322,7 @@ body[data-route="graph"] .foot .wrap { margin-top: 0; border-top: 0; }
    "targets" : [
     "ae"
    ],
+   "topic" : "amp",
    "wave" : 1
   },
   {
@@ -35319,6 +35337,7 @@ body[data-route="graph"] .foot .wrap { margin-top: 0; border-top: 0; }
    "targets" : [
     "count"
    ],
+   "topic" : "amp",
    "wave" : 1
   },
   {
@@ -35333,6 +35352,7 @@ body[data-route="graph"] .foot .wrap { margin-top: 0; border-top: 0; }
    "targets" : [
     "minfind"
    ],
+   "topic" : "amp",
    "wave" : 1
   },
   {
@@ -35342,13 +35362,13 @@ body[data-route="graph"] .foot .wrap { margin-top: 0; border-top: 0; }
     "zh" : "中位数技巧（增强引理）"
    },
    "old" : "MED",
-   "source" : "folklore; standard",
-   "source_todo" : true,
+   "source" : "Montanaro 1504.06987 Lemma 1; Jerrum–Valiant–Vazirani 1986 Lemma 6.1",
    "status" : "blueprinted",
    "tagged_blocks" : 4,
    "targets" : [
     "median"
    ],
+   "topic" : "amp",
    "wave" : 1
   },
   {
@@ -35369,6 +35389,7 @@ body[data-route="graph"] .foot .wrap { margin-top: 0; border-top: 0; }
     "meanvar",
     "meansubg"
    ],
+   "topic" : "amp",
    "wave" : 1
   },
   {
@@ -35383,6 +35404,7 @@ body[data-route="graph"] .foot .wrap { margin-top: 0; border-top: 0; }
    "targets" : [
     "fpaa"
    ],
+   "topic" : "amp",
    "wave" : 1
   },
   {
@@ -35397,6 +35419,7 @@ body[data-route="graph"] .foot .wrap { margin-top: 0; border-top: 0; }
    "targets" : [
     "oaa"
    ],
+   "topic" : "amp",
    "wave" : 1
   },
   {
@@ -35412,6 +35435,7 @@ body[data-route="graph"] .foot .wrap { margin-top: 0; border-top: 0; }
     "orderfind",
     "factorred"
    ],
+   "topic" : "pe",
    "wave" : 2
   },
   {
@@ -35426,6 +35450,7 @@ body[data-route="graph"] .foot .wrap { margin-top: 0; border-top: 0; }
    "targets" : [
     "dlog"
    ],
+   "topic" : "pe",
    "wave" : 2
   },
   {
@@ -35434,13 +35459,13 @@ body[data-route="graph"] .foot .wrap { margin-top: 0; border-top: 0; }
     "en" : "Abelian hidden subgroup problem",
     "zh" : "阿贝尔隐子群问题"
    },
-   "source" : "standard; Lomont quant-ph/0411037",
-   "source_todo" : true,
+   "source" : "Lomont quant-ph/0411037 Theorem 3.13",
    "status" : "blueprinted",
    "tagged_blocks" : 8,
    "targets" : [
     "abhsp"
    ],
+   "topic" : "pe",
    "wave" : 2
   },
   {
@@ -35457,6 +35482,7 @@ body[data-route="graph"] .foot .wrap { margin-top: 0; border-top: 0; }
     "modexp",
     "qftadder"
    ],
+   "topic" : "circ",
    "wave" : 2
   },
   {
@@ -35474,6 +35500,7 @@ body[data-route="graph"] .foot .wrap { margin-top: 0; border-top: 0; }
     "belincomb",
     "beprod"
    ],
+   "topic" : "qsvt",
    "wave" : 3
   },
   {
@@ -35488,6 +35515,7 @@ body[data-route="graph"] .foot .wrap { margin-top: 0; border-top: 0; }
    "targets" : [
     "lcucw"
    ],
+   "topic" : "qsvt",
    "wave" : 3
   },
   {
@@ -35507,6 +35535,7 @@ body[data-route="graph"] .foot .wrap { margin-top: 0; border-top: 0; }
     "qsp",
     "gqsp"
    ],
+   "topic" : "qsvt",
    "wave" : 3
   },
   {
@@ -35521,6 +35550,7 @@ body[data-route="graph"] .foot .wrap { margin-top: 0; border-top: 0; }
    "targets" : [
     "qubitization"
    ],
+   "topic" : "qsvt",
    "wave" : 3
   },
   {
@@ -35536,6 +35566,7 @@ body[data-route="graph"] .foot .wrap { margin-top: 0; border-top: 0; }
     "qsvt",
     "qevt"
    ],
+   "topic" : "qsvt",
    "wave" : 3
   },
   {
@@ -35550,6 +35581,7 @@ body[data-route="graph"] .foot .wrap { margin-top: 0; border-top: 0; }
    "targets" : [
     "qetu"
    ],
+   "topic" : "qsvt",
    "wave" : 3
   },
   {
@@ -35573,6 +35605,7 @@ body[data-route="graph"] .foot .wrap { margin-top: 0; border-top: 0; }
     "approxmono",
     "approxtaylor"
    ],
+   "topic" : "qsvt",
    "wave" : 3
   },
   {
@@ -35588,6 +35621,7 @@ body[data-route="graph"] .foot .wrap { margin-top: 0; border-top: 0; }
    "targets" : [
     "trottercomm"
    ],
+   "topic" : "sim",
    "wave" : 4
   },
   {
@@ -35603,6 +35637,7 @@ body[data-route="graph"] .foot .wrap { margin-top: 0; border-top: 0; }
     "mpfwell",
     "mpfsim"
    ],
+   "topic" : "sim",
    "wave" : 4
   },
   {
@@ -35617,6 +35652,7 @@ body[data-route="graph"] .foot .wrap { margin-top: 0; border-top: 0; }
    "targets" : [
     "qdrift"
    ],
+   "topic" : "sim",
    "wave" : 4
   },
   {
@@ -35632,6 +35668,7 @@ body[data-route="graph"] .foot .wrap { margin-top: 0; border-top: 0; }
    "targets" : [
     "taylorsim"
    ],
+   "topic" : "sim",
    "wave" : 4
   },
   {
@@ -35646,6 +35683,7 @@ body[data-route="graph"] .foot .wrap { margin-top: 0; border-top: 0; }
    "targets" : [
     "qubsim"
    ],
+   "topic" : "sim",
    "wave" : 4
   },
   {
@@ -35662,6 +35700,7 @@ body[data-route="graph"] .foot .wrap { margin-top: 0; border-top: 0; }
     "dysonsim",
     "intpicsim"
    ],
+   "topic" : "sim",
    "wave" : 4
   },
   {
@@ -35676,6 +35715,7 @@ body[data-route="graph"] .foot .wrap { margin-top: 0; border-top: 0; }
    "targets" : [
     "lchs"
    ],
+   "topic" : "sim",
    "wave" : 4
   },
   {
@@ -35690,6 +35730,7 @@ body[data-route="graph"] .foot .wrap { margin-top: 0; border-top: 0; }
    "targets" : [
     "adiabatic"
    ],
+   "topic" : "sim",
    "wave" : 4
   },
   {
@@ -35710,6 +35751,7 @@ body[data-route="graph"] .foot .wrap { margin-top: 0; border-top: 0; }
     "dme",
     "dmelower"
    ],
+   "topic" : "sim",
    "wave" : 4
   },
   {
@@ -35730,6 +35772,7 @@ body[data-route="graph"] .foot .wrap { margin-top: 0; border-top: 0; }
     "cksfourier",
     "ckscheb"
    ],
+   "topic" : "linsys",
    "wave" : 5
   },
   {
@@ -35749,6 +35792,7 @@ body[data-route="graph"] .foot .wrap { margin-top: 0; border-top: 0; }
     "ltqlsp",
     "casqlsp"
    ],
+   "topic" : "linsys",
    "wave" : 5
   },
   {
@@ -35764,6 +35808,7 @@ body[data-route="graph"] .foot .wrap { margin-top: 0; border-top: 0; }
     "pinvstate",
     "glssolver"
    ],
+   "topic" : "linsys",
    "wave" : 5
   },
   {
@@ -35783,6 +35828,7 @@ body[data-route="graph"] .foot .wrap { margin-top: 0; border-top: 0; }
     "kptomo",
     "aggwtomo"
    ],
+   "topic" : "info",
    "wave" : 5
   },
   {
@@ -35802,6 +35848,7 @@ body[data-route="graph"] .foot .wrap { margin-top: 0; border-top: 0; }
     "odesolve",
     "kroviode"
    ],
+   "topic" : "linsys",
    "wave" : 5
   },
   {
@@ -35817,6 +35864,7 @@ body[data-route="graph"] .foot .wrap { margin-top: 0; border-top: 0; }
     "pdefdm",
     "pdespectral"
    ],
+   "topic" : "linsys",
    "wave" : 5
   },
   {
@@ -35831,6 +35879,7 @@ body[data-route="graph"] .foot .wrap { margin-top: 0; border-top: 0; }
    "targets" : [
     "schrod"
    ],
+   "topic" : "linsys",
    "wave" : 5
   },
   {
@@ -35846,6 +35895,7 @@ body[data-route="graph"] .foot .wrap { margin-top: 0; border-top: 0; }
    "targets" : [
     "carleman"
    ],
+   "topic" : "linsys",
    "wave" : 5
   },
   {
@@ -35865,6 +35915,7 @@ body[data-route="graph"] .foot .wrap { margin-top: 0; border-top: 0; }
     "pwgibbs",
     "qsvtgibbs"
    ],
+   "topic" : "opt",
    "wave" : 5
   },
   {
@@ -35885,6 +35936,7 @@ body[data-route="graph"] .foot .wrap { margin-top: 0; border-top: 0; }
     "qmetro",
     "lindgibbs"
    ],
+   "topic" : "opt",
    "wave" : 5
   },
   {
@@ -35904,6 +35956,7 @@ body[data-route="graph"] .foot .wrap { margin-top: 0; border-top: 0; }
     "bssdp",
     "aggwsdp"
    ],
+   "topic" : "opt",
    "wave" : 5
   },
   {
@@ -35919,6 +35972,7 @@ body[data-route="graph"] .foot .wrap { margin-top: 0; border-top: 0; }
    "targets" : [
     "qdlbm"
    ],
+   "topic" : "opt",
    "wave" : 5
   },
   {
@@ -35934,6 +35988,7 @@ body[data-route="graph"] .foot .wrap { margin-top: 0; border-top: 0; }
     "qhdconvex",
     "qhdglobal"
    ],
+   "topic" : "opt",
    "wave" : 5
   },
   {
@@ -35952,6 +36007,7 @@ body[data-route="graph"] .foot .wrap { margin-top: 0; border-top: 0; }
    "targets" : [
     "gawgrad"
    ],
+   "topic" : "opt",
    "wave" : 5
   },
   {
@@ -35971,6 +36027,7 @@ body[data-route="graph"] .foot .wrap { margin-top: 0; border-top: 0; }
     "ctqwsearch",
     "ctdtwalk"
    ],
+   "topic" : "walk",
    "wave" : 6
   },
   {
@@ -35987,6 +36044,7 @@ body[data-route="graph"] .foot .wrap { margin-top: 0; border-top: 0; }
     "szegedyspec",
     "szegedydetect"
    ],
+   "topic" : "walk",
    "wave" : 6
   },
   {
@@ -36001,6 +36059,7 @@ body[data-route="graph"] .foot .wrap { margin-top: 0; border-top: 0; }
    "targets" : [
     "mnrssearch"
    ],
+   "topic" : "walk",
    "wave" : 6
   },
   {
@@ -36016,6 +36075,7 @@ body[data-route="graph"] .foot .wrap { margin-top: 0; border-top: 0; }
    "targets" : [
     "elecwalk"
    ],
+   "topic" : "walk",
    "wave" : 6
   },
   {
@@ -36030,6 +36090,7 @@ body[data-route="graph"] .foot .wrap { margin-top: 0; border-top: 0; }
    "targets" : [
     "edwalk"
    ],
+   "topic" : "walk",
    "wave" : 6
   },
   {
@@ -36045,6 +36106,7 @@ body[data-route="graph"] .foot .wrap { margin-top: 0; border-top: 0; }
    "targets" : [
     "backtrack"
    ],
+   "topic" : "walk",
    "wave" : 6
   },
   {
@@ -36059,6 +36121,7 @@ body[data-route="graph"] .foot .wrap { margin-top: 0; border-top: 0; }
    "targets" : [
     "querypoly"
    ],
+   "topic" : "walk",
    "wave" : 6
   },
   {
@@ -36074,6 +36137,7 @@ body[data-route="graph"] .foot .wrap { margin-top: 0; border-top: 0; }
    "targets" : [
     "polymethod"
    ],
+   "topic" : "walk",
    "wave" : 6
   },
   {
@@ -36093,6 +36157,7 @@ body[data-route="graph"] .foot .wrap { margin-top: 0; border-top: 0; }
     "advpos",
     "advgen"
    ],
+   "topic" : "walk",
    "wave" : 6
   },
   {
@@ -36107,6 +36172,7 @@ body[data-route="graph"] .foot .wrap { margin-top: 0; border-top: 0; }
    "targets" : [
     "spanalg"
    ],
+   "topic" : "walk",
    "wave" : 6
   },
   {
@@ -36122,6 +36188,7 @@ body[data-route="graph"] .foot .wrap { margin-top: 0; border-top: 0; }
    "targets" : [
     "learngraph"
    ],
+   "topic" : "walk",
    "wave" : 6
   },
   {
@@ -36137,6 +36204,7 @@ body[data-route="graph"] .foot .wrap { margin-top: 0; border-top: 0; }
    "targets" : [
     "comporacle"
    ],
+   "topic" : "walk",
    "wave" : 6
   },
   {
@@ -36153,6 +36221,7 @@ body[data-route="graph"] .foot .wrap { margin-top: 0; border-top: 0; }
     "fvdg",
     "helstrom"
    ],
+   "topic" : "info",
    "wave" : 7
   },
   {
@@ -36167,6 +36236,7 @@ body[data-route="graph"] .foot .wrap { margin-top: 0; border-top: 0; }
    "targets" : [
     "cptp"
    ],
+   "topic" : "info",
    "wave" : 7
   },
   {
@@ -36186,6 +36256,7 @@ body[data-route="graph"] .foot .wrap { margin-top: 0; border-top: 0; }
     "gentlemeas",
     "qunionbound"
    ],
+   "topic" : "info",
    "wave" : 7
   },
   {
@@ -36200,6 +36271,7 @@ body[data-route="graph"] .foot .wrap { margin-top: 0; border-top: 0; }
    "targets" : [
     "stabsim"
    ],
+   "topic" : "circ",
    "wave" : 7
   },
   {
@@ -36214,6 +36286,7 @@ body[data-route="graph"] .foot .wrap { margin-top: 0; border-top: 0; }
    "targets" : [
     "sk"
    ],
+   "topic" : "circ",
    "wave" : 7
   },
   {
@@ -36228,6 +36301,7 @@ body[data-route="graph"] .foot .wrap { margin-top: 0; border-top: 0; }
    "targets" : [
     "rossselinger"
    ],
+   "topic" : "circ",
    "wave" : 7
   },
   {
@@ -36247,6 +36321,7 @@ body[data-route="graph"] .foot .wrap { margin-top: 0; border-top: 0; }
    "targets" : [
     "hadamardtest"
    ],
+   "topic" : "info",
    "wave" : 7
   },
   {
@@ -36266,6 +36341,7 @@ body[data-route="graph"] .foot .wrap { margin-top: 0; border-top: 0; }
     "gr",
     "bbstateprep"
    ],
+   "topic" : "info",
    "wave" : 7
   },
   {
@@ -36285,6 +36361,7 @@ body[data-route="graph"] .foot .wrap { margin-top: 0; border-top: 0; }
     "bbqram",
     "qrom"
    ],
+   "topic" : "circ",
    "wave" : 7
   },
   {
@@ -36305,6 +36382,7 @@ body[data-route="graph"] .foot .wrap { margin-top: 0; border-top: 0; }
     "amptrans",
     "lksprep"
    ],
+   "topic" : "info",
    "wave" : 7
   },
   {
@@ -36320,6 +36398,7 @@ body[data-route="graph"] .foot .wrap { margin-top: 0; border-top: 0; }
    "targets" : [
     "qrejsamp"
    ],
+   "topic" : "info",
    "wave" : 7
   },
   {
@@ -36335,6 +36414,7 @@ body[data-route="graph"] .foot .wrap { margin-top: 0; border-top: 0; }
    "targets" : [
     "shadows"
    ],
+   "topic" : "info",
    "wave" : 7
   },
   {
@@ -36349,6 +36429,7 @@ body[data-route="graph"] .foot .wrap { margin-top: 0; border-top: 0; }
    "targets" : [
     "dfe"
    ],
+   "topic" : "info",
    "wave" : 7
   },
   {
@@ -36364,6 +36445,7 @@ body[data-route="graph"] .foot .wrap { margin-top: 0; border-top: 0; }
     "teleport",
     "onebittele"
    ],
+   "topic" : "mbqc",
    "wave" : 8
   },
   {
@@ -36384,6 +36466,7 @@ body[data-route="graph"] .foot .wrap { margin-top: 0; border-top: 0; }
     "bouchet",
     "graphcert"
    ],
+   "topic" : "mbqc",
    "wave" : 8
   },
   {
@@ -36402,6 +36485,7 @@ body[data-route="graph"] .foot .wrap { margin-top: 0; border-top: 0; }
     "standard",
     "signalshift"
    ],
+   "topic" : "mbqc",
    "wave" : 8
   },
   {
@@ -36417,6 +36501,7 @@ body[data-route="graph"] .foot .wrap { margin-top: 0; border-top: 0; }
     "flow",
     "gflow"
    ],
+   "topic" : "mbqc",
    "wave" : 8
   },
   {
@@ -36434,6 +36519,7 @@ body[data-route="graph"] .foot .wrap { margin-top: 0; border-top: 0; }
     "cliffordround",
     "bkdepth"
    ],
+   "topic" : "mbqc",
    "wave" : 8
   },
   {
@@ -36452,6 +36538,7 @@ body[data-route="graph"] .foot .wrap { margin-top: 0; border-top: 0; }
     "gfeuseless",
     "latticeuniv"
    ],
+   "topic" : "mbqc",
    "wave" : 8
   },
   {
@@ -36468,6 +36555,7 @@ body[data-route="graph"] .foot .wrap { margin-top: 0; border-top: 0; }
     "hubbardmbqc",
     "angleerror"
    ],
+   "topic" : "mbqc",
    "wave" : 9
   },
   {
@@ -36483,6 +36571,7 @@ body[data-route="graph"] .foot .wrap { margin-top: 0; border-top: 0; }
     "randdephase",
     "rmweak"
    ],
+   "topic" : "sim",
    "wave" : 10
   },
   {
@@ -36499,6 +36588,7 @@ body[data-route="graph"] .foot .wrap { margin-top: 0; border-top: 0; }
     "ssosim",
     "ssogates"
    ],
+   "topic" : "linsys",
    "wave" : 10
   }
  ],
@@ -36931,12 +37021,12 @@ body[data-route="graph"] .foot .wrap { margin-top: 0; border-top: 0; }
   }
  ],
  "previous_version" : {
-  "en" : "Earlier pages are kept unchanged: <a href=\"BLOCK_LIBRARY_2026-11-28-3.html\">Block library, 2026-11-28-3<\/a> · <a href=\"BLOCK_LIBRARY_2026-11-28-2.html\">Block library, 2026-11-28-2<\/a> · <a href=\"BLOCK_LIBRARY_2026-11-28.html\">Block library, 2026-11-28<\/a> · <a href=\"BLOCK_LIBRARY_2026-11-27.html\">Block library, 2026-11-27<\/a> · <a href=\"BLOCK_LIBRARY_2026-11-23.html\">Block library, 2026-11-23<\/a> · <a href=\"BLOCK_LIBRARY_2026-11-22.html\">Block library, 2026-11-22<\/a> · <a href=\"BLOCK_LIBRARY_2026-11-17.html\">Block library, 2026-11-17<\/a> · <a href=\"BLOCK_LIBRARY_2026-11-16-2.html\">Block library, 2026-11-16-2<\/a> · <a href=\"BLOCK_LIBRARY_2026-11-16.html\">Block library, 2026-11-16<\/a> · <a href=\"BLOCK_LIBRARY_2026-11-15.html\">Block library, 2026-11-15<\/a> · <a href=\"BLOCK_LIBRARY_2026-11-14.html\">Block library, 2026-11-14<\/a> · <a href=\"BLOCK_LIBRARY_2026-11-13.html\">Block library, 2026-11-13<\/a> · <a href=\"BLOCK_LIBRARY_2026-11-12.html\">Block library, 2026-11-12<\/a> · <a href=\"BLOCK_LIBRARY_2026-11-11.html\">Block library, 2026-11-11<\/a> · <a href=\"BLOCK_LIBRARY_2026-11-10.html\">Block library, 2026-11-10<\/a> · <a href=\"BLOCK_LIBRARY_2026-11-09.html\">Block library, 2026-11-09<\/a> · <a href=\"BLOCK_LIBRARY_2026-11-08.html\">Block library, 2026-11-08<\/a> · <a href=\"BLOCK_LIBRARY_2026-11-07.html\">Block library, 2026-11-07<\/a> · <a href=\"BLOCK_LIBRARY_2026-11-06.html\">Block library, 2026-11-06<\/a> · <a href=\"BLOCK_LIBRARY_2026-11-03.html\">Block library, 2026-11-03<\/a> · <a href=\"BLOCK_LIBRARY_2026-11-02.html\">Block library, 2026-11-02<\/a> · <a href=\"BLOCK_LIBRARY_2026-11-01.html\">Block library, 2026-11-01<\/a> · <a href=\"BLOCK_LIBRARY_2026-10-31.html\">Block library, 2026-10-31<\/a> · <a href=\"BLOCK_LIBRARY_2026-10-25.html\">Block library, 2026-10-25<\/a> · <a href=\"HHL_QFT_VTAA_BLUEPRINTS_2026-10-24.html\">HHL + QFT + VTAA, 2026-10-24<\/a> · <a href=\"HHL_QFT_BLUEPRINTS_2026-10-21.html\">HHL + QFT, 2026-10-21<\/a> · <a href=\"FOUNDATION_BLOCKS_2026-10-21.html\">Foundation Blocks, 2026-10-21<\/a>.",
-  "zh" : "早期页面原样保留：<a href=\"BLOCK_LIBRARY_2026-11-28-3.html\">构件库，2026-11-28-3<\/a> · <a href=\"BLOCK_LIBRARY_2026-11-28-2.html\">构件库，2026-11-28-2<\/a> · <a href=\"BLOCK_LIBRARY_2026-11-28.html\">构件库，2026-11-28<\/a> · <a href=\"BLOCK_LIBRARY_2026-11-27.html\">构件库，2026-11-27<\/a> · <a href=\"BLOCK_LIBRARY_2026-11-23.html\">构件库，2026-11-23<\/a> · <a href=\"BLOCK_LIBRARY_2026-11-22.html\">构件库，2026-11-22<\/a> · <a href=\"BLOCK_LIBRARY_2026-11-17.html\">构件库，2026-11-17<\/a> · <a href=\"BLOCK_LIBRARY_2026-11-16-2.html\">构件库，2026-11-16-2<\/a> · <a href=\"BLOCK_LIBRARY_2026-11-16.html\">构件库，2026-11-16<\/a> · <a href=\"BLOCK_LIBRARY_2026-11-15.html\">构件库，2026-11-15<\/a> · <a href=\"BLOCK_LIBRARY_2026-11-14.html\">构件库，2026-11-14<\/a> · <a href=\"BLOCK_LIBRARY_2026-11-13.html\">构件库，2026-11-13<\/a> · <a href=\"BLOCK_LIBRARY_2026-11-12.html\">构件库，2026-11-12<\/a> · <a href=\"BLOCK_LIBRARY_2026-11-11.html\">构件库，2026-11-11<\/a> · <a href=\"BLOCK_LIBRARY_2026-11-10.html\">构件库，2026-11-10<\/a> · <a href=\"BLOCK_LIBRARY_2026-11-09.html\">构件库，2026-11-09<\/a> · <a href=\"BLOCK_LIBRARY_2026-11-08.html\">构件库，2026-11-08<\/a> · <a href=\"BLOCK_LIBRARY_2026-11-07.html\">构件库，2026-11-07<\/a> · <a href=\"BLOCK_LIBRARY_2026-11-06.html\">构件库，2026-11-06<\/a> · <a href=\"BLOCK_LIBRARY_2026-11-03.html\">构件库，2026-11-03<\/a> · <a href=\"BLOCK_LIBRARY_2026-11-02.html\">构件库，2026-11-02<\/a> · <a href=\"BLOCK_LIBRARY_2026-11-01.html\">构件库，2026-11-01<\/a> · <a href=\"BLOCK_LIBRARY_2026-10-31.html\">构件库，2026-10-31<\/a> · <a href=\"BLOCK_LIBRARY_2026-10-25.html\">构件库，2026-10-25<\/a> · <a href=\"HHL_QFT_VTAA_BLUEPRINTS_2026-10-24.html\">HHL + QFT + VTAA，2026-10-24<\/a> · <a href=\"HHL_QFT_BLUEPRINTS_2026-10-21.html\">HHL + QFT，2026-10-21<\/a> · <a href=\"FOUNDATION_BLOCKS_2026-10-21.html\">基础构件，2026-10-21<\/a>。"
+  "en" : "Earlier pages are kept unchanged: <a href=\"BLOCK_LIBRARY_2026-12-02.html\">Block library, 2026-12-02<\/a> · <a href=\"BLOCK_LIBRARY_2026-11-28-3.html\">Block library, 2026-11-28-3<\/a> · <a href=\"BLOCK_LIBRARY_2026-11-28-2.html\">Block library, 2026-11-28-2<\/a> · <a href=\"BLOCK_LIBRARY_2026-11-28.html\">Block library, 2026-11-28<\/a> · <a href=\"BLOCK_LIBRARY_2026-11-27.html\">Block library, 2026-11-27<\/a> · <a href=\"BLOCK_LIBRARY_2026-11-23.html\">Block library, 2026-11-23<\/a> · <a href=\"BLOCK_LIBRARY_2026-11-22.html\">Block library, 2026-11-22<\/a> · <a href=\"BLOCK_LIBRARY_2026-11-17.html\">Block library, 2026-11-17<\/a> · <a href=\"BLOCK_LIBRARY_2026-11-16-2.html\">Block library, 2026-11-16-2<\/a> · <a href=\"BLOCK_LIBRARY_2026-11-16.html\">Block library, 2026-11-16<\/a> · <a href=\"BLOCK_LIBRARY_2026-11-15.html\">Block library, 2026-11-15<\/a> · <a href=\"BLOCK_LIBRARY_2026-11-14.html\">Block library, 2026-11-14<\/a> · <a href=\"BLOCK_LIBRARY_2026-11-13.html\">Block library, 2026-11-13<\/a> · <a href=\"BLOCK_LIBRARY_2026-11-12.html\">Block library, 2026-11-12<\/a> · <a href=\"BLOCK_LIBRARY_2026-11-11.html\">Block library, 2026-11-11<\/a> · <a href=\"BLOCK_LIBRARY_2026-11-10.html\">Block library, 2026-11-10<\/a> · <a href=\"BLOCK_LIBRARY_2026-11-09.html\">Block library, 2026-11-09<\/a> · <a href=\"BLOCK_LIBRARY_2026-11-08.html\">Block library, 2026-11-08<\/a> · <a href=\"BLOCK_LIBRARY_2026-11-07.html\">Block library, 2026-11-07<\/a> · <a href=\"BLOCK_LIBRARY_2026-11-06.html\">Block library, 2026-11-06<\/a> · <a href=\"BLOCK_LIBRARY_2026-11-03.html\">Block library, 2026-11-03<\/a> · <a href=\"BLOCK_LIBRARY_2026-11-02.html\">Block library, 2026-11-02<\/a> · <a href=\"BLOCK_LIBRARY_2026-11-01.html\">Block library, 2026-11-01<\/a> · <a href=\"BLOCK_LIBRARY_2026-10-31.html\">Block library, 2026-10-31<\/a> · <a href=\"BLOCK_LIBRARY_2026-10-25.html\">Block library, 2026-10-25<\/a> · <a href=\"HHL_QFT_VTAA_BLUEPRINTS_2026-10-24.html\">HHL + QFT + VTAA, 2026-10-24<\/a> · <a href=\"HHL_QFT_BLUEPRINTS_2026-10-21.html\">HHL + QFT, 2026-10-21<\/a> · <a href=\"FOUNDATION_BLOCKS_2026-10-21.html\">Foundation Blocks, 2026-10-21<\/a>.",
+  "zh" : "早期页面原样保留：<a href=\"BLOCK_LIBRARY_2026-12-02.html\">构件库，2026-12-02<\/a> · <a href=\"BLOCK_LIBRARY_2026-11-28-3.html\">构件库，2026-11-28-3<\/a> · <a href=\"BLOCK_LIBRARY_2026-11-28-2.html\">构件库，2026-11-28-2<\/a> · <a href=\"BLOCK_LIBRARY_2026-11-28.html\">构件库，2026-11-28<\/a> · <a href=\"BLOCK_LIBRARY_2026-11-27.html\">构件库，2026-11-27<\/a> · <a href=\"BLOCK_LIBRARY_2026-11-23.html\">构件库，2026-11-23<\/a> · <a href=\"BLOCK_LIBRARY_2026-11-22.html\">构件库，2026-11-22<\/a> · <a href=\"BLOCK_LIBRARY_2026-11-17.html\">构件库，2026-11-17<\/a> · <a href=\"BLOCK_LIBRARY_2026-11-16-2.html\">构件库，2026-11-16-2<\/a> · <a href=\"BLOCK_LIBRARY_2026-11-16.html\">构件库，2026-11-16<\/a> · <a href=\"BLOCK_LIBRARY_2026-11-15.html\">构件库，2026-11-15<\/a> · <a href=\"BLOCK_LIBRARY_2026-11-14.html\">构件库，2026-11-14<\/a> · <a href=\"BLOCK_LIBRARY_2026-11-13.html\">构件库，2026-11-13<\/a> · <a href=\"BLOCK_LIBRARY_2026-11-12.html\">构件库，2026-11-12<\/a> · <a href=\"BLOCK_LIBRARY_2026-11-11.html\">构件库，2026-11-11<\/a> · <a href=\"BLOCK_LIBRARY_2026-11-10.html\">构件库，2026-11-10<\/a> · <a href=\"BLOCK_LIBRARY_2026-11-09.html\">构件库，2026-11-09<\/a> · <a href=\"BLOCK_LIBRARY_2026-11-08.html\">构件库，2026-11-08<\/a> · <a href=\"BLOCK_LIBRARY_2026-11-07.html\">构件库，2026-11-07<\/a> · <a href=\"BLOCK_LIBRARY_2026-11-06.html\">构件库，2026-11-06<\/a> · <a href=\"BLOCK_LIBRARY_2026-11-03.html\">构件库，2026-11-03<\/a> · <a href=\"BLOCK_LIBRARY_2026-11-02.html\">构件库，2026-11-02<\/a> · <a href=\"BLOCK_LIBRARY_2026-11-01.html\">构件库，2026-11-01<\/a> · <a href=\"BLOCK_LIBRARY_2026-10-31.html\">构件库，2026-10-31<\/a> · <a href=\"BLOCK_LIBRARY_2026-10-25.html\">构件库，2026-10-25<\/a> · <a href=\"HHL_QFT_VTAA_BLUEPRINTS_2026-10-24.html\">HHL + QFT + VTAA，2026-10-24<\/a> · <a href=\"HHL_QFT_BLUEPRINTS_2026-10-21.html\">HHL + QFT，2026-10-21<\/a> · <a href=\"FOUNDATION_BLOCKS_2026-10-21.html\">基础构件，2026-10-21<\/a>。"
  },
  "principles" : {
   "en" : [
-   "This is autoformalization groundwork, not proof search. Each family's target is a named theorem in a fixed source version, and the blocks follow the proofs the literature gives.",
+   "This is autoformalization, not proof search. Each family's target is a named theorem in a fixed source version, and the blocks follow the proofs the literature gives.",
    "A block is something the literature names and teaches as a unit: it has a section, a numbered lemma or a paper of its own. Every block lists where it is found.",
    "Blocks are shared. Each appears once in the library, however many families use it, so every family is a view of one graph.",
    "There is no forced bottom level. A block built on nothing else in the library is a leaf for now and can gain children when another family needs to open it.",
@@ -36946,7 +37036,7 @@ body[data-route="graph"] .foot .wrap { margin-top: 0; border-top: 0; }
    "A block's statement is the contract that later blocks rely on. Where the source prints a claim that its own proof does not support, the statement gives what the proof does support and quotes the printed claim; the issue keeps the record."
   ],
   "zh" : [
-   "这是自动形式化的准备工作，不是证明搜索。每个族的目标是某一固定来源版本中的有名定理，构件依照文献给出的证明。",
+   "这是自动形式化，不是证明搜索。每个族的目标是某一固定来源版本中的有名定理，构件依照文献给出的证明。",
    "构件是文献作为一个整体来命名和讲授的对象：有专节、编号引理或独立论文。每个构件都列出出处。",
    "构件共享。无论多少族使用，每个构件在库中只出现一次，因此每个族都是同一张图的一个视图。",
    "不强制设最底层。库中不依赖其他构件的构件暂为叶子；其他族需要展开它时可以再加子构件。",
@@ -38399,9 +38489,161 @@ body[data-route="graph"] .foot .wrap { margin-top: 0; border-top: 0; }
    "url" : "https://arxiv.org/abs/1808.05225v2"
   }
  ],
+ "topics" : [
+  {
+   "en" : "Fourier transform, phase estimation and hidden subgroups",
+   "families" : [
+    "QFT",
+    "QPE",
+    "SHOR",
+    "DLOG",
+    "HSP"
+   ],
+   "id" : "pe",
+   "zh" : "Fourier变换、相位估计与隐子群"
+  },
+  {
+   "en" : "Amplitude amplification and estimation",
+   "families" : [
+    "AA",
+    "FPAA",
+    "OAA",
+    "VTAA",
+    "AE",
+    "CNT",
+    "MIN",
+    "MEAN",
+    "MEDIAN"
+   ],
+   "id" : "amp",
+   "zh" : "振幅放大与振幅估计"
+  },
+  {
+   "en" : "Block encodings, QSP and QSVT",
+   "families" : [
+    "BE",
+    "LCU",
+    "QSP",
+    "QUB",
+    "QSVT",
+    "QETU",
+    "POLYAPPROX"
+   ],
+   "id" : "qsvt",
+   "zh" : "块编码、QSP与QSVT"
+  },
+  {
+   "en" : "Hamiltonian simulation and adiabatic evolution",
+   "families" : [
+    "TROTTER",
+    "MPF",
+    "QDRIFT",
+    "TAYLOR",
+    "QUBSIM",
+    "DYSON",
+    "LCHS",
+    "DME",
+    "ADIA",
+    "RANDMETH"
+   ],
+   "id" : "sim",
+   "zh" : "Hamiltonian模拟与绝热演化"
+  },
+  {
+   "en" : "Linear systems and differential equations",
+   "families" : [
+    "HHL",
+    "CKS",
+    "AQLSA",
+    "SSOQLSP",
+    "LSQ",
+    "ODE",
+    "PDE",
+    "SCHR",
+    "CARLEMAN"
+   ],
+   "id" : "linsys",
+   "zh" : "线性方程组与微分方程"
+  },
+  {
+   "en" : "Gibbs sampling and optimization",
+   "families" : [
+    "GIBBS",
+    "METROPOLIS",
+    "SDP",
+    "QDLBM",
+    "QHD",
+    "GRAD"
+   ],
+   "id" : "opt",
+   "zh" : "Gibbs采样与优化"
+  },
+  {
+   "en" : "Quantum walks and query complexity",
+   "families" : [
+    "WALK",
+    "SZEGEDY",
+    "MNRS",
+    "ELECNET",
+    "ED",
+    "BACKTRACK",
+    "QUERY",
+    "POLYMETHOD",
+    "ADV",
+    "SPAN",
+    "LEARNGRAPH",
+    "COMPORACLE"
+   ],
+   "id" : "walk",
+   "zh" : "量子行走与查询复杂度"
+  },
+  {
+   "en" : "Circuits, arithmetic and gate synthesis",
+   "families" : [
+    "ARITH",
+    "QRAM",
+    "STAB",
+    "SK",
+    "CTS"
+   ],
+   "id" : "circ",
+   "zh" : "电路、算术与门综合"
+  },
+  {
+   "en" : "Quantum information, state preparation and tomography",
+   "families" : [
+    "DIST",
+    "CHAN",
+    "GML",
+    "HTEST",
+    "SP",
+    "AMPTRANS",
+    "REJSAMP",
+    "TOMO",
+    "SHADOWS",
+    "DFE"
+   ],
+   "id" : "info",
+   "zh" : "量子信息、态制备与层析"
+  },
+  {
+   "en" : "Measurement-based quantum computation",
+   "families" : [
+    "TELEPORT",
+    "GRAPHSTATE",
+    "MCALC",
+    "MBFLOW",
+    "MBUNIV",
+    "MBRES",
+    "MBSIM"
+   ],
+   "id" : "mbqc",
+   "zh" : "基于测量的量子计算"
+  }
+ ],
  "version" : {
-  "en" : "Library version 2026-12-02. It differs from version 2026-11-28-3 in the QAlgLib coverage notes of ten blocks that Mathlib covers and that have no item of their own: opfunc, spectral, cheb, tailbounds, unionbound, contfrac, geom, tensor, hoeffding and refl. Accepted items use these Mathlib results in their Lean code, but the notes of the ten blocks did not start with an item. Six held only a sentence of the archived old phase, three had an item's sentence after it (geom by item DFT, tensor by item CIRCUIT, hoeffding by item MEDIAN), and refl carried the old phase's mark. Marks of the old phase do not count, so the page showed the ten blocks as blueprint only. The patch wave mathlib-cites-2026-12-02 rewrites the ten notes with the items first: each names accepted items that use the Mathlib result and the files where they do, found by a search of the Lean source at Lean and Mathlib v4.35.0. A note records that items use the result; it is not a check of every sentence of the block against Mathlib. Nine marks were 'cited' already and stay so. The mark of refl changes from the old phase's 'yes' to 'cited': items ROT2, OAA, JORDANROT and ROAA show in their Sanity files that their reflections are Mathlib's. The sentences of items DFT, CIRCUIT and MEDIAN are kept. No block, edge, statement, open point, Mathlib mark or Lean-QuantumAlg mark differs from version 2026-11-28-3, and no Lean file changed. Records cover 260 of the 264 blocks (163 in full, 85 in part, 12 citing Mathlib). This is also the first dated version whose page has the site design adopted on 2026-12-01.",
-  "zh" : "构件库2026-12-02版。它与2026-11-28-3版的差别在于十个构件的QAlgLib覆盖注记；这十个构件由Mathlib覆盖，没有自己的条目：opfunc、spectral、cheb、tailbounds、unionbound、contfrac、geom、tensor、hoeffding与refl。已验收的条目在其Lean代码中使用这些Mathlib结果，但这十个构件的注记并不以条目开头：六个只有已归档旧阶段的一句话，三个在其后有条目写的一句话（geom由条目DFT、tensor由条目CIRCUIT、hoeffding由条目MEDIAN），refl带的是旧阶段的标记。旧阶段的标记不计入，所以页面把这十个构件显示为仅有蓝图。补丁波次mathlib-cites-2026-12-02把这十条注记改写为条目在前：每条注记写明哪些已验收条目使用该Mathlib结果、在哪些文件中使用，依据是在Lean and Mathlib v4.35.0下对Lean源码的检索。注记记录的是条目使用了该结果，并不是把构件的每一句话与Mathlib逐一核对。九个标记原本就是“引用Mathlib”，保持不变。refl的标记由旧阶段的“已有”改为“引用Mathlib”：条目ROT2、OAA、JORDANROT与ROAA在各自的Sanity文件中证明它们的反射就是Mathlib的反射。条目DFT、CIRCUIT与MEDIAN写的句子保留。构件、边、陈述、未决点、Mathlib标记与Lean-QuantumAlg标记均与2026-11-28-3版相同，Lean文件没有改动。记录覆盖264个构件中的260个（163个完整、85个部分、12个引用Mathlib）。这也是第一个采用2026-12-01启用的页面设计的带日期版本。"
+  "en" : "Library version 2026-12-02-2, the second version of 2026-12-02. It differs from version 2026-12-02 in how the library is arranged for reading, not in what it states. (1) The 80 families are grouped into ten topics: Fourier transform, phase estimation and hidden subgroups; amplitude amplification and estimation; block encodings, QSP and QSVT; Hamiltonian simulation and adiabatic evolution; linear systems and differential equations; Gibbs sampling and optimization; quantum walks and query complexity; circuits, arithmetic and gate synthesis; quantum information, state preparation and tomography; measurement-based quantum computation. Until now the page grouped the families by the wave in which their blueprint was drawn. The waves stay in the data. (2) The area 'Algorithm' held nineteen blocks of several kinds. Eight move to the area of their subject: vtaa to amplification and measurement; factorred to Fourier transform and phase estimation; odesolve, kroviode and carleman to differential equations; bssdp, aggwsdp and qdlbm to optimization. The eleven that remain are linear-system solvers, and the area is now named so. (3) The source lines of two families are brought up to the items that fixed them. MEDIAN is Montanaro's Lemma 1 (arXiv:1504.06987) with the proof of Jerrum–Valiant–Vazirani Lemma 6.1, the owner's choice of 2026-10-28. HSP is Lomont's Theorem 3.13 (arXiv:quant-ph/0411037), the target of item ABHSP; open point HSP-3 records that Lomont is a review. Both lines said 'standard' and carried a mark that the source was still to be fixed. (4) The first principle no longer calls the library groundwork. No block statement, edge, open point or coverage mark differs from version 2026-12-02, and no Lean file changed. Records cover 260 of the 264 blocks (163 in full, 85 in part, 12 citing Mathlib).",
+  "zh" : "构件库2026-12-02-2版，即2026-12-02的第二版。它与2026-12-02版的差别在于库的编排方式，陈述的内容没有变。（1）80个族归入十个主题：Fourier变换、相位估计与隐子群；振幅放大与振幅估计；块编码、QSP与QSVT；Hamiltonian模拟与绝热演化；线性方程组与微分方程；Gibbs采样与优化；量子行走与查询复杂度；电路、算术与门综合；量子信息、态制备与层析；基于测量的量子计算。此前页面按各族蓝图绘制时所属的波次分组。波次仍保留在数据中。（2）领域“算法”原有十九个构件，种类不一。其中八个移入各自所属的领域：vtaa移入振幅放大与测量；factorred移入Fourier变换与相位估计；odesolve、kroviode与carleman移入微分方程；bssdp、aggwsdp与qdlbm移入优化。余下的十一个都是线性方程组求解器，该领域据此改名。（3）两个族的来源行按确定其来源的条目更新。MEDIAN为Montanaro的Lemma 1（arXiv:1504.06987），证明取自Jerrum–Valiant–Vazirani的Lemma 6.1，这是所有者2026-10-28的选择。HSP为Lomont的Theorem 3.13（arXiv:quant-ph/0411037），即条目ABHSP的目标；未决点HSP-3记录了Lomont是一篇综述。这两行原先写的是“standard”，并带有来源待定的标记。（4）第一条原则不再把本库称为准备工作。构件的陈述、边、未决点与覆盖标记均与2026-12-02版相同，Lean文件没有改动。记录覆盖264个构件中的260个（163个完整、85个部分、12个引用Mathlib）。"
  },
  "waves" : [
   {
@@ -38503,7 +38745,7 @@ const UI = {
     heroEyebrow: v => `Block library · version ${v}`,
     heroTitle: "A shared blueprint for formalizing quantum algorithms",
     heroLede: (nf, nb) => `QAlgLib formalizes theorems from quantum-algorithm papers and textbooks in Lean 4. This library is the plan: ${nf} families, each with target theorems in a fixed source, broken into ${nb} blocks that the literature names and teaches. Shared blocks appear once.`,
-    heroStart: f => `Start with ${f}`, heroHow: "How to read the library",
+    heroBrowse: "Browse the families", heroHow: "How to read the library", heroFirst: "Good first reads",
     facts: {
       fam: ["families", "each with target theorems in a fixed source version"],
       blk: ["blocks", "named results that the proofs are built from"],
@@ -38511,6 +38753,7 @@ const UI = {
       src: ["sources", "papers and textbooks, with a note on what was read"]
     },
     coverH: "Formalized in Lean so far", coverBig: n => `of ${n} blocks proved in full`,
+    coverSum: (r, n) => `${r} of the ${n} blocks have a record of an accepted item: proved in full, proved in part, or cited from Mathlib.`,
     coverNote: "Counted from the records of accepted items in this library version. “Partly” means an item proves part of the block's statement; the block page says which part.",
     st: { full: "Proved in Lean", part: "Partly proved", cited: "Cites Mathlib", none: "Blueprint only" },
     famState: (y, p, n) => n === 1 ? (y ? "Target proved" : p ? "Target partly proved" : "Blueprint only")
@@ -38544,7 +38787,7 @@ const UI = {
     leanSrcH: "The Lean source",
     leanSrcP: "The Lean source of every accepted item is in the project's public repository. A proved block links to the file and line of its theorem, and the README there says how to build the project and check the axioms.",
     footRepo: "Lean source and this page:",
-    fFound: "Where to find it", fFam: "Families that rely on it", fFamNote: "A pointer for reuse, not a checked interface match.", fOld: "Replaces 2026-10-16 cards",
+    fFound: "Where to find it", fFam: "Families that rely on it", fFamNote: "A pointer for reuse, not a checked interface match.",
     close: "Close",
     blocksH: "Blocks", blocksP: nb => `All ${nb} blocks, grouped by area. Each appears once, however many families use it.`,
     reusedH: "Most reused", reusedP: "Blocks that the most other blocks are built on directly.",
@@ -38578,12 +38821,14 @@ const UI = {
       ["old/, archived old phase", "Work from before 2026-10-27, kept as an archive. It is not used, and its results do not count."],
       ["Lean and Mathlib v4.35.0", "The pinned versions an item was built with."]
     ],
+    modelsH: "Shared models",
+    modelsP: "Most statements are written on a few shared definitions: circuits and measurement, the query model, density operators, block encodings, sparse access and measurement patterns. These blocks state them, and their Lean files are the place to start reading the code.",
     nameH: "The name",
     nameP: "The project has been called QAlgLib since 2026-12-01. Before that it was QCertBench, and Lean names still begin with QCertBench: accepted statements are frozen, so the namespace was not renamed.",
     renH: "Family renames (2026-10-25)", renP: "Library names for families whose earlier IDs were cryptic, misleading or truncated. Historical files keep the old IDs.", renCols: ["Old ID", "Library ID", "Name"],
     logH: "Changelog", logThis: v => `Version ${v}`, logEarlier: "Earlier versions", logEarlierP: "Earlier pages are kept unchanged.",
     logEarlierSome: "Earlier pages are kept unchanged. A version without a link has no page in this copy of the site.",
-    logEarlierOff: "These versions are listed for the record. Their pages are kept unchanged in the project repository and are not part of this copy of the site.",
+    logEarlierOff: n => `The ${n} earlier versions and their pages are kept unchanged in the project's working repository. They are not part of this copy of the site.`,
     foot1: (file, ver) => `Data: ${file} (embedded), library version ${ver}. Built by blueprint/src/build_site.pl.`,
     logLegacy: "This version in the earlier page design:"
   },
@@ -38601,7 +38846,7 @@ const UI = {
     heroEyebrow: v => `构件库 · ${v} 版`,
     heroTitle: "形式化量子算法的共享蓝图",
     heroLede: (nf, nb) => `QAlgLib 用 Lean 4 形式化量子算法论文与教材中的定理。本构件库是其蓝图：${nf} 个算法族，每个族的目标是某一固定来源中的定理，并拆分为文献命名和讲授的 ${nb} 个构件。共享的构件只出现一次。`,
-    heroStart: f => `从 ${f} 开始`, heroHow: "如何阅读本构件库",
+    heroBrowse: "浏览算法族", heroHow: "如何阅读本构件库", heroFirst: "推荐先读",
     facts: {
       fam: ["个算法族", "每个族的目标定理取自某一固定版本的来源"],
       blk: ["个构件", "证明所依赖的有名结果"],
@@ -38609,6 +38854,7 @@ const UI = {
       src: ["个来源", "论文与教材，并注明所读内容"]
     },
     coverH: "已在 Lean 中形式化", coverBig: n => `／${n} 个构件已完整证明`,
+    coverSum: (r, n) => `${n} 个构件中有 ${r} 个已有已验收条目的记录：完整证明、部分证明，或引用 Mathlib。`,
     coverNote: "按本版构件库中已验收条目的记录统计。“部分”指某个条目证明了构件陈述的一部分；具体是哪一部分见构件页面。",
     st: { full: "已在 Lean 中证明", part: "部分证明", cited: "引用 Mathlib", none: "仅有蓝图" },
     famState: (y, p, n) => n === 1 ? (y ? "目标已证明" : p ? "目标部分证明" : "仅有蓝图")
@@ -38642,7 +38888,7 @@ const UI = {
     leanSrcH: "Lean 源码",
     leanSrcP: "所有已验收条目的 Lean 源码都在本项目的公开仓库中。已证明的构件会链接到其定理所在的文件和行，仓库的 README 说明如何构建项目并检查公理。",
     footRepo: "Lean 源码与本页面：",
-    fFound: "出处", fFam: "依赖它的族", fFamNote: "仅作复用线索，不代表接口已核对。", fOld: "取代2026-10-16卡片",
+    fFound: "出处", fFam: "依赖它的族", fFamNote: "仅作复用线索，不代表接口已核对。",
     close: "关闭",
     blocksH: "构件", blocksP: nb => `全部 ${nb} 个构件，按领域分组。无论多少族使用，每个构件只出现一次。`,
     reusedH: "复用最多", reusedP: "被最多其他构件直接依赖的构件。",
@@ -38676,12 +38922,14 @@ const UI = {
       ["old/、已归档的旧阶段", "2026-10-27 之前的工作，作为档案保留。不被使用，其结果不计入。"],
       ["Lean and Mathlib v4.35.0", "条目构建时所用的固定版本。"]
     ],
+    modelsH: "共享模型",
+    modelsP: "大多数陈述建立在少数几个共享的定义之上：电路与测量、查询模型、密度算子、块编码、稀疏访问和测量模式。下面这些构件给出这些定义，它们的 Lean 文件是阅读代码的起点。",
     nameH: "名称",
     nameP: "本项目自 2026-12-01 起名为 QAlgLib，此前名为 QCertBench。Lean 名称仍以 QCertBench 开头：已验收的陈述是冻结的，所以命名空间没有改名。",
     renH: "族的更名（2026-10-25）", renP: "原ID含糊、易误解或被截断的族在库中的新名称。历史文件保留旧ID。", renCols: ["旧ID", "库中ID", "名称"],
     logH: "更新记录", logThis: v => `${v} 版`, logEarlier: "早期版本", logEarlierP: "早期页面原样保留。",
     logEarlierSome: "早期页面原样保留。没有链接的版本，其页面不在本站这份副本里。",
-    logEarlierOff: "列出这些版本以备查。它们的页面原样保存在项目仓库中，不包含在本站这份副本里。",
+    logEarlierOff: n => `此前的 ${n} 个版本及其页面原样保存在项目的工作仓库中，不包含在本站这份副本里。`,
     foot1: (file, ver) => `数据：${file}（已嵌入），构件库 ${ver} 版。由 blueprint/src/build_site.pl 生成。`,
     logLegacy: "本版的旧版页面："
   }
@@ -38811,13 +39059,23 @@ function chip(id, inScope) {
 function famChip(fid) { const f = FAM[fid]; return f ? `<a class="chip fam" href="#/family/${encodeURIComponent(fid)}" title="${esc(L(f.name))}">${esc(fid)}</a>` : `<span class="chip fam out">${esc(fid)}</span>`; }
 function locs(list) { return (list || []).map(([s, loc]) => `<a href="#/sources/${encodeURIComponent(s)}">${esc(SRC[s] ? SRC[s].short : s)}</a> ${tex(loc)}`).join(" · "); }
 const waveName = n => n === 0 ? T().wave0 : L(WAVE[n]);
+/* Topics. The families are grouped by topic, each topic with its families in reading order (the
+   registry's `topics`, in library versions since 2026-12-02-2). The waves in which the blueprint was
+   drawn stay in the data; a library without topics is grouped by them, as the page did before. */
+const TOPICS = (D.topics || []).length
+  ? D.topics.map(t => ({ id: t.id, name: t, fams: (t.families || []).map(id => FAM[id]).filter(Boolean) }))
+  : [...new Set(D.families.map(f => f.wave))].sort((a, b) => a - b).map(w => ({ id: "w" + w, wave: w, fams: D.families.filter(f => f.wave === w) }));
+const topicName = t => !t ? "" : t.name ? L(t.name) : waveName(t.wave);
+const topicOf = f => TOPICS.find(t => t.fams.includes(f));
+/* The shared models: the blocks most statements are written on (About names them as the place to start). */
+const MODELS = ["circuit", "measure", "query", "density", "blockenc", "sparse", "pattern", "patternsem"].filter(id => B[id]);
 
 window.QCB = {
   D, META, B, SRC, CAT, FAM, WAVE, EDGES, depOf, usersOf, closure, UI, T, L,
   getLang: () => lang,
   setLang: v => { lang = v; try { localStorage.setItem("qcb-lib-lang", v); } catch (e) {} },
   esc, tex, splitNotes, covOf, status, leanRecord, leanAt, leanItem, tally, famInfo, ST_ORDER,
-  glyph, GLYPH, badge, meter, keys, chip, famChip, locs, waveName
+  glyph, GLYPH, badge, meter, keys, chip, famChip, locs, waveName, TOPICS, topicName, topicOf, MODELS
 };
 })();
 
@@ -39329,7 +39587,7 @@ window.QCB.drawMap = drawMap;
 "use strict";
 const Q = window.QCB;
 const { D, META, B, SRC, CAT, FAM, EDGES, depOf, usersOf, T, L, esc, tex, splitNotes, covOf, status, leanRecord, leanAt, leanItem, tally, famInfo,
-  glyph, badge, meter, keys, chip, famChip, locs, waveName } = Q;
+  glyph, badge, meter, keys, chip, famChip, locs, TOPICS, topicName, topicOf, MODELS } = Q;
 
 let graph = null, scopeIds = null, onMap = false, cleanup = [], famFilter = "all", blkFilter = "all";
 const crumbs = parts => `<nav class="crumbs">${parts.map(p => p[1] ? `<a href="${p[1]}">${esc(p[0])}</a>` : `<span>${esc(p[0])}</span>`).join('<span class="sep">/</span>')}</nav>`;
@@ -39359,12 +39617,11 @@ function familyIndex() {
   const t = T();
   const byState = { all: D.families.length, full: 0, part: 0, none: 0 };
   D.families.forEach(f => { byState[famInfo(f.id).state]++; });
-  const waves = [...new Set(D.families.map(f => f.wave))].sort((a, b) => a - b);
   let groups = "";
-  waves.forEach(w => {
-    const fs = D.families.filter(f => f.wave === w && (famFilter === "all" || famInfo(f.id).state === famFilter));
+  TOPICS.forEach(tp => {
+    const fs = tp.fams.filter(f => famFilter === "all" || famInfo(f.id).state === famFilter);
     if (!fs.length) return;
-    groups += `<div class="group"><div class="group-head"><h3>${esc(waveName(w))}</h3><span class="count">${fs.length}</span></div><div class="cards">${fs.map(famCard).join("")}</div></div>`;
+    groups += `<div class="group"><div class="group-head"><h3>${esc(topicName(tp))}</h3><span class="count">${fs.length}</span></div><div class="cards">${fs.map(famCard).join("")}</div></div>`;
   });
   return `<div class="index-head"><div><h2>${esc(t.indexH)}</h2><p>${esc(t.indexP)}</p></div>
     <div class="filters">${seg("fam", famFilter, ["all", "full", "part", "none"].map(k => [k, t.filt[k], byState[k]]))}</div></div>
@@ -39373,7 +39630,8 @@ function familyIndex() {
 function home() {
   const t = T(), all = tally(D.blocks.map(b => b.id));
   const nRel = EDGES.filter(e => e.kind !== "realizes").length;
-  const first = FAM.HHL ? "HHL" : D.families[0].id;
+  /* first reads: well-known families whose targets are all proved; one that is not, in some library version, is left out */
+  const firsts = ["AA", "QPE", "QSVT", "SSOQLSP"].filter(id => FAM[id] && famInfo(id).state === "full");
   const fact = (v, k) => `<div class="fact"><div class="v">${v}</div><div class="k">${esc(k[0])}</div><div class="s">${esc(k[1])}</div></div>`;
   const html = `<div class="wrap">
     <div class="hero-grid">
@@ -39381,13 +39639,15 @@ function home() {
         <p class="eyebrow">${esc(t.heroEyebrow(META.version))}</p>
         <h1>${esc(t.heroTitle)}</h1>
         <p class="lede">${esc(t.heroLede(D.families.length, D.blocks.length))}</p>
-        <div class="hero-links"><a class="btn" href="#/family/${first}">${esc(t.heroStart(first))}</a><a class="btn ghost" href="#/about">${esc(t.heroHow)}</a></div>
+        <div class="hero-links"><button type="button" class="btn" data-scroll="fam-index">${esc(t.heroBrowse)}</button><a class="btn ghost" href="#/about">${esc(t.heroHow)}</a></div>
+        ${firsts.length ? `<div class="hero-first"><span>${esc(t.heroFirst)}</span><div class="chips">${firsts.map(id => `<a class="chip" href="#/family/${encodeURIComponent(id)}">${glyph("full")}<span>${esc(L(FAM[id].name))}</span></a>`).join("")}</div></div>` : ""}
       </section>
       <section class="cover">
         <h2>${esc(t.coverH)}</h2>
         <div class="big"><span class="v">${all.full}</span><span class="k">${esc(t.coverBig(all.n))}</span></div>
         ${meter(all)}
         ${keys(all)}
+        <p class="sum">${esc(t.coverSum(all.full + all.part + all.cited, all.n))}</p>
         <p class="note">${esc(t.coverNote)}</p>
       </section>
     </div>
@@ -39409,6 +39669,13 @@ function home() {
 }
 
 /* ---------- family ---------- */
+/* a Lean name as a link to its file and line */
+const leanLink = n => { const at = leanAt(n); return out(at && at.href, `<code title="${esc(at ? at.path + (at.line ? ":" + at.line : "") : T().leanName)}">${esc(n)}</code>`); };
+/* the Lean names of a block's record, on a family's target card: the code is one click from the first screen */
+function leanLine(id) {
+  const r = leanRecord(B[id]); if (!r || !r.names.length) return "";
+  return `<div class="thm-lean"><span>${esc(T().leanName)}</span>${r.names.map(leanLink).join(" ")}</div>`;
+}
 function steps(xs) { return `<ol class="steps">${xs.map(x => `<li><div class="txt">${tex(L(x))}</div>${(x.blocks || []).length ? `<div class="chips">${x.blocks.map(id => chip(id)).join("")}</div>` : ""}</li>`).join("")}</ol>`; }
 function issue(x, i) {
   const t = T(), { lead, notes } = splitNotes(L(x));
@@ -39429,7 +39696,7 @@ function family(fid, focus) {
 
   add("s-target", t.targetH(nT), nT > 1 ? nT : 0, `<section class="sec" id="s-target"><h2>${esc(t.targetH(nT))}</h2>${f.targets.map(id => {
     const b = B[id];
-    return `<article class="thm"><div class="thm-head"><a class="name" href="#/block/${encodeURIComponent(id)}">${tex(L(b.name))}</a>${badge(status(id))}</div>
+    return `<article class="thm"><div class="thm-head"><a class="name" href="#/block/${encodeURIComponent(id)}">${tex(L(b.name))}</a>${badge(status(id))}</div>${leanLine(id)}
       ${nT > 1 ? fold(tex(L(b.statement)), 6, "statement") : `<div class="statement">${tex(L(b.statement))}</div>`}</article>`;
   }).join("")}</section>`);
 
@@ -39451,13 +39718,12 @@ function family(fid, focus) {
   if (A && A.formal) add("s-formal", t.toc.formal, 0, `<section class="sec" id="s-formal"><h2>${esc(t.formalH)}</h2><p class="hint">${esc(t.formalP)}</p>
     <ul class="leanrows">${f.targets.map(id => {
       const r = leanRecord(B[id]), st = status(id);
-      const nm = n => { const at = leanAt(n); return out(at && at.href, `<code title="${esc(at ? at.path + (at.line ? ":" + at.line : "") : t.leanName)}">${esc(n)}</code>`); };
-      return `<li>${glyph(st)}<div><a class="nm" href="#/block/${encodeURIComponent(id)}">${tex(L(B[id].name))}</a><div class="meta"><span class="w">${esc(t.st[st])}</span>${r && r.names.length ? `<span class="ln-name">${r.names.map(nm).join(" ")}</span>` : ""}</div></div></li>`;
+      return `<li>${glyph(st)}<div><a class="nm" href="#/block/${encodeURIComponent(id)}">${tex(L(B[id].name))}</a><div class="meta"><span class="w">${esc(t.st[st])}</span>${r && r.names.length ? `<span class="ln-name">${r.names.map(leanLink).join(" ")}</span>` : ""}</div></div></li>`;
     }).join("")}</ul>
     <details class="recfold"><summary>${esc(t.record)}</summary><div class="record">${tex(L(A.formal))}</div>${recHelp()}</details></section>`);
 
   const html = `<div class="wrap">
-    ${crumbs([[t.crumbFam, "#/"], [waveName(f.wave)], [f.id]])}
+    ${crumbs([[t.crumbFam, "#/"], [topicName(topicOf(f))], [f.id]])}
     <header class="page-head">
       <p class="eyebrow">${esc(t.famEyebrow(f.id))}</p>
       <h1>${esc(L(f.name))}</h1>
@@ -39481,8 +39747,7 @@ const ZI = { in: zicon("M8 3v10M3 8h10"), out: zicon("M3 8h10"), fit: zicon("M2.
 function graphView(arg, arg2) {
   const t = T(), all = tally(D.blocks.map(b => b.id));
   const famId = arg !== "b" && FAM[arg] ? arg : "", blockId = arg === "b" && B[arg2] ? arg2 : "";
-  const waves = [...new Set(D.families.map(f => f.wave))].sort((a, b) => a - b);
-  const famOpts = `<option value="">${esc(t.mapAll)}</option>` + waves.map(w => `<optgroup label="${esc(waveName(w))}">${D.families.filter(f => f.wave === w).map(f => `<option value="${esc(f.id)}"${f.id === famId ? " selected" : ""}>${esc(f.id)} · ${esc(L(f.name))}</option>`).join("")}</optgroup>`).join("");
+  const famOpts = `<option value="">${esc(t.mapAll)}</option>` + TOPICS.map(tp => `<optgroup label="${esc(topicName(tp))}">${tp.fams.map(f => `<option value="${esc(f.id)}"${f.id === famId ? " selected" : ""}>${esc(f.id)} · ${esc(L(f.name))}</option>`).join("")}</optgroup>`).join("");
   const nAreas = D.categories.filter(c => D.blocks.some(b => b.cat === c.id)).length;
   const zbtn = k => `<button type="button" data-z="${k}" title="${esc(t["zoom" + k])}" aria-label="${esc(t["zoom" + k])}">${ZI[k.toLowerCase()]}</button>`;
   const html = `<div class="mapview">
@@ -39544,7 +39809,6 @@ function block(id) {
   const b = B[id]; if (!b) return null;
   const t = T(), st = status(id);
   const built = EDGES.filter(e => e.block === id), used = EDGES.filter(e => e.uses === id);
-  const olds = (D.old_card_map || []).filter(m => m.new.includes(id)).map(m => m.old);
   const facts = [`<li>${glyph(st)}${esc(t.st[st])}</li>`, `<li>${esc(L(CAT[b.cat]))}</li>`];
   if (b.target && FAM[b.target]) facts.push(`<li>${esc(t.targetOf)} <a href="#/family/${encodeURIComponent(b.target)}">${esc(b.target)}</a></li>`);
   if (b.role === "input") facts.push(`<li>${esc(t.roleInput)}</li>`);
@@ -39568,9 +39832,7 @@ function block(id) {
       <aside class="side">
         <section><h3>${esc(t.fCov)}</h3>${covRows(b)}</section>
         <section><h3>${esc(t.fFound)}</h3><ul class="found">${(b.found || []).map(([s, loc]) => `<li><a href="#/sources/${encodeURIComponent(s)}">${esc(SRC[s] ? SRC[s].short : s)}</a><span class="loc">${tex(loc)}</span></li>`).join("")}</ul></section>
-        ${b.families && b.families.length ? `<section><h3>${esc(t.fFam)}</h3><div class="chips">${b.families.map(famChip).join("")}</div><p class="muted" style="font-size:.8125rem;margin-top:8px">${esc(t.fFamNote)}</p></section>` : ""}
-        ${olds.length ? `<section><h3>${esc(t.fOld)}</h3><p class="mono muted">${esc(olds.join(", "))}</p></section>` : ""}
-      </aside>
+        ${b.families && b.families.length ? `<section><h3>${esc(t.fFam)}</h3><div class="chips">${b.families.map(famChip).join("")}</div><p class="muted" style="font-size:.8125rem;margin-top:8px">${esc(t.fFamNote)}</p></section>` : ""}      </aside>
     </div>
   </div>`;
   return { title: L(b.name), html };
@@ -39638,10 +39900,11 @@ function about(focus) {
     <section class="sec"><h2>${esc(t.scopeH)}</h2><div class="prose"><p>${esc(t.scopeP)}</p></div></section>
     <section class="sec" id="about-process"><h2>${esc(t.procH)}</h2><div class="prose"><p>${esc(t.procP)}</p><ol>${t.procSteps.map(p => `<li>${esc(p)}</li>`).join("")}</ol></div></section>
     ${META.repo ? `<section class="sec"><h2>${esc(t.leanSrcH)}</h2><div class="prose"><p>${esc(t.leanSrcP)}</p><p><a href="${esc(META.repo)}" target="_blank" rel="noopener">${esc(META.repo.replace(/^https:\/\//, ""))}</a></p></div></section>` : ""}
+    ${MODELS.length ? `<section class="sec"><h2>${esc(t.modelsH)}</h2><p class="hint">${esc(t.modelsP)}</p><div class="chips">${MODELS.map(id => chip(id)).join("")}</div></section>` : ""}
     <section class="sec" id="about-records"><h2>${esc(t.termsH)}</h2><p class="hint">${esc(t.termsP)}</p><dl class="terms">${t.terms.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl></section>
     <section class="sec"><h2>${esc(t.nameH)}</h2><div class="prose"><p>${esc(t.nameP)}</p></div></section>
-    <section class="sec"><h2>${esc(t.renH)}</h2><p class="hint">${esc(t.renP)}</p>
-      <div class="tbl-wrap" style="max-width:46rem"><table class="tbl"><thead><tr>${t.renCols.map(c => `<th>${esc(c)}</th>`).join("")}</tr></thead><tbody>${Object.keys(al).sort().map(o => `<tr><td class="mono">${esc(o)}</td><td class="mono"><a href="#/family/${encodeURIComponent(al[o])}">${esc(al[o])}</a></td><td>${esc(FAM[al[o]] ? L(FAM[al[o]].name) : "")}</td></tr>`).join("")}</tbody></table></div></section>
+    <section class="sec"><details class="aside-fold"><summary>${esc(t.renH)}</summary><p class="hint">${esc(t.renP)}</p>
+      <div class="tbl-wrap" style="max-width:46rem"><table class="tbl"><thead><tr>${t.renCols.map(c => `<th>${esc(c)}</th>`).join("")}</tr></thead><tbody>${Object.keys(al).sort().map(o => `<tr><td class="mono">${esc(o)}</td><td class="mono"><a href="#/family/${encodeURIComponent(al[o])}">${esc(al[o])}</a></td><td>${esc(FAM[al[o]] ? L(FAM[al[o]].name) : "")}</td></tr>`).join("")}</tbody></table></div></details></section>
   </div>`;
   /* #/about/records opens at the list of terms, where the folded records point */
   return { title: t.aboutH, html, keepScroll: focus === "records", after() {
@@ -39652,14 +39915,15 @@ function about(focus) {
 function changelog() {
   const t = T();
   const links = []; String(L(D.previous_version)).replace(/<a href="([^"]+)">([^<]+)<\/a>/g, (m, href, txt) => { links.push([href, txt]); return m; });
-  /* Only the pages that sit next to this one are linked (the build lists them); the rest are named as text. */
+  /* Only the pages that sit next to this one are linked (the build lists them); the rest are named as text.
+     A copy of the site that has none of them (the public one) says so in a sentence and lists no names. */
   const here = new Set(META.pages || []), nHere = links.filter(([href]) => here.has(href)).length;
-  const earlierP = nHere === links.length ? t.logEarlierP : nHere ? t.logEarlierSome : t.logEarlierOff;
+  const earlierP = nHere === links.length ? t.logEarlierP : nHere ? t.logEarlierSome : t.logEarlierOff(links.length);
   const html = `<div class="wrap">
     <header class="page-head" style="padding-top:44px"><h1>${esc(t.logH)}</h1></header>
     <section class="sec" style="padding-top:0"><h2>${esc(t.logThis(META.version))}</h2><div class="prose"><div>${fold(tex(L(D.version)), 6, "vernote")}</div>${META.legacy ? `<p class="muted">${esc(t.logLegacy)} <a href="${esc(META.legacy)}">${esc(META.legacy)}</a></p>` : ""}</div>${recHelp()}</section>
     <section class="sec"><h2>${esc(t.logEarlier)}<span class="count">${links.length}</span></h2><p class="hint">${esc(earlierP)}</p>
-      <ul class="verlist">${links.map(([href, txt]) => here.has(href) ? `<li><a href="${esc(href)}">${esc(txt)}</a></li>` : `<li>${esc(txt)}</li>`).join("")}</ul></section>
+      ${nHere ? `<ul class="verlist">${links.map(([href, txt]) => here.has(href) ? `<li><a href="${esc(href)}">${esc(txt)}</a></li>` : `<li>${esc(txt)}</li>`).join("")}</ul>` : ""}</section>
   </div>`;
   return { title: t.logH, html };
 }
@@ -39729,8 +39993,9 @@ function parse() {
   const p = h.replace(/^#\/?/, "").split("/").map(x => { try { return decodeURIComponent(x); } catch (e) { return x; } });
   return { name: p[0] || "home", arg: p[1] || "", arg2: p[2] || "" };
 }
-const NAV = [["home", "#/"], ["graph", "#/graph"], ["blocks", "#/blocks"], ["sources", "#/sources"], ["about", "#/about"], ["log", "#/changelog"]];
-const navKey = r => r.name === "family" ? "home" : r.name === "block" ? "blocks" : r.name === "changelog" ? "log" : r.name;
+/* The Changelog is a record, not a way into the library: it is reached from the footer, not from the top bar (2026-12-02). */
+const NAV = [["home", "#/"], ["graph", "#/graph"], ["blocks", "#/blocks"], ["sources", "#/sources"], ["about", "#/about"]];
+const navKey = r => r.name === "family" ? "home" : r.name === "block" ? "blocks" : r.name === "changelog" ? "" : r.name;
 function build(r) {
   const V = Q.views;
   switch (r.name) {
@@ -39776,7 +40041,7 @@ function renderChrome() {
   const q = document.getElementById("q"); q.placeholder = t.searchPh; q.setAttribute("aria-label", t.searchPh);
   document.querySelectorAll("#langseg button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
   paintTheme();
-  document.getElementById("foot").innerHTML = `<p>${esc(t.foot1(META.file, META.version))}</p>`
+  document.getElementById("foot").innerHTML = `<p>${esc(t.foot1(META.file, META.version))} <a href="#/changelog">${esc(t.nav.log)}</a></p>`
     + (META.repo ? `<p>${esc(t.footRepo)} <a href="${esc(META.repo)}" target="_blank" rel="noopener">${esc(META.repo.replace(/^https:\/\//, ""))}</a></p>` : "");
 }
 /* ---------- visit counts ----------
