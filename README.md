@@ -9,7 +9,7 @@ This repository holds two things:
 
 [![The block library: families, and the whole blueprint as a graph](img/qalglib-home.png)](img/qalglib-graph.png)
 
-This copy is library version 2026-11-28-3. The file `VERSION` gives the commit it was made from.
+This copy is library version 2026-12-02. The file `VERSION` gives the commit it was made from. That is a commit of the project's working repository, which is not public.
 
 ## What "formalized" means here
 
@@ -27,6 +27,8 @@ Statements and proofs are written by AI coding agents that work under written ru
 - the statement was frozen before it was proved, and its file has not changed since;
 - an independent review, by a separate AI agent, has compared the Lean statement with the source theorem.
 
+Three main theorems rest on one result that is not proved here: the Golden–Thompson inequality, `Tr e^{A+B} ≤ Tr(e^A e^B)` for Hermitian matrices `A` and `B`. Many papers use it and it has a proof in the literature, but no proof of it is readable in the project's sources, and Mathlib does not have one. It is stated as a proposition in `lean/QCertBench/FLAGGED/GoldenThompson.lean`. It is not an axiom: `MMW.statement2`, `MMW.statement3` and `BSSDP.statement` take it as an explicit hypothesis, which their types show (`GoldenThompson → Statement2`).
+
 For most records the check of the frozen statement by a person is still pending. The record of each block says so ("owner check pending"). The page's **About** view explains the steps and the terms that the records use.
 
 ## Checking it yourself
@@ -35,8 +37,13 @@ For most records the check of the frozen statement by a person is still pending.
 cd lean
 lake exe cache get                 # prebuilt Mathlib
 lake build QCertBench.QPE.Main     # one item
-lake build                         # everything: about 2,300 modules, which takes a long time
+lake build QCertBench.QPE.Audit    # prints the axioms of that item's main theorem
+lake build                         # every statement and proof: about 2,060 modules, which takes a long time
 ```
+
+`lake build` builds what `QCertBench.lean` imports, which is every module except the `Audit` ones. Build an `Audit` module by name, as above, to see the axioms.
+
+On macOS, if `lake exe cache get` stops with `Too many open files`, run `ulimit -n 10240` in that shell first.
 
 Each item is a folder `lean/QCertBench/<ITEM>/`. In most of them:
 
@@ -45,12 +52,19 @@ Each item is a folder `lean/QCertBench/<ITEM>/`. In most of them:
 - `Sanity.lean` shows that the hypotheses can hold together, so the statement is not vacuous.
 - `Audit.lean` prints the axioms of the main theorem.
 
-On the page, a proved block gives its Lean name and the file and line of the theorem.
+Some folders differ:
+
+- **More than one statement file** (`Statement2.lean`, `Statement3.lean`, `StatementWalk.lean`). A frozen statement is never edited, so a later reading or a further claim goes into a new file and is proved under its own name (`statement2 : Statement2`). The header of the later file says how it differs from the earlier one.
+- **`ODETAYLORLS`** is the one item that does not prove its `Statement.lean`. One clause of that file is a bound as the source prints it, and the source's proof does not give that bound. The item proves `Statement2`, which has the bound the proof gives, and `statement_of_theorem7` shows that `Statement` would follow from the printed clause.
+- **Definitions only.** A few items formalize definitions and no theorem of the source, for example `PINVSTATE`, `GLSSOLVER` and `DILATION`. They have `Defs.lean` and `Sanity.lean` and no `Main.lean`, and the page shows their blocks as partly proved.
+
+On the page, a proved block gives its Lean names and the file and line of each.
 
 ## Names and references
 
 - The Lean namespace is `QCertBench`, the project's earlier name. Accepted statements are frozen, so the namespace was not renamed.
-- Headers in the Lean files refer to `items/<ITEM>/ITEM.md`, to `AGENTS.md` and to review records. Those are files of the project's working repository, which is not part of this one.
+- Headers in the Lean files refer to `items/<ITEM>/ITEM.md`, to `items/FLAGGED_RESULTS.md`, to `AGENTS.md` and to review records. Those are files of the project's working repository, which is not part of this one.
+- The Lean files cite open points in the sources by number (`QPE-5`, `MBS-15`). The page lists them under each family; type a number into the page's search box to open it.
 
 ## Licence
 
