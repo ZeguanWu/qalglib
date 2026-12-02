@@ -1,0 +1,3 @@
+# Frozen statement files are identified by their SHA-256, so Lean sources are stored
+# byte for byte: no line-ending conversion.
+*.lean -text
