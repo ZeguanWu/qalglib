@@ -39751,12 +39751,17 @@ function renderChrome() {
    address in which the route stands in for a path (#/family/HHL is sent as .../family/HHL), because
    Analytics drops the part after "#". The page shows nothing about the counting (owner decision,
    2026-12-02); the owner reads the numbers in Google Analytics.
-   A view is counted once. The tag's own page view is off (send_page_view). The tag can also report
-   "page changes based on browser history events", if that is switched on in the stream's settings;
-   those would count a view a second time, under its "#" address. So they are given nothing to
-   report: the popstate event that a change of "#..." fires is stopped before the tag's listener, the
-   hashchange event stops at this page's own listener, and the page rewrites its address with the
-   browser's replaceState (Q.replaceUrl), not through the one the tag wraps.
+   A view is counted once (checked on 2026-12-02 against the owner's data stream, with a test page
+   that recorded what the tag would send):
+   - On load the tag sends a page view by itself. With this stream it does so even when the page's
+     config command says send_page_view: false, so the page does not send one of its own. It sets the
+     view's title and address beforehand (gtag "set"), and the tag's page view carries them.
+   - On a later change of view the page sets them again and sends the page view itself.
+   - The tag can also report "page changes based on browser history events", which the stream has
+     switched on. To keep those from counting a view a second time, they are given nothing to report:
+     the popstate event that a change of "#..." fires is stopped before the tag's listener, the
+     hashchange event stops at this page's own listener, and the page rewrites its address with the
+     browser's replaceState (Q.replaceUrl), not through the one the tag wraps.
    A browser that sends Do Not Track or Global Privacy Control is not counted. */
 const GA = META.ga || "";
 let gaOn = false;
@@ -39768,15 +39773,19 @@ function visitsStart() {
   if (!GA || navigator.globalPrivacyControl === true || navigator.doNotTrack === "1" || window.doNotTrack === "1") return;
   gaOn = true;
   window.addEventListener("popstate", ev => ev.stopImmediatePropagation(), true);
+  gtag("set", gaPage());      /* for the page view the tag sends on load */
   gtag("js", new Date());
-  gtag("config", GA, { send_page_view: false });
+  gtag("config", GA);
   const s = document.createElement("script"); s.async = true; s.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(GA);
   document.head.appendChild(s);
 }
-function gaView() {
+function gaPage() {
+  return { page_title: document.title, page_location: location.origin + location.pathname.replace(/[^/]*$/, "") + (location.hash || "").replace(/^#\/?/, "") };
+}
+function gaView() {     /* a later change of view */
   if (!gaOn) return;
-  const r = (location.hash || "").replace(/^#\/?/, "");
-  gtag("event", "page_view", { page_title: document.title, page_location: location.origin + location.pathname.replace(/[^/]*$/, "") + r });
+  gtag("set", gaPage());
+  gtag("event", "page_view");
 }
 
 window.addEventListener("hashchange", ev => {
@@ -39884,7 +39893,6 @@ route = parse();
 renderChrome();
 render();
 visitsStart();
-gaView();
 })();
 </script>
 </body>
