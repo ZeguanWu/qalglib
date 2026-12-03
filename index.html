@@ -704,6 +704,29 @@ body[data-route="graph"] .foot .wrap { margin-top: 0; border-top: 0; }
 .golink { font-size: .875rem; font-weight: 500; color: var(--ink-2); text-decoration: none; white-space: nowrap; }
 .golink:hover { color: var(--ink); text-decoration: underline; }
 
+/* ---------- reuse & AI prompt page ---------- */
+.reuse-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-bottom: 22px; }
+.rstep { background: var(--surface); border: 1px solid var(--rule); border-radius: 12px; padding: 15px 18px 16px; display: grid; gap: 6px; align-content: start; }
+.rstep h3 { font-size: .9375rem; font-weight: 600; color: var(--ink); }
+.rstep p { font-size: .8563rem; line-height: 1.56; color: var(--ink-2); }
+.prompt-card { background: var(--surface); border: 1px solid var(--rule-2); border-radius: 14px; padding: 20px 22px 22px; display: grid; gap: 14px; }
+.prompt-inputs { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1.2fr) minmax(0, .8fr); gap: 12px; }
+.prompt-inputs label { display: grid; gap: 5px; font-size: .7813rem; font-weight: 600; color: var(--ink-2); }
+.prompt-inputs input { width: 100%; font: 400 .9rem/1.4 var(--font-ui); color: var(--ink); background: var(--bg); border: 1px solid var(--rule-2); border-radius: 8px; padding: 7px 11px; }
+.prompt-inputs input::placeholder { color: var(--ink-3); }
+.prompt-inputs input:focus { outline: 2px solid var(--accent); outline-offset: 1px; background: var(--surface); }
+.prompt-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+.btn.copied { background: var(--ok); border-color: var(--ok); color: #fff; }
+.prompt-pre { margin: 0; max-height: 29rem; overflow: auto; background: var(--wash); border: 1px solid var(--rule); border-radius: 10px; padding: 14px 16px; font: 400 .8125rem/1.58 var(--font-mono); color: var(--ink); white-space: pre-wrap; overflow-wrap: anywhere; }
+.cheat-tbl td { vertical-align: top; }
+.cheat-dom { font-weight: 600; font-size: .9rem; color: var(--ink); line-height: 1.4; }
+.cheat-imp { white-space: nowrap; line-height: 1.65; }
+.cheat-imp code, .cheat-decl code { font: 500 .7813rem/1.5 var(--font-mono); background: var(--wash); border-radius: 4px; padding: 1px 5px; color: var(--ink); }
+.cheat-decl { font-size: .8125rem; line-height: 1.6; color: var(--ink-2); overflow-wrap: anywhere; }
+.reuse-cta { margin-top: 10px; padding-top: 8px; border-top: 1px dashed var(--rule); font-size: .8125rem; font-weight: 500; color: var(--ink-2); }
+.reuse-cta a { text-decoration: underline; text-decoration-color: var(--rule-2); text-underline-offset: 3px; }
+.reuse-cta a:hover { color: var(--ink); text-decoration-color: currentColor; }
+
 /* ---------- footer ---------- */
 .foot { margin-top: auto; }
 .foot .wrap { border-top: 1px solid var(--rule); margin-top: 72px; padding-top: 22px; padding-bottom: calc(40px + env(safe-area-inset-bottom, 0px)); display: grid; gap: 6px; font-size: .8125rem; color: var(--ink-3); }
@@ -712,6 +735,7 @@ body[data-route="graph"] .foot .wrap { margin-top: 0; border-top: 0; }
 @media (max-width: 900px) {
   .hero-grid { grid-template-columns: 1fr; }
   .split { grid-template-columns: 1fr; }
+  .reuse-steps, .prompt-inputs { grid-template-columns: 1fr; }
   .audit-band1 { grid-template-columns: 1fr; }
   .audit-cols-head { display: none; }
   .audit-pair { grid-template-columns: 1fr; }
@@ -38925,7 +38949,7 @@ function closure(roots) { const s = new Set(); const st = roots.slice(); while (
 const UI = {
   en: {
     brand: "Block library", skip: "Skip to content",
-    nav: { home: "Families", graph: "Graph", blocks: "Blocks", sources: "Sources", about: "About", log: "Changelog" },
+    nav: { home: "Families", graph: "Graph", blocks: "Blocks", sources: "Sources", reuse: "Reuse & Prompt", about: "About", log: "Changelog" },
     mapH: "The whole blueprint", mapP: (nb, na, touch) => `${nb} blocks in ${na} areas, with the areas the rest is built on at the bottom. ` + (touch ? "Pinch to zoom, drag to move, tap a block for its statement and its links." : "Scroll to zoom, drag to move, rest on a block to trace its links."),
     mapBundle: "areas linked (heavier: more links)",
     mapFocus: "Family", mapAll: "Whole library", mapCross: "Every link between areas", mapDep: "is built on", mapUse: "is used by",
@@ -38937,7 +38961,7 @@ const UI = {
     heroEyebrow: v => `Block library · version ${v}`,
     heroTitle: "A shared blueprint for formalizing quantum algorithms",
     heroLede: (nf, nb) => `QAlgLib formalizes theorems from quantum-algorithm papers and textbooks in Lean 4. This library is the plan: ${nf} families, each with target theorems in a fixed source, broken into ${nb} blocks that the literature names and teaches. Shared blocks appear once.`,
-    heroBrowse: "Browse the families", heroHow: "How to read the library", heroFirst: "Good first reads",
+    heroBrowse: "Browse the families", heroHow: "How to read the library", heroReuse: "Formalize your paper with AI →", heroFirst: "Good first reads",
     facts: {
       fam: ["families", "each with target theorems in a fixed source version"],
       blk: ["blocks", "named results that the proofs are built from"],
@@ -39031,11 +39055,30 @@ const UI = {
     logEarlierSome: "Earlier pages are kept unchanged. A version without a link has no page in this copy of the site.",
     logEarlierOff: n => `The ${n} earlier versions and their pages are kept unchanged in the project's working repository. They are not part of this copy of the site.`,
     foot1: (file, ver) => `Data: ${file} (embedded), library version ${ver}. Built by blueprint/src/build_site.pl.`,
-    logLegacy: "This version in the earlier page design:"
+    logLegacy: "This version in the earlier page design:",
+    reuse: {
+      eyebrow: "Reuse QAlgLib · AI agent prompt",
+      title: "Formalize your own paper on top of QAlgLib",
+      lede: "Hand your paper and the prompt below to an AI coding agent (Claude Code, Codex, Antigravity, Cursor). Instead of starting from scratch, your agent imports QAlgLib's Lean 4 definitions and proved theorems (circuits, query complexity, QPE, block-encodings, QSP, QSVT, Trotter, density matrices, Pauli/Clifford, MBQC) and produces a kernel-checked proof plus a human-auditable Paper ↔ Lean report.",
+      steps: [
+        ["1. Fill in your target (optional)", "Enter your paper path or arXiv ID, target theorem(s), and a new module name below — or leave blank to keep placeholders."],
+        ["2. Copy & paste into your agent", "Paste the prompt into Claude Code, Codex, Antigravity, or Cursor in a working folder with Lean 4 (elan) installed."],
+        ["3. Audit Statement.lean & AUDIT_REPORT.md", "The prompt enforces non-vacuity (Sanity.lean), universal oracle hypotheses, quantifier order, and #print axioms before reporting completion."]
+      ],
+      fPaper: "Paper (PDF / TeX path or arXiv ID)", phPaper: "e.g. arXiv:2401.12345v1 or ./my_paper.tex",
+      fThm: "Target theorem(s) / lemma(s)", phThm: "e.g. Theorem 1 and Corollary 2",
+      fMod: "New Lean module folder", phMod: "e.g. MYPAPER",
+      copyBtn: "Copy AI prompt", copiedBtn: "✓ Copied to clipboard",
+      rawFile: "View PROMPT.md on GitHub",
+      cheatH: "Shared models & reusable entry-point modules",
+      cheatP: "Key QCertBench.* modules your formalization can import directly. Click any block chip to inspect its side-by-side Natural ↔ Lean statements.",
+      cheatCols: ["Domain & blocks", "Lean import(s)", "Namespace & key reusable declarations"],
+      blkCta: "Formalizing your own paper? Copy the AI reuse prompt →"
+    }
   },
   zh: {
     brand: "构件库", skip: "跳到正文",
-    nav: { home: "算法族", graph: "总图", blocks: "构件", sources: "来源", about: "说明", log: "更新记录" },
+    nav: { home: "算法族", graph: "总图", blocks: "构件", sources: "来源", reuse: "复用与提示词", about: "说明", log: "更新记录" },
     mapH: "蓝图全图", mapP: (nb, na, touch) => `${na} 个领域中的 ${nb} 个构件，越基础的领域越靠下。` + (touch ? "双指缩放，拖动平移；点按构件可查看它的陈述和连线。" : "滚轮缩放，拖动平移；把指针停在构件上可看清它的连线。"),
     mapBundle: "领域之间有依赖（越粗越多）",
     mapFocus: "算法族", mapAll: "整个构件库", mapCross: "全部跨领域连线", mapDep: "建立在", mapUse: "被使用于",
@@ -39047,7 +39090,7 @@ const UI = {
     heroEyebrow: v => `构件库 · ${v} 版`,
     heroTitle: "形式化量子算法的共享蓝图",
     heroLede: (nf, nb) => `QAlgLib 用 Lean 4 形式化量子算法论文与教材中的定理。本构件库是其蓝图：${nf} 个算法族，每个族的目标是某一固定来源中的定理，并拆分为文献命名和讲授的 ${nb} 个构件。共享的构件只出现一次。`,
-    heroBrowse: "浏览算法族", heroHow: "如何阅读本构件库", heroFirst: "推荐先读",
+    heroBrowse: "浏览算法族", heroHow: "如何阅读本构件库", heroReuse: "用 AI 复用本库形式化你的论文 →", heroFirst: "推荐先读",
     facts: {
       fam: ["个算法族", "每个族的目标定理取自某一固定版本的来源"],
       blk: ["个构件", "证明所依赖的有名结果"],
@@ -39141,7 +39184,26 @@ const UI = {
     logEarlierSome: "早期页面原样保留。没有链接的版本，其页面不在本站这份副本里。",
     logEarlierOff: n => `此前的 ${n} 个版本及其页面原样保存在项目的工作仓库中，不包含在本站这份副本里。`,
     foot1: (file, ver) => `数据：${file}（已嵌入），构件库 ${ver} 版。由 blueprint/src/build_site.pl 生成。`,
-    logLegacy: "本版的旧版页面："
+    logLegacy: "本版的旧版页面：",
+    reuse: {
+      eyebrow: "复用 QAlgLib · AI 形式化提示词",
+      title: "调用 QAlgLib 形式化你自己的量子论文",
+      lede: "将你自己的论文与下方提示词交给 AI 编程智能体（Claude Code、Codex、Antigravity、Cursor 等）。智能体无需从零造轮子，而是直接 import 本库已形式化的电路、查询模型、QPE、块编码、QSP、QSVT、Trotter、密度算子、Pauli/Clifford 与 MBQC 定理，输出通过 Lean 4 内核校验的证明与供人工核对的 Paper ↔ Lean 对账报告。",
+      steps: [
+        ["1. 填入目标论文（可选）", "在下方填入你的论文 PDF/TeX 路径或 arXiv 号、目标定理及新模块名（留空则保留占位符）。"],
+        ["2. 一键复制并粘贴给 AI", "在装有 Lean 4（elan）的工作目录中，把完整 Prompt 粘贴给 Claude Code、Codex、Antigravity 或 Cursor。"],
+        ["3. 审阅 Statement.lean 与对账报告", "提示词强制要求非空性检验（Sanity.lean）、预言机全称假设、量词顺序一致与公理检查（Audit.lean），并生成逐句对照报告。"]
+      ],
+      fPaper: "论文路径（PDF / TeX 或 arXiv 号）", phPaper: "例如 arXiv:2401.12345v1 或 ./my_paper.tex",
+      fThm: "目标定理 / 引理", phThm: "例如 Theorem 1 and Corollary 2",
+      fMod: "新 Lean 模块文件夹名", phMod: "例如 MYPAPER",
+      copyBtn: "复制完整 AI Prompt", copiedBtn: "✓ 已复制到剪贴板",
+      rawFile: "在 GitHub 查看 PROMPT.md",
+      cheatH: "核心共享模型与常用 import 速查表",
+      cheatP: "形式化新论文时最常直接引用的 QCertBench.* 模块。点击左侧构件标签可直接查看其自然语言 ↔ Lean 双栏对账页。",
+      cheatCols: ["领域与构件", "Lean 导入路径（import）", "命名空间与核心可复用声明"],
+      blkCta: "想复用本库形式化你自己的论文？获取 AI 提示词 →"
+    }
   }
 };
 let lang = "en";
@@ -42313,7 +42375,7 @@ function home() {
         <p class="eyebrow">${esc(t.heroEyebrow(META.version))}</p>
         <h1>${esc(t.heroTitle)}</h1>
         <p class="lede">${esc(t.heroLede(D.families.length, D.blocks.length))}</p>
-        <div class="hero-links"><button type="button" class="btn" data-scroll="fam-index">${esc(t.heroBrowse)}</button><a class="btn ghost" href="#/about">${esc(t.heroHow)}</a></div>
+        <div class="hero-links"><button type="button" class="btn" data-scroll="fam-index">${esc(t.heroBrowse)}</button><a class="btn ghost" href="#/reuse">${esc(t.heroReuse)}</a><a class="btn ghost" href="#/about">${esc(t.heroHow)}</a></div>
         ${firsts.length ? `<div class="hero-first"><span>${esc(t.heroFirst)}</span><div class="chips">${firsts.map(id => `<a class="chip" href="#/family/${encodeURIComponent(id)}">${glyph("full")}<span>${esc(L(FAM[id].name))}</span></a>`).join("")}</div></div>` : ""}
       </section>
       <section class="cover">
@@ -42568,7 +42630,7 @@ function block(id) {
         ${L(b.granularity) ? `<details class="gran-fold"><summary>${esc(t.fWhyFold)}</summary><p class="why">${tex(L(b.granularity))}</p></details>` : ""}
       </div>
       <aside class="side">
-        <section><h3>${esc(t.fCov)}</h3>${covRows(b)}</section>
+        <section><h3>${esc(t.fCov)}</h3>${covRows(b)}${hasLean ? `<p class="reuse-cta"><a href="#/reuse">${esc(t.reuse.blkCta)}</a></p>` : ""}</section>
         <section><h3>${esc(t.fFound)}</h3><ul class="found">${(b.found || []).map(([s, loc]) => `<li><div class="found-top"><a href="#/sources/${encodeURIComponent(s)}">${esc(SRC[s] ? SRC[s].short : s)}</a>${Q.sourceExtLink(s)}</div><span class="loc">${Q.texRefs(loc)}</span></li>`).join("")}</ul></section>
         ${b.families && b.families.length ? `<section><h3>${esc(t.fFam)}</h3><div class="chips">${b.families.map(famChip).join("")}</div><p class="muted" style="font-size:.8125rem;margin-top:8px">${esc(t.fFamNote)}</p></section>` : ""}      </aside>
     </div>
@@ -42638,7 +42700,7 @@ function about(focus) {
     <section class="sec"><h2>${esc(t.scopeH)}</h2><div class="prose"><p>${esc(t.scopeP)}</p></div></section>
     <section class="sec" id="about-process"><h2>${esc(t.procH)}</h2><div class="prose"><p>${esc(t.procP)}</p><ol>${t.procSteps.map(p => `<li>${esc(p)}</li>`).join("")}</ol></div></section>
     ${META.repo ? `<section class="sec"><h2>${esc(t.leanSrcH)}</h2><div class="prose"><p>${esc(t.leanSrcP)}</p><p><a href="${esc(META.repo)}" target="_blank" rel="noopener">${esc(META.repo.replace(/^https:\/\//, ""))}</a></p></div></section>` : ""}
-    ${MODELS.length ? `<section class="sec"><h2>${esc(t.modelsH)}</h2><p class="hint">${esc(t.modelsP)}</p><div class="chips">${MODELS.map(id => chip(id)).join("")}</div></section>` : ""}
+    ${MODELS.length ? `<section class="sec"><h2>${esc(t.modelsH)}</h2><p class="hint">${esc(t.modelsP)}</p><div class="chips">${MODELS.map(id => chip(id)).join("")}</div><p class="reuse-cta"><a href="#/reuse">${esc(t.reuse.blkCta)}</a></p></section>` : ""}
     <section class="sec" id="about-records"><h2>${esc(t.termsH)}</h2><p class="hint">${esc(t.termsP)}</p><dl class="terms">${t.terms.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl></section>
     <section class="sec"><h2>${esc(t.nameH)}</h2><div class="prose"><p>${esc(t.nameP)}</p></div></section>
     <section class="sec"><details class="aside-fold"><summary>${esc(t.renH)}</summary><p class="hint">${esc(t.renP)}</p>
@@ -42700,7 +42762,296 @@ function closePeek() {
 }
 function leave() { peekId = null; peekEl.classList.remove("open"); if (graph) graph.destroy(); graph = null; scopeIds = null; onMap = false; cleanup.forEach(f => f()); cleanup = []; }
 
-Q.views = { home, family, block, blocks, sources, about, changelog, graph: graphView };
+const CHEAT_ROWS = [
+  {
+    en: "Qubit registers, gates, circuits & Born-rule measurement",
+    zh: "量子比特寄存器、基本门、量子电路与 Born 测量",
+    blocks: ["circuit", "measure", "uncompute"],
+    imps: ["QCertBench.CIRCUIT.Model", "QCertBench.CIRCUIT.Basic"],
+    decls: "namespace QCertBench.CIRCUIT: Qubits n, State n, Op n, ket, act, tensor, embed, op1, controlled, Gate, Instr, Circuit, Circuit.eval, Circuit.size, measProj, prob"
+  },
+  {
+    en: "Black-box query model & syntactic access permissions",
+    zh: "黑盒查询模型与受控/逆访问权限控制",
+    blocks: ["query", "kickback"],
+    imps: ["QCertBench.AA.Query", "QCertBench.KICKBACK.Main"],
+    decls: "namespace QCertBench.Query: Access (inverse / controlled flags), BoxSym, QSym, Program, Program.eval, Program.run, Program.queries, Program.calls, bitOracle, phaseOracle"
+  },
+  {
+    en: "Amplitude amplification, QFT & Quantum phase estimation",
+    zh: "振幅放大、量子傅里叶变换与相位估计",
+    blocks: ["rot2", "aa", "aaunk", "qft", "qpe"],
+    imps: ["QCertBench.AA.Main", "QCertBench.AAUNK.Main", "QCertBench.QFT.Defs", "QCertBench.QPE.Defs", "QCertBench.QPE.Main"],
+    decls: "QCertBench.AA.statement, QCertBench.QFT.qftCircuit, QCertBench.QPE.qpeProgram, QCertBench.QPE.amp, QCertBench.QPE.circDist, QCertBench.QPE.statement"
+  },
+  {
+    en: "Block-encodings & algebra of block-encodings",
+    zh: "块编码定义及其线性组合、乘积代数",
+    blocks: ["blockenc", "belincomb", "beprod"],
+    imps: ["QCertBench.BLOCKENC.Model", "QCertBench.BELINCOMB.Main", "QCertBench.BEPROD.Main"],
+    decls: "namespace QCertBench.BLOCKENC: IsBlockEncoding α a ε A U, IsStandardForm, zeroProj, pad; linear combinations (BELINCOMB) & products (BEPROD)"
+  },
+  {
+    en: "LCU, Qubitization, QSP & QSVT",
+    zh: "酉线性组合（LCU）、量子比特化、量子信号处理与 QSVT",
+    blocks: ["lcuexact", "qubitization", "qspchar", "qsp", "qsvt"],
+    imps: ["QCertBench.LCUEXACT.Main", "QCertBench.QUBITIZATION.Model", "QCertBench.QSPCHAR.Main", "QCertBench.QSP.Main", "QCertBench.QSVT.Main"],
+    decls: "QCertBench.QUBITIZATION.sig, IsIterate; QCertBench.QSP.theorem2, QCertBench.QSP.core; QCertBench.QSVT.statement"
+  },
+  {
+    en: "Product formulas, Sparse access & Hamiltonian simulation",
+    zh: "Trotter 乘积公式、稀疏矩阵预言机与哈密顿量模拟",
+    blocks: ["trotter", "sparse", "hamsim", "taylorsim", "qubsim"],
+    imps: ["QCertBench.TROTTER.Statement", "QCertBench.TROTTER.Main", "QCertBench.HAMSIM.Sparse", "QCertBench.TAYLORSIM.Main", "QCertBench.QUBSIM.Main"],
+    decls: "QCertBench.TROTTER.productFormula, IsOrder; namespace QCertBench.Sparse: IsRowSparse, ValueCode, IsRowOracle, IsValueOracle, IsPositionOracle"
+  },
+  {
+    en: "Density operators, CPTP channels, Distances & SVD",
+    zh: "密度算子、量子信道、迹距离、保真度、钻石范数与 SVD",
+    blocks: ["density", "cptp", "tracedist", "fidelity", "diamond", "svd"],
+    imps: ["QCertBench.DENSITY.Model", "QCertBench.CPTP.Main", "QCertBench.TRACEDIST.Main", "QCertBench.FIDELITY.Main", "QCertBench.DIAMOND.Main", "QCertBench.SVD.Main"],
+    decls: "namespace QCertBench.DENSITY: IsDensity, trA, trB, IsPurification; QCertBench.TRACEDIST.traceNorm, traceDist; QCertBench.SVD.outer"
+  },
+  {
+    en: "Pauli strings, Clifford group, Stabilizers & MBQC patterns",
+    zh: "泡利串、Clifford 群、稳定子态与测量基量子计算模式",
+    blocks: ["pauli", "jordanwigner", "pattern", "patternsem"],
+    imps: ["QCertBench.PAULI.Main", "QCertBench.JORDANWIGNER.Main", "QCertBench.PATTERN.Model", "QCertBench.PATTERN.Main"],
+    decls: "QCertBench.PAULI (pauliMat, pauliString, Clifford & stabilizer theorems); QCertBench.PATTERN (Cmd, eval, MBQC patterns)"
+  },
+  {
+    en: "Quantum linear systems (QLSP) & SDP / MMW framework",
+    zh: "量子线性方程组（QLSP）与半正定规划 / 矩阵乘性权重",
+    blocks: ["qlsp", "stateprep", "hhl", "vtaa", "mmw"],
+    imps: ["QCertBench.QLSP.Model", "QCertBench.QLSP.StatePrep", "QCertBench.MMW.Defs", "QCertBench.MMW.Main"],
+    decls: "namespace QCertBench.QLSP: IsQLSPMatrix, solState, Solves; QCertBench.MMW: SDP, mmwIterate"
+  }
+];
+
+function buildReusePromptText(paperVal, thmVal, modVal) {
+  const repo = META.repo || "https://github.com/<owner>/qalglib";
+  const page = (location.protocol.startsWith("http") && !/localhost|127\.0\.0\.1/.test(location.hostname))
+    ? location.origin + location.pathname
+    : (META.repo ? META.repo + " (index.html)" : "index.html");
+  const p = (paperVal || "").trim() || "[YOUR_PAPER_PATH_OR_ARXIV_ID]";
+  const th = (thmVal || "").trim() || "[E.G., Theorem 1 and Corollary 2]";
+  const rawMod = (modVal || "").trim().replace(/[^A-Za-z0-9_]/g, "");
+  const md = rawMod || "<MODULE>";
+  const mdDisp = rawMod || "[E.G., MYPAPER]";
+
+  return `You are formalizing a quantum-algorithms / quantum-information theorem in Lean 4 on top of QAlgLib (${repo}, interactive block library: ${page}).
+
+### Target to formalize
+- Paper (PDF / TeX path or arXiv ID): ${p}
+- Target theorem(s) / lemma(s): ${th}
+- New Lean module folder name: ${mdDisp}  (files will live under lean/QCertBench/${md}/)
+
+---
+
+### 1. Environment & Fast Incremental Build Setup
+
+1. Workspace setup (choose Option A unless a standalone repository is explicitly requested):
+   - Option A — Inside a clone of QAlgLib (recommended, fastest):
+       git clone ${repo}.git qalglib   # skip if already cloned
+       cd qalglib/lean
+       ulimit -n 10240                 # required on macOS so unpacking Mathlib cache does not hit "Too many open files"
+       lake exe cache get              # downloads prebuilt Mathlib v4.35.0 binaries
+     Place your new files in lean/QCertBench/${md}/ (Defs.lean, Statement.lean, Sanity.lean, proof helpers, Main.lean, Audit.lean). No edit to lakefile.toml is needed.
+   - Option B — Standalone Lake project depending on QAlgLib:
+     Pin lean-toolchain to leanprover/lean4:v4.35.0 (matching QAlgLib's Lean v4.35.0 and Mathlib v4.35.0), add to lakefile.toml:
+       [[require]]
+       name = "QCertBench"
+       git = "${repo}.git"
+       subDir = "lean"
+       rev = "main"
+     then run ulimit -n 10240, lake update, and lake exe cache get.
+
+2. Critical build rules:
+   - NEVER run bare \`lake build\` (it builds all ~2,060 modules in QAlgLib and takes a long time). Always build ONLY the specific module you are checking:
+       lake build QCertBench.${md}.Statement
+       lake build QCertBench.${md}.Sanity
+       lake build QCertBench.${md}.Main
+       lake build QCertBench.${md}.Audit
+     Lake automatically compiles only the transitive QCertBench.* dependencies your file imports.
+   - NEVER run \`lake update\` inside QAlgLib or change lean-toolchain / lake-manifest.json. QAlgLib is pinned to Lean v4.35.0 and Mathlib v4.35.0.
+   - NEVER edit existing lean/QCertBench/<EXISTING_ITEM>/ files — QAlgLib's accepted statements are frozen by SHA-256 hash. Import and reuse them as-is.
+
+---
+
+### 2. Reuse QAlgLib First — Shared Models & Entry Points
+
+Before defining any quantum object or proving any background lemma, search lean/QCertBench/ (245 formalized items) and Mathlib v4.35.0. Note that QAlgLib's Lean namespace is \`QCertBench\` (historical project name).
+
+Start from QAlgLib's shared models whenever they match your paper's execution/access model:
+- Qubit registers, gates, circuits, Born-rule measurement:
+  import QCertBench.CIRCUIT.Model, QCertBench.CIRCUIT.Basic (namespace QCertBench.CIRCUIT: Qubits n, State n, Op n, ket, act, tensor, embed, op1, controlled, Gate, Instr, Circuit, Circuit.eval, Circuit.size, Circuit.count, measProj, prob)
+- Black-box query model & syntactic access permissions:
+  import QCertBench.AA.Query (namespace QCertBench.Query: Access, BoxSym, QSym, Program, Program.eval, Program.run, Program.queries, Program.calls, bitOracle, phaseOracle)
+- Amplitude amplification, QFT & Phase estimation:
+  QCertBench.ROT2.Main, QCertBench.AA.Main, QCertBench.AAUNK.Main, QCertBench.QFT.Defs, QCertBench.QPE.Defs, QCertBench.QPE.Main (qpeProgram, amp, circDist)
+- Block-encodings & algebra of block-encodings:
+  QCertBench.BLOCKENC.Model (IsBlockEncoding α a ε A U, IsStandardForm), QCertBench.BELINCOMB.Main, QCertBench.BEPROD.Main
+- LCU, Qubitization, QSP & QSVT:
+  QCertBench.LCUEXACT.Main, QCertBench.QUBITIZATION.Model (sig, IsIterate), QCertBench.QSPCHAR.Main, QCertBench.QSP.Main (theorem2, core), QCertBench.QSVT.Main
+- Product formulas, Sparse access & Hamiltonian simulation:
+  QCertBench.TROTTER.Statement & .Main (productFormula, IsOrder), QCertBench.HAMSIM.Sparse (namespace QCertBench.Sparse: IsRowSparse, ValueCode, IsRowOracle, IsValueOracle, IsPositionOracle), QCertBench.TAYLORSIM.Main, QCertBench.QUBSIM.Main
+- Density matrices, channels, trace distance, fidelity, diamond norm & SVD:
+  QCertBench.DENSITY.Model (IsDensity, trA, trB, IsPurification), QCertBench.CPTP.Main, QCertBench.TRACEDIST.Main (traceNorm, traceDist), QCertBench.FIDELITY.Main, QCertBench.UHLMANN.Main, QCertBench.HELSTROM.Main, QCertBench.DIAMOND.Main, QCertBench.SVD.Main (outer)
+- Pauli strings, Clifford group, Stabilizers & MBQC:
+  QCertBench.PAULI.Main, QCertBench.JORDANWIGNER.Main, QCertBench.PATTERN.Model & .Main
+- Quantum linear systems & SDP / MMW:
+  QCertBench.QLSP.Model (IsQLSPMatrix, solState, Solves), QCertBench.QLSP.StatePrep, QCertBench.MMW.Defs & .Main
+
+Reuse rules:
+- Search lean/QCertBench/ with rg/grep (or inspect index.html) for related items (e.g. CHEBTRUNC, JACOBIANGER, FOURIERLOW, EFFGAP, MARKOV, ADVPOS, QUERYPOLY, HYBRID, DUHAMEL, RIESZ, ADIABATIC, DISCADIAB, SHADOWS, DFE).
+- A matching name is not automatic reuse: read <ITEM>/Statement.lean and <ITEM>/Main.lean to verify that hypotheses, normalizations, and cost units match your paper. Do not force QAlgLib's model onto a paper whose theorem genuinely uses a different model — define paper-specific concepts cleanly on top of Mathlib/QAlgLib.
+- Verify every Mathlib identifier with #check or rg in .lake/packages/mathlib rather than guessing names.
+
+---
+
+### 3. Non-Negotiable Fidelity & Anti-Cheating Rules
+
+1. Zero unproved code: No \`sorry\`, \`admit\`, \`axiom\`, \`opaque\`, \`unsafe\`, \`native_decide\`, \`@[implemented_by]\`, or \`@[extern]\`. \`#print axioms\` on every main theorem must list ONLY \`[propext, Classical.choice, Quot.sound]\`.
+2. Oracles stay universally quantified hypotheses: Anything the paper treats as a black-box oracle or input assumption must be universally quantified (\`∀ U, ...\`). Never instantiate an oracle as a concrete matrix, and never grant \`inverse\` or \`controlled\` access that the paper does not grant (\`QCertBench.Query.Access\` enforces this in syntax).
+3. Subroutines used by the proof must be proved (or imported from QAlgLib/Mathlib): Never turn an internal lemma or cited subroutine into an \`axiom\` or hidden oracle. (If the paper relies on a major external theorem whose proof is outside the paper and not in QAlgLib/Mathlib, ask the user first; if approved, state it cleanly as a named \`Prop\` and pass it as an explicit hypothesis \`ExternalThm → MainStatement\`, NEVER as an \`axiom\`.)
+4. Unproved claims in the paper stay out & are disclosed: If the paper asserts a side complexity/precomputation claim without proof, exclude that unproved clause rather than faking it, and document the exclusion explicitly. If a printed constant or inequality has a typo, formalize what the paper's own proof establishes, quote the printed formula alongside it, and give a counterexample if the printed form is false.
+5. Strict quantifier order & Big-O constants:
+   - Choose explicit Big-O constants (\`∃ C > 0\`) and public parameters FIRST → then construct the algorithm/circuit/phases (\`∃ prog\` or explicit \`def\`, independent of hidden oracle internals or unknown amplitudes!) → then quantify universally over all valid oracles and inputs (\`∀ W ψ, ...\`).
+   - Compute query counts (\`Program.queries\`, \`Program.calls\`) and gate counts (\`Circuit.size\`, \`Circuit.count\`) on the EXACT SAME program whose correctness and success probability are proved.
+   - Return borrowed/ancilla registers jointly with the system state (\`|0⟩ ⊗ ...\`), not merely in marginal trace, whenever coherent composition matters.
+6. Non-vacuity (Sanity.lean) is mandatory: Never hide conclusions inside \`structure\` fields or define placeholder predicates (\`:= True\` or unsatisfiable hypotheses). Prove in \`Sanity.lean\` that ALL hypotheses of every main theorem hold simultaneously on concrete nontrivial instances across the paper's parameter range.
+
+---
+
+### 4. Step-by-Step Workflow & Required Deliverables
+
+Work through these four phases in order:
+
+Phase 1 — Read the Source & Map to QAlgLib
+1. Read the target theorem(s), definitions, and full proof carefully. Check every formula against the TeX source or rendered PDF page images (plain pdftotext drops √, †, norms, subscripts, and minus signs).
+2. Identify every QAlgLib module and Mathlib theorem you can reuse.
+3. List every reading / modeling choice explicitly (implicit domains, wire ordering, meaning of "success" and error norm, exact vs asymptotic counts, excluded unproved clauses).
+
+Phase 2 — Draft Statement.lean + Sanity.lean (Before Proving!)
+Create lean/QCertBench/${md}/:
+1. Defs.lean (optional) and Statement.lean:
+   - Top /-! ... -/ module docstring quoting the paper's verbatim statement & numbered equations under \`## Source\`, modeling choices under \`## Model\`, and exclusions under \`## Not stated\`.
+   - Clear /-- ... -/ docstrings on every \`def\` and \`Prop\` claim citing the exact equation/lemma in the paper.
+   - Top-level target \`def Statement : Prop := ...\`. Statement.lean defines and states; it proves nothing.
+2. Sanity.lean:
+   - Prove simultaneous satisfiability of all hypotheses (\`hyps_hold\`) so vacuous truth is impossible, plus sanity lemmas checking key definitions on small concrete examples.
+3. Compile both (\`lake build QCertBench.${md}.Statement QCertBench.${md}.Sanity\`), and record the SHA-256 of Statement.lean so the statement is never silently weakened during proving.
+
+Phase 3 — Modular Proof (Main.lean)
+1. Prove the theorem following the paper's proof route in small, fast-compiling files (Basic.lean, Core.lean, ..., ideally < 400 lines each) culminating in Main.lean (\`theorem statement : Statement := ...\`).
+   - Lean 4 tactic tips: Avoid \`nlinarith\` in large contexts (it hits the 200,000-heartbeat limit; use \`linarith\` with explicit \`mul_nonneg\` / \`sq_nonneg\` facts). Note that \`omega\` treats \`set\` variables and their unfolded forms as distinct atoms — state index bounds as standalone lemmas.
+   - If proving reveals a genuine typo or missing hypothesis in the paper, do NOT silently edit Statement.lean — report the finding (with a counterexample if false as printed) and put any revised reading in Statement2.lean.
+
+Phase 4 — Kernel Audit & Human Verification Report
+1. Create Audit.lean importing QCertBench.${md}.Main and Sanity, with \`#print axioms QCertBench.${md}.statement\`. Run \`lake build QCertBench.${md}.Audit\` and verify that ONLY \`[propext, Classical.choice, Quot.sound]\` appear, with zero occurrences of \`sorry\`, \`admit\`, \`axiom\`, \`opaque\`, \`unsafe\`, \`native_decide\`, \`implemented_by\`, or \`extern\`.
+2. Write AUDIT_REPORT.md for the paper's human author(s), containing:
+   - Side-by-side Paper ↔ Lean correspondence table mapping every equation, hypothesis, and theorem clause in the paper to its Lean declaration and line number;
+   - Quantifier-order & cost-model check explaining why the Lean statement cannot be satisfied trivially or with oracle-dependent circuits;
+   - All modeling / reading choices & any excluded or corrected source claims;
+   - Reuse summary listing which QAlgLib (QCertBench.*) and Mathlib theorems were reused vs proved fresh.`;
+}
+
+let reuseState = { paper: "", thm: "", mod: "" };
+
+function reuse() {
+  const t = T(), rt = t.reuse, lang = Q.getLang();
+  const ghPromptHref = META.repo ? `${META.repo}/blob/${META.ref || "main"}/PROMPT.md` : "";
+  const modLink = m => {
+    if (!META.repo) return `<code>${esc(m)}</code>`;
+    const p = (META.leanPath || "lean") + "/" + m.replace(/\./g, "/") + ".lean";
+    return `<a href="${esc(`${META.repo}/blob/${META.ref || "main"}/${p}`)}" target="_blank" rel="noopener"><code>${esc(m)}</code></a>`;
+  };
+  const cheatRowsHtml = CHEAT_ROWS.map(r => {
+    const bchips = r.blocks.filter(id => B[id]).map(id => chip(id)).join("");
+    const imps = r.imps.map(modLink).join("<br>");
+    return `<tr>
+      <td><div class="cheat-dom">${esc(lang === "zh" ? r.zh : r.en)}</div><div class="chips" style="margin-top:6px">${bchips}</div></td>
+      <td class="cheat-imp">${imps}</td>
+      <td class="cheat-decl"><code>${esc(r.decls)}</code></td>
+    </tr>`;
+  }).join("");
+
+  const html = `<div class="wrap reuse-wrap">
+    <header class="page-head" style="padding-top:40px">
+      <p class="eyebrow">${esc(rt.eyebrow)}</p>
+      <h1>${esc(rt.title)}</h1>
+      <p class="sub" style="max-width:56rem">${esc(rt.lede)}</p>
+    </header>
+    <div class="reuse-steps">
+      ${rt.steps.map(([h, p]) => `<div class="rstep"><h3>${esc(h)}</h3><p>${esc(p)}</p></div>`).join("")}
+    </div>
+    <section class="prompt-card">
+      <div class="prompt-inputs">
+        <label><span>${esc(rt.fPaper)}</span><input type="text" id="rp-paper" value="${esc(reuseState.paper)}" placeholder="${esc(rt.phPaper)}" autocomplete="off"></label>
+        <label><span>${esc(rt.fThm)}</span><input type="text" id="rp-thm" value="${esc(reuseState.thm)}" placeholder="${esc(rt.phThm)}" autocomplete="off"></label>
+        <label><span>${esc(rt.fMod)}</span><input type="text" id="rp-mod" value="${esc(reuseState.mod)}" placeholder="${esc(rt.phMod)}" autocomplete="off"></label>
+      </div>
+      <div class="prompt-bar">
+        <button type="button" class="btn" id="rp-copy">${esc(rt.copyBtn)}</button>
+        ${ghPromptHref ? `<a class="btn ghost" href="${esc(ghPromptHref)}" target="_blank" rel="noopener">${esc(rt.rawFile)} ↗</a>` : ""}
+      </div>
+      <pre class="prompt-pre"><code id="rp-code">${esc(buildReusePromptText(reuseState.paper, reuseState.thm, reuseState.mod))}</code></pre>
+    </section>
+    <section class="sec">
+      <div class="sec-head"><div><h2>${esc(rt.cheatH)}</h2><p class="hint" style="margin-top:6px;max-width:56rem">${esc(rt.cheatP)}</p></div></div>
+      <div class="tbl-wrap"><table class="tbl cheat-tbl"><thead><tr>${rt.cheatCols.map(c => `<th>${esc(c)}</th>`).join("")}</tr></thead><tbody>${cheatRowsHtml}</tbody></table></div>
+    </section>
+  </div>`;
+
+  return {
+    title: t.nav.reuse,
+    html,
+    after(host) {
+      const inPaper = host.querySelector("#rp-paper");
+      const inThm = host.querySelector("#rp-thm");
+      const inMod = host.querySelector("#rp-mod");
+      const codeEl = host.querySelector("#rp-code");
+      const copyBtn = host.querySelector("#rp-copy");
+      let timer = null;
+      const sync = () => {
+        reuseState.paper = inPaper.value;
+        reuseState.thm = inThm.value;
+        reuseState.mod = inMod.value;
+        codeEl.textContent = buildReusePromptText(reuseState.paper, reuseState.thm, reuseState.mod);
+      };
+      [inPaper, inThm, inMod].forEach(el => el.addEventListener("input", sync));
+      copyBtn.addEventListener("click", async () => {
+        const txt = codeEl.textContent;
+        let ok = false;
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(txt);
+            ok = true;
+          }
+        } catch (e) {}
+        if (!ok) {
+          const ta = document.createElement("textarea");
+          ta.value = txt;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand("copy"); ok = true; } catch (e) {}
+          ta.remove();
+        }
+        copyBtn.textContent = T().reuse.copiedBtn;
+        copyBtn.classList.add("copied");
+        clearTimeout(timer);
+        timer = setTimeout(() => {
+          copyBtn.textContent = T().reuse.copyBtn;
+          copyBtn.classList.remove("copied");
+        }, 2200);
+      });
+    }
+  };
+}
+
+Q.views = { home, family, block, blocks, sources, reuse, about, changelog, graph: graphView };
 Q.peek = { open: openPeek, close: closePeek, isOpen: () => !!peekId, id: () => peekId, usable: () => !!scopeIds };
 Q.leaveView = leave;
 })();
@@ -42732,7 +43083,7 @@ function parse() {
   return { name: p[0] || "home", arg: p[1] || "", arg2: p[2] || "" };
 }
 /* The Changelog is a record, not a way into the library: it is reached from the footer, not from the top bar (2026-12-02). */
-const NAV = [["home", "#/"], ["graph", "#/graph"], ["blocks", "#/blocks"], ["sources", "#/sources"], ["about", "#/about"]];
+const NAV = [["home", "#/"], ["graph", "#/graph"], ["blocks", "#/blocks"], ["sources", "#/sources"], ["reuse", "#/reuse"], ["about", "#/about"]];
 const navKey = r => r.name === "family" ? "home" : r.name === "block" ? "blocks" : r.name === "changelog" ? "" : r.name;
 function build(r) {
   const V = Q.views;
@@ -42743,6 +43094,7 @@ function build(r) {
     case "graph": return V.graph(r.arg, r.arg2);
     case "blocks": return V.blocks();
     case "sources": return V.sources(r.arg);
+    case "reuse": return V.reuse();
     case "about": return V.about(r.arg);
     case "changelog": return V.changelog();
   }

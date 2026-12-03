@@ -60,6 +60,15 @@ Some folders differ:
 
 On the page, a proved block gives its Lean names and the file and line of each.
 
+## Formalizing your own paper on top of QAlgLib
+
+QAlgLib is designed to be imported and reused as a Lean 4 foundation for new quantum-algorithm and quantum-information papers — circuits, Born-rule measurements, black-box query access, QFT/QPE, amplitude amplification, block-encodings, LCU, qubitization, QSP, QSVT, Trotter and sparse Hamiltonian simulation, density operators, trace distance, fidelity, diamond norm, Pauli/Clifford/stabilizers, MBQC patterns, QLSP and MMW/SDP.
+
+To have an AI coding agent (**Claude Code**, **Codex**, **Antigravity**, **Cursor**, etc.) formalize a theorem from your own paper on top of `lean/QCertBench/`:
+
+- Copy the ready-to-paste agent prompt in **[PROMPT.md](PROMPT.md)** (or customize and copy it interactively under **Reuse & Prompt** on https://zeguanwu.github.io/qalglib/), fill in your paper path / arXiv ID and target theorem, and paste it into your agent.
+- The prompt walks the agent through fast incremental Lake setup (`lake exe cache get` + building only your target module rather than all ~2,060 modules), searching and reusing QAlgLib's shared models, enforcing non-vacuity (`Sanity.lean`) and kernel axiom checks (`Audit.lean`), and producing a side-by-side `Paper ↔ Lean` verification report for human review.
+
 ## Names and references
 
 - The Lean namespace is `QCertBench`, the project's earlier name. Accepted statements are frozen, so the namespace was not renamed.
