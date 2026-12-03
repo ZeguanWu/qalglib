@@ -229,6 +229,14 @@ details.aside-fold .hint { margin-bottom: 12px; }
 .statement { font: 400 1.0938rem/1.72 var(--font-serif); max-width: 44rem; overflow-wrap: anywhere; }
 :lang(zh) .statement { font-size: 1.0313rem; line-height: 1.85; }
 .thm-foot { font-size: .875rem; color: var(--ink-3); }
+.stmt-srcs { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 6px; font-size: .8125rem; line-height: 1.5; color: var(--ink-2); padding-bottom: 2px; }
+.stmt-srcs .sk { font-weight: 600; color: var(--ink-3); }
+.stmt-srcs a.sname { font-weight: 600; color: var(--ink); text-decoration: underline; text-decoration-color: var(--rule-2); text-underline-offset: 3px; }
+.stmt-srcs a.sname:hover { text-decoration-color: currentColor; }
+.stmt-srcs .sloc { color: var(--ink-3); }
+.stmt-srcs .sitem { display: inline-flex; align-items: baseline; gap: 5px; }
+.stmt-srcs .ssep { color: var(--rule-2); margin: 0 2px; }
+.stmt-note { font-size: .8125rem; line-height: 1.5; color: var(--ink-3); padding-top: 8px; margin-top: 2px; border-top: 1px solid var(--rule); max-width: 46rem; }
 
 /* ---------- stacked Lean statement card ---------- */
 .stmt-stack { display: grid; gap: 14px; min-width: 0; }
@@ -38855,7 +38863,16 @@ const UI = {
     recHelp: "How to read these records",
     showAll: "Show all", showLess: "Show less", noAsm: "No assembly recorded yet for this family.",
     crumbBlk: "Blocks", blkEyebrow: id => `Block · ${id}`, targetOf: "Target of", roleInput: "Input assumption", leaf: "Leaf: built on nothing else in the library",
-    fStatement: "Statement", fStmtOverview: "Statement overview", fWhy: "Why this is one block", fWhyFold: "Graph scope: why this is one block", openPaper: "Paper", fBuilt: "Built on", fUsed: "Used by",
+    fStatement: "Statement", fStmtOverview: "Statement overview",
+    stmtFromOne: "Summarized from", stmtFromMany: n => `Synthesized across ${n} sources`,
+    stmtNote: {
+      part: "Blueprint overview written before formalization (may retain clauses the source states without proof). The card below gives the exact Lean statement proved on a pinned source version and notes what is excluded.",
+      fullMulti: "Blueprint overview combining standard formulations from the sources above. The card below gives the exact Lean statement proved on a pinned source version and records its reading choices.",
+      fullOne: "Blueprint overview of the source result above. The card below gives the exact Lean statement proved on the pinned source version and records its modeling choices.",
+      cited: "Blueprint overview; in Lean, accepted items cite this result directly from Mathlib (see Formal coverage).",
+      none: "Blueprint overview from the sources above (not yet formalized as a standalone Lean item)."
+    },
+    fWhy: "Why this is one block", fWhyFold: "Graph scope: why this is one block", openPaper: "Paper", fBuilt: "Built on", fUsed: "Used by",
     none: "Nothing in the library. It is a leaf for now.", noneUsed: "No other block in the library yet.",
     optional: "optional", realizes: "one realization",
     fCov: "Formal coverage", covNames: { Q: "QAlgLib", M: "Mathlib", L: "Lean-QuantumAlg" },
@@ -38956,7 +38973,16 @@ const UI = {
     recHelp: "如何阅读这些记录",
     showAll: "展开全部", showLess: "收起", noAsm: "该族尚未记录组装说明。",
     crumbBlk: "构件", blkEyebrow: id => `构件 · ${id}`, targetOf: "目标所属族", roleInput: "输入假设", leaf: "叶子：在库中不依赖其他构件",
-    fStatement: "陈述", fStmtOverview: "蓝图陈述总览", fWhy: "为何算一个构件", fWhyFold: "图谱拆分说明：为何单列为一个构件", openPaper: "原文", fBuilt: "建立在", fUsed: "被使用于",
+    fStatement: "陈述", fStmtOverview: "蓝图陈述总览",
+    stmtFromOne: "文献依据", stmtFromMany: n => `综合 ${n} 篇文献与教材`,
+    stmtNote: {
+      part: "建库阶段撰写的文献总览（可能保留原论文未给证明的附带论断）。固定文献版本上实际证明的精确命题与排除项见下方 Lean 形式化陈述。",
+      fullMulti: "建库阶段综合上述文献写出的蓝图总览；固定文献版本上实际冻结并证明的精确命题与读法选择见下方 Lean 形式化陈述。",
+      fullOne: "建库阶段对上述文献结果的蓝图总览；固定文献版本上实际冻结并证明的精确命题与建模取舍见下方 Lean 形式化陈述。",
+      cited: "建库蓝图总览；在 Lean 中各条目直接引用 Mathlib 中的已有结果（见右侧“形式化覆盖”）。",
+      none: "基于上述文献的蓝图总览（尚未作为独立 Lean 条目形式化）。"
+    },
+    fWhy: "为何算一个构件", fWhyFold: "图谱拆分说明：为何单列为一个构件", openPaper: "原文", fBuilt: "建立在", fUsed: "被使用于",
     none: "库中无前置构件，暂为叶子。", noneUsed: "库中暂无其他构件使用它。",
     optional: "可选", realizes: "一种实现",
     fCov: "形式化覆盖", covNames: { Q: "QAlgLib", M: "Mathlib", L: "Lean-QuantumAlg" },
@@ -39237,7 +39263,7 @@ const LUI = {
     cardLabel: "Lean statement",
     defsLabel: "Definitions",
     proofLabel: "Proof",
-    paperLabel: "Source",
+    paperLabel: "Pinned",
     hdrFold: "Source equations & modeling notes (from this file)",
     recHelp: "How to read these notes",
     modeMath: "Math",
@@ -39263,7 +39289,7 @@ const LUI = {
     cardLabel: "Lean 形式化陈述",
     defsLabel: "定义文件",
     proofLabel: "主定理证明",
-    paperLabel: "原文献",
+    paperLabel: "锁定版本",
     hdrFold: "原文公式对照与建模说明（来自本文件头）",
     recHelp: "如何阅读这些说明",
     modeMath: "数学视图",
@@ -40710,13 +40736,28 @@ function buildLeanCardInner(id, expanded) {
   const defsLinks = (F.defs || []).map(p => outLink(fileHref(p), `<code>${esc(shortFile(p))}</code>`)).join(" ");
   const proofLink = firstProof && firstProof.href ? outLink(firstProof.href, `<code>${esc(firstProof.path.replace(/^lean\/QCertBench\//, ""))}${firstProof.line ? ":" + firstProof.line : ""}</code>`) : "";
 
-  const bObj = Q.B && Q.B[id];
-  const seenSrc = new Set();
-  const paperLinks = ((bObj && bObj.found) || []).map(([sid]) => {
-    if (seenSrc.has(sid)) return "";
-    seenSrc.add(sid);
-    return Q.sourceExtLink ? Q.sourceExtLink(sid, true) : "";
-  }).filter(Boolean).join(" ");
+  /* Extract pinned arXiv version(s) directly from this Lean file's Source/Target header (before Not stated / Model) */
+  let paperLinks = "";
+  if (F.hdr) {
+    const hdrLead = String(F.hdr).split(/\n##+\s+(?:Not\b|Model\b|Out\b)/i)[0];
+    const seenAx = new Set();
+    const axHits = [];
+    const axRe = /\barXiv:([A-Za-z\-]+\/\d+(?:v\d+)?|\d{4}\.\d{4,5}(?:v\d+)?)/gi;
+    let m;
+    while ((m = axRe.exec(hdrLead)) && axHits.length < 2) {
+      const k = m[1].toLowerCase().replace(/v\d+$/, "");
+      if (!seenAx.has(k)) {
+        seenAx.add(k);
+        axHits.push(`<a class="ext-paper" href="https://arxiv.org/abs/${esc(m[1])}" target="_blank" rel="noopener">arXiv:${esc(m[1])} ↗</a>`);
+      }
+    }
+    paperLinks = axHits.join(" ");
+  }
+  if (!paperLinks) {
+    const bObj = Q.B && Q.B[id];
+    const firstSid = bObj && bObj.found && bObj.found[0] && bObj.found[0][0];
+    if (firstSid && Q.sourceExtLink) paperLinks = Q.sourceExtLink(firstSid, false);
+  }
 
   const metaChips = `<div class="lcard-files">
     <span>${fileLink}</span>
@@ -41535,10 +41576,65 @@ function covRows(b) {
   });
   return h;
 }
+function briefLocator(loc) {
+  const s = String(loc || "");
+  /* Split at first top-level `;` or sentence-ending `. ` (ignoring abbreviations like Eqs., Fig., Thm., App., pp., p., al.) */
+  let depth = 0, cut = s.length;
+  for (let i = 0; i < s.length; i++) {
+    const ch = s[i];
+    if (ch === "(") depth++;
+    else if (ch === ")" && depth > 0) depth--;
+    else if (depth === 0 && ch === ";" && s[i + 1] === " ") { cut = i; break; }
+    else if (depth === 0 && ch === "." && s[i + 1] === " " && /[A-Z]/.test(s[i + 2] || "")) {
+      const pre = s.slice(Math.max(0, i - 6), i);
+      if (!/\b(?:Eq|Eqs|Fig|Figs|Thm|Thms|Lem|Lems|Def|Defs|Cor|Cors|Prop|App|Ch|Sec|pp|p|al|cf|vs|No|Vol)$/i.test(pre)) {
+        cut = i; break;
+      }
+    }
+  }
+  let out = s.slice(0, cut).trim();
+  if (out.endsWith(")")) {
+    let d = 0, openAt = -1;
+    for (let j = out.length - 1; j >= 0; j--) {
+      if (out[j] === ")") d++;
+      else if (out[j] === "(") { d--; if (d === 0) { openAt = j; break; } }
+    }
+    if (openAt > 0 && out.length - openAt > 18) out = out.slice(0, openAt).trim();
+  }
+  return out;
+}
+
+function stmtOverviewMeta(b, st) {
+  const t = T();
+  const seen = new Map();
+  (b.found || []).forEach(([s, loc]) => { if (!seen.has(s)) seen.set(s, loc || ""); });
+  const entries = [...seen.entries()];
+  let srcBar = "";
+  if (entries.length === 1) {
+    const [s, loc] = entries[0];
+    const short = SRC[s] ? SRC[s].short : s;
+    const ext = Q.sourceExtLink(s);
+    const brief = briefLocator(loc);
+    srcBar = `<div class="stmt-srcs"><span class="sk">${esc(t.stmtFromOne)}:</span> <a class="sname" href="#/sources/${encodeURIComponent(s)}">${esc(short)}</a>${ext ? " " + ext : ""}${brief && brief.length <= 120 ? ` <span class="sloc">— ${Q.texRefs(brief)}</span>` : ""}</div>`;
+  } else if (entries.length > 1) {
+    const items = entries.map(([s]) => {
+      const short = SRC[s] ? SRC[s].short : s;
+      const ext = Q.sourceExtLink(s);
+      return `<span class="sitem"><a class="sname" href="#/sources/${encodeURIComponent(s)}">${esc(short)}</a>${ext ? " " + ext : ""}</span>`;
+    }).join('<span class="ssep">·</span>');
+    srcBar = `<div class="stmt-srcs"><span class="sk">${esc(t.stmtFromMany(entries.length))}:</span> ${items}</div>`;
+  }
+  const hasLean = !!(Q.leanStmt && Q.leanStmt.has(b.id));
+  const noteKey = hasLean ? (st === "part" ? "part" : entries.length > 1 ? "fullMulti" : "fullOne") : (st === "cited" ? "cited" : "none");
+  const foot = `<p class="thm-foot stmt-note">${esc(t.stmtNote[noteKey])}</p>`;
+  return { srcBar, foot };
+}
+
 function block(id) {
   const b = B[id]; if (!b) return null;
   const t = T(), st = status(id);
   const built = EDGES.filter(e => e.block === id), used = EDGES.filter(e => e.uses === id);
+  const ovMeta = stmtOverviewMeta(b, st);
   const facts = [`<li>${glyph(st)}${esc(t.st[st])}</li>`, `<li>${esc(L(CAT[b.cat]))}</li>`];
   if (b.target && FAM[b.target]) facts.push(`<li>${esc(t.targetOf)} <a href="#/family/${encodeURIComponent(b.target)}">${esc(b.target)}</a></li>`);
   if (b.role === "input") facts.push(`<li>${esc(t.roleInput)}</li>`);
@@ -41555,7 +41651,7 @@ function block(id) {
     <div class="split">
       <div class="main">
         <div class="stmt-stack">
-          <article class="thm"><div class="thm-head"><span class="label">${esc(t.fStmtOverview)}</span></div><div class="statement">${tex(L(b.statement))}</div></article>
+          <article class="thm"><div class="thm-head"><span class="label">${esc(t.fStmtOverview)}</span></div>${ovMeta.srcBar}<div class="statement">${tex(L(b.statement))}</div>${ovMeta.foot}</article>
           ${Q.leanStmt ? Q.leanStmt.card(id) : ""}
         </div>
         <section><h2>${esc(t.fBuilt)}<span class="count">${built.length || ""}</span></h2>${built.length ? `<ul class="rels">${built.map(e => rel(e, e.uses)).join("")}</ul>` : `<p class="muted">${esc(t.none)}</p>`}</section>
