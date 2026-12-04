@@ -64,6 +64,10 @@ On the page, a proved block gives its Lean names and the file and line of each.
 
 QAlgLib is designed to be imported and reused as a Lean 4 foundation for new quantum-algorithm and quantum-information papers — circuits, Born-rule measurements, black-box query access, QFT/QPE, amplitude amplification, block-encodings, LCU, qubitization, QSP, QSVT, Trotter and sparse Hamiltonian simulation, density operators, trace distance, fidelity, diamond norm, Pauli/Clifford/stabilizers, MBQC patterns, QLSP and MMW/SDP.
 
+**Modeling conventions & fit at a glance:**
+- **Underlying model:** Finite-dimensional `n`-qubit registers (`Qubits n := Fin n → Fin 2`), states `State n := EuclideanSpace ℂ (Qubits n)`, and operators `Op n := Matrix (Qubits n) (Qubits n) ℂ` with spectral (L2 operator) norm; general `N × M` matrices embed into top-left blocks via `BLOCKENC.pad`. Papers on circuits, query complexity, block-encodings/LCU/QSVT, sparse simulation, density matrices/channels, and MBQC reuse QAlgLib directly; infinite-dimensional or continuous-variable bosonic models require custom definitions on top of Mathlib.
+- **Check block badges on the page:** Blocks marked *Proved in Lean* and most *Partly proved* blocks export kernel-checked theorems in `QCertBench.<ITEM>.Main`; the few blocks tagged *Definitions only* provide definitions without a proved theorem.
+
 To have an AI coding agent (**Claude Code**, **Codex**, **Antigravity**, **Cursor**, etc.) formalize a theorem from your own paper on top of `lean/QCertBench/`:
 
 - Copy the ready-to-paste agent prompt in **[PROMPT.md](PROMPT.md)** (or customize and copy it interactively under **Reuse & Prompt** on https://zeguanwu.github.io/qalglib/), fill in your paper path / arXiv ID and target theorem, and paste it into your agent.

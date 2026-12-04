@@ -28,8 +28,8 @@ You are formalizing a quantum-algorithms / quantum-information theorem in Lean 4
      ```bash
      git clone https://github.com/ZeguanWu/qalglib.git qalglib   # skip if already cloned
      cd qalglib/lean
-     ulimit -n 10240                  # required on macOS so unpacking Mathlib cache does not hit "Too many open files"
-     lake exe cache get               # downloads prebuilt Mathlib v4.35.0 binaries
+     ulimit -n 10240                  # macOS/Linux: avoids "Too many open files" when unpacking Mathlib cache (skip on Windows)
+     lake exe cache get               # downloads prebuilt Mathlib v4.35.0 binaries (~4-6 GB)
      ```
      Place your new files in `lean/QCertBench/<MODULE>/` (`Defs.lean`, `Statement.lean`, `Sanity.lean`, proof helpers, `Main.lean`, `Audit.lean`). No edit to `lakefile.toml` is needed.
    - **Option B — Standalone Lake project depending on QAlgLib:**
@@ -41,7 +41,7 @@ You are formalizing a quantum-algorithms / quantum-information theorem in Lean 4
      subDir = "lean"
      rev = "main"
      ```
-     then run `ulimit -n 10240`, `lake update`, and `lake exe cache get`.
+     then run `ulimit -n 10240` (macOS/Linux), `lake update`, and `lake exe cache get`.
 
 2. **Critical build rules:**
    - **NEVER run bare `lake build`** (it builds all ~2,060 modules in QAlgLib and takes a long time). Always build ONLY the specific module you are checking, e.g.:
@@ -77,7 +77,7 @@ Start from QAlgLib's shared models whenever they match your paper's execution/ac
 
 **Reuse rules:**
 - Search `lean/QCertBench/` with `grep`/`rg` (or inspect `index.html`) to find existing items on related topics (e.g. `CHEBTRUNC`, `JACOBIANGER`, `FOURIERLOW`, `EFFGAP`, `MARKOV`, `ADVPOS`, `QUERYPOLY`, `HYBRID`, `DUHAMEL`, `RIESZ`, `ADIABATIC`, `DISCADIAB`, `SHADOWS`, `DFE`).
-- **A matching name is not automatic reuse:** read `<ITEM>/Statement.lean` and `<ITEM>/Main.lean` to verify that hypotheses, normalization conventions, and cost units match your paper. Do not force QAlgLib's model onto a paper whose theorem genuinely uses a different mathematical model — define what is specific to the paper cleanly on top of Mathlib/QAlgLib.
+- **A matching name is not automatic reuse:** read `<ITEM>/Statement.lean` and `<ITEM>/Main.lean` to verify that hypotheses, normalization conventions, and cost units match your paper (note: a few items such as `PINVSTATE`, `GLSSOLVER`, `DILATION`, and `CODEACCESS` formalize definitions only and have no `Main.lean`). Do not force QAlgLib's model onto a paper whose theorem genuinely uses a different mathematical model — define what is specific to the paper cleanly on top of Mathlib/QAlgLib.
 - Verify every Mathlib identifier with `#check` or grep in `.lake/packages/mathlib` rather than guessing names.
 
 ---
