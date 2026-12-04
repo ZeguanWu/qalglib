@@ -1,6 +1,6 @@
 # Formalizing Your Own Quantum Paper on Top of QAlgLib — AI Agent Prompt
 
-Copy the prompt block below into your AI coding agent (**Claude Code**, **Codex**, **Antigravity**, **Cursor**, etc.) and fill in the three bracketed lines at the top (`Paper`, `Target theorem(s)`, and `Module name`).
+Copy the prompt block below into your AI coding agent (**Claude Code**, **Codex**, **Antigravity**, **Cursor**, etc.) and fill in your paper path / arXiv ID at the top. By default it instructs the agent to formalize the **entire paper** (all proved theorems, propositions, lemmas, and corollaries); you can optionally narrow `Target scope` to specific theorems.
 
 The prompt gives your agent:
 1. **Zero-friction Lean 4 + Mathlib `v4.35.0` setup** (reusing QAlgLib's prebuilt Mathlib cache and building only your target module rather than all ~2,060 library modules);
@@ -12,12 +12,12 @@ The prompt gives your agent:
 ## Copy-Paste Prompt
 
 ```markdown
-You are formalizing a quantum-algorithms / quantum-information theorem in Lean 4 on top of **QAlgLib** (`https://github.com/ZeguanWu/qalglib`, interactive block library: `https://zeguanwu.github.io/qalglib/`).
+You are formalizing all proved results of a quantum-algorithms / quantum-information paper in Lean 4 on top of **QAlgLib** (`https://github.com/ZeguanWu/qalglib`, interactive block library: `https://zeguanwu.github.io/qalglib/`).
 
 ### Target to formalize
 - **Paper (PDF / TeX path or arXiv ID):** [YOUR_PAPER_PATH_OR_ARXIV_ID]
-- **Target theorem(s) / lemma(s):** [E.G., Theorem 1 and Corollary 2]
-- **New Lean module folder name:** [E.G., MYPAPER]  (files will live under `lean/QCertBench/<MODULE>/`)
+- **Target scope:** Entire paper — formalize ALL main theorems, propositions, lemmas, and corollaries proved in the paper (and all definitions/constructions they rest on), in bottom-up dependency order *(or replace this line with specific theorem numbers, e.g. Theorem 1 and Corollary 2)*
+- **New Lean module folder name:** `<MODULE>` *(choose a concise UPPERCASE identifier from the paper's topic, e.g. `MYPAPER`; files will live under `lean/QCertBench/<MODULE>/`)*
 
 ---
 
@@ -101,19 +101,19 @@ Start from QAlgLib's shared models whenever they match your paper's execution/ac
 
 Work through these four phases in order:
 
-#### Phase 1 — Read the Source & Map to QAlgLib
-1. Read the target theorem(s), definitions, and full proof carefully. Check every formula against the TeX source or rendered PDF page images (plain `pdftotext` drops `√`, `†`, norms, subscripts, and minus signs).
-2. Identify every QAlgLib module and Mathlib theorem you can reuse.
+#### Phase 1 — Read the Source, Decompose & Map to QAlgLib
+1. Read the entire paper (or the specified target theorems and their full proofs/appendices) carefully. Check every formula against the TeX source or rendered PDF page images (plain `pdftotext` drops `√`, `†`, norms, subscripts, and minus signs).
+2. Build a bottom-up dependency map of all definitions, lemmas, and main theorems in scope, identifying every QAlgLib module and Mathlib theorem you can reuse directly.
 3. List every **reading / modeling choice** explicitly (implicit domain assumptions, register wire ordering, meaning of "success" and error norm, exact vs asymptotic counts, any excluded unproved clauses).
 
 #### Phase 2 — Draft `Statement.lean` + `Sanity.lean` (Before Proving!)
 Create `lean/QCertBench/<MODULE>/`:
 1. `Defs.lean` *(optional, if shared definitions are sizable)* and **`Statement.lean`**:
-   - Put a thorough top `/-! ... -/` module docstring quoting the paper's verbatim statement & numbered equations under `## Source` and listing all modeling choices under `## Model` and exclusions under `## Not stated`.
-   - Give every `def` and every `Prop` claim a clear `/-- ... -/` docstring citing the exact equation/lemma in the paper.
-   - Assemble the top-level target proposition `def Statement : Prop := ...`. `Statement.lean` defines and states; it proves nothing.
+   - Put a thorough top `/-! ... -/` module docstring quoting the paper's verbatim statements & numbered equations under `## Source` and listing all modeling choices under `## Model` and exclusions under `## Not stated`.
+   - Give every `def` and every named `Prop` claim (e.g. `Theorem1`, `Lemma2`, `Corollary3`) a clear `/-- ... -/` docstring citing the exact theorem/equation number in the paper.
+   - Assemble the top-level target proposition `def Statement : Prop := ...` as the conjunction of all target claims in scope (or split independent sections into `Statement.lean`, `Statement2.lean`, etc. if the paper has multiple standalone parts). Statement files define and state; they prove nothing.
 2. **`Sanity.lean`**:
-   - Prove simultaneous satisfiability of all hypotheses (`hyps_hold`) so vacuous truth is impossible, plus sanity lemmas checking key definitions on small concrete examples.
+   - For **every** main claim in scope, prove simultaneous satisfiability of all its hypotheses (`hyps_hold`) on concrete nontrivial instances so vacuous truth is impossible, plus sanity lemmas checking key definitions on small examples.
 3. Compile both (`lake build QCertBench.<MODULE>.Statement QCertBench.<MODULE>.Sanity`).
    - *If running interactively with the author:* pause briefly to show the Natural ↔ Lean statement comparison and reading choices, or record a SHA-256 hash of `Statement.lean` before starting Phase 3 so the statement is never silently weakened during proving!
 

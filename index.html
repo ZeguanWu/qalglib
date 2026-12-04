@@ -39141,13 +39141,13 @@ const UI = {
       title: "Formalize your own paper on top of QAlgLib",
       lede: "Hand your paper and the prompt below to an AI coding agent (Claude Code, Codex, Antigravity, Cursor). Instead of starting from scratch, your agent imports QAlgLib's Lean 4 definitions and proved theorems (circuits, query complexity, QPE, block-encodings, QSP, QSVT, Trotter, density matrices, Pauli/Clifford, MBQC) and produces a kernel-checked proof plus a human-auditable Paper ↔ Lean report.",
       steps: [
-        ["1. Fill in your target (optional)", "Enter your paper path or arXiv ID, target theorem(s), and a new module name below — or leave blank to keep placeholders."],
+        ["1. Enter your paper (scope optional)", "Enter your paper path or arXiv ID below. Leave Target scope blank to formalize the entire paper by default, or specify particular theorems."],
         ["2. Copy & paste into your agent", "Paste the prompt into Claude Code, Codex, Antigravity, or Cursor in a working folder with Lean 4 (elan) installed."],
         ["3. Audit Statement.lean & AUDIT_REPORT.md", "The prompt enforces non-vacuity (Sanity.lean), universal oracle hypotheses, quantifier order, and #print axioms before reporting completion."]
       ],
       fPaper: "Paper (PDF / TeX path or arXiv ID)", phPaper: "e.g. arXiv:2401.12345v1 or ./my_paper.tex",
-      fThm: "Target theorem(s) / lemma(s)", phThm: "e.g. Theorem 1 and Corollary 2",
-      fMod: "New Lean module folder", phMod: "e.g. MYPAPER",
+      fThm: "Target scope (leave blank = whole paper)", phThm: "Default: entire paper (or e.g. Theorem 1, Corollary 2)",
+      fMod: "New Lean module folder (optional)", phMod: "Auto-chosen or e.g. MYPAPER",
       copyBtn: "Copy AI prompt", copiedBtn: "✓ Copied to clipboard",
       rawFile: "View PROMPT.md on GitHub",
       fitH: "Can my paper reuse QAlgLib? · 3-minute fit & modeling guide",
@@ -39289,13 +39289,13 @@ const UI = {
       title: "调用 QAlgLib 形式化你自己的量子论文",
       lede: "将你自己的论文与下方提示词交给 AI 编程智能体（Claude Code、Codex、Antigravity、Cursor 等）。智能体无需从零造轮子，而是直接 import 本库已形式化的电路、查询模型、QPE、块编码、QSP、QSVT、Trotter、密度算子、Pauli/Clifford 与 MBQC 定理，输出通过 Lean 4 内核校验的证明与供人工核对的 Paper ↔ Lean 对账报告。",
       steps: [
-        ["1. 填入目标论文（可选）", "在下方填入你的论文 PDF/TeX 路径或 arXiv 号、目标定理及新模块名（留空则保留占位符）。"],
+        ["1. 填入论文（目标范围可选）", "在下方填入论文 PDF/TeX 路径或 arXiv 号；目标范围留空即默认形式化整篇论文的全部定理，也可按需指定特定定理。"],
         ["2. 一键复制并粘贴给 AI", "在装有 Lean 4（elan）的工作目录中，把完整 Prompt 粘贴给 Claude Code、Codex、Antigravity 或 Cursor。"],
         ["3. 审阅 Statement.lean 与对账报告", "提示词强制要求非空性检验（Sanity.lean）、预言机全称假设、量词顺序一致与公理检查（Audit.lean），并生成逐句对照报告。"]
       ],
       fPaper: "论文路径（PDF / TeX 或 arXiv 号）", phPaper: "例如 arXiv:2401.12345v1 或 ./my_paper.tex",
-      fThm: "目标定理 / 引理", phThm: "例如 Theorem 1 and Corollary 2",
-      fMod: "新 Lean 模块文件夹名", phMod: "例如 MYPAPER",
+      fThm: "形式化范围（留空默认整篇论文）", phThm: "默认：整篇论文全部定理与推论（也可填 Theorem 1 等）",
+      fMod: "新 Lean 模块文件夹名（可选）", phMod: "留空由 AI 自动命名，或如 MYPAPER",
       copyBtn: "复制完整 AI Prompt", copiedBtn: "✓ 已复制到剪贴板",
       rawFile: "在 GitHub 查看 PROMPT.md",
       fitH: "我的论文能否快速复用 QAlgLib？· 3 分钟适配度与底层建模指南",
@@ -43719,16 +43719,19 @@ function buildReusePromptText(paperVal, thmVal, modVal) {
     ? location.origin + location.pathname
     : (META.repo ? META.repo + " (index.html)" : "index.html");
   const p = (paperVal || "").trim() || "[YOUR_PAPER_PATH_OR_ARXIV_ID]";
-  const th = (thmVal || "").trim() || "[E.G., Theorem 1 and Corollary 2]";
+  const customThm = (thmVal || "").trim();
+  const th = customThm
+    ? `${customThm} (plus all supporting definitions and lemmas required by their proofs)`
+    : "Entire paper — formalize ALL main theorems, propositions, lemmas, and corollaries proved in the paper (and all definitions/constructions they rest on), in bottom-up dependency order";
   const rawMod = (modVal || "").trim().replace(/[^A-Za-z0-9_]/g, "");
   const md = rawMod || "<MODULE>";
-  const mdDisp = rawMod || "[E.G., MYPAPER]";
+  const mdDisp = rawMod || "<MODULE> (choose a concise UPPERCASE identifier from the paper's topic, e.g. MYPAPER)";
 
-  return `You are formalizing a quantum-algorithms / quantum-information theorem in Lean 4 on top of QAlgLib (${repo}, interactive block library: ${page}).
+  return `You are formalizing ${customThm ? "target results from " : "all proved results of "}a quantum-algorithms / quantum-information paper in Lean 4 on top of QAlgLib (${repo}, interactive block library: ${page}).
 
 ### Target to formalize
 - Paper (PDF / TeX path or arXiv ID): ${p}
-- Target theorem(s) / lemma(s): ${th}
+- Target scope: ${th}
 - New Lean module folder name: ${mdDisp}  (files will live under lean/QCertBench/${md}/)
 
 ---
@@ -43812,19 +43815,19 @@ Reuse rules:
 
 Work through these four phases in order:
 
-Phase 1 — Read the Source & Map to QAlgLib
-1. Read the target theorem(s), definitions, and full proof carefully. Check every formula against the TeX source or rendered PDF page images (plain pdftotext drops √, †, norms, subscripts, and minus signs).
-2. Identify every QAlgLib module and Mathlib theorem you can reuse.
+Phase 1 — Read the Source, Decompose & Map to QAlgLib
+1. Read the ${customThm ? "target theorem(s), definitions, and their full proofs" : "entire paper (all definitions, lemmas, propositions, theorems, corollaries, and appendices)"} carefully. Check every formula against the TeX source or rendered PDF page images (plain pdftotext drops √, †, norms, subscripts, and minus signs).
+2. Build a bottom-up dependency map of all definitions, lemmas, and main theorems in scope, identifying every QAlgLib module and Mathlib theorem you can import directly instead of re-proving.
 3. List every reading / modeling choice explicitly (implicit domains, wire ordering, meaning of "success" and error norm, exact vs asymptotic counts, excluded unproved clauses).
 
 Phase 2 — Draft Statement.lean + Sanity.lean (Before Proving!)
 Create lean/QCertBench/${md}/:
 1. Defs.lean (optional) and Statement.lean:
-   - Top /-! ... -/ module docstring quoting the paper's verbatim statement & numbered equations under \`## Source\`, modeling choices under \`## Model\`, and exclusions under \`## Not stated\`.
-   - Clear /-- ... -/ docstrings on every \`def\` and \`Prop\` claim citing the exact equation/lemma in the paper.
-   - Top-level target \`def Statement : Prop := ...\`. Statement.lean defines and states; it proves nothing.
+   - Top /-! ... -/ module docstring quoting the paper's verbatim statements & numbered equations under \`## Source\`, modeling choices under \`## Model\`, and exclusions under \`## Not stated\`.
+   - Clear /-- ... -/ docstrings on every \`def\` and every named \`Prop\` claim (e.g. \`Theorem1\`, \`Lemma2\`, \`Corollary3\`) citing the exact theorem/equation number in the paper.
+   - Assemble the top-level target \`def Statement : Prop := ...\` as the conjunction of all target claims in scope (or split independent sections into \`Statement.lean\`, \`Statement2.lean\`, etc. if the paper has multiple standalone parts). Statement files define and state; they prove nothing.
 2. Sanity.lean:
-   - Prove simultaneous satisfiability of all hypotheses (\`hyps_hold\`) so vacuous truth is impossible, plus sanity lemmas checking key definitions on small concrete examples.
+   - For EVERY main claim in scope, prove simultaneous satisfiability of all its hypotheses (\`hyps_hold\`) on concrete nontrivial instances so no clause is vacuously true, plus sanity lemmas checking key definitions on small examples.
 3. Compile both (\`lake build QCertBench.${md}.Statement QCertBench.${md}.Sanity\`), and record the SHA-256 of Statement.lean so the statement is never silently weakened during proving.
 
 Phase 3 — Modular Proof (Main.lean)

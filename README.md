@@ -68,9 +68,9 @@ QAlgLib is designed to be imported and reused as a Lean 4 foundation for new qua
 - **Underlying model:** Finite-dimensional `n`-qubit registers (`Qubits n := Fin n → Fin 2`), states `State n := EuclideanSpace ℂ (Qubits n)`, and operators `Op n := Matrix (Qubits n) (Qubits n) ℂ` with spectral (L2 operator) norm; general `N × M` matrices embed into top-left blocks via `BLOCKENC.pad`. Papers on circuits, query complexity, block-encodings/LCU/QSVT, sparse simulation, density matrices/channels, and MBQC reuse QAlgLib directly; infinite-dimensional or continuous-variable bosonic models require custom definitions on top of Mathlib.
 - **Check block badges on the page:** Blocks marked *Proved in Lean* and most *Partly proved* blocks export kernel-checked theorems in `QCertBench.<ITEM>.Main`; the few blocks tagged *Definitions only* provide definitions without a proved theorem.
 
-To have an AI coding agent (**Claude Code**, **Codex**, **Antigravity**, **Cursor**, etc.) formalize a theorem from your own paper on top of `lean/QCertBench/`:
+To have an AI coding agent (**Claude Code**, **Codex**, **Antigravity**, **Cursor**, etc.) formalize your own paper (the entire paper by default, or specific theorems) on top of `lean/QCertBench/`:
 
-- Copy the ready-to-paste agent prompt in **[PROMPT.md](PROMPT.md)** (or customize and copy it interactively under **Reuse & Prompt** on https://zeguanwu.github.io/qalglib/), fill in your paper path / arXiv ID and target theorem, and paste it into your agent.
+- Copy the ready-to-paste agent prompt in **[PROMPT.md](PROMPT.md)** (or customize and copy it interactively under **Reuse & Prompt** on https://zeguanwu.github.io/qalglib/), fill in your paper path / arXiv ID (leaving target scope blank formalizes the whole paper), and paste it into your agent.
 - The prompt walks the agent through fast incremental Lake setup (`lake exe cache get` + building only your target module rather than all ~2,060 modules), searching and reusing QAlgLib's shared models, enforcing non-vacuity (`Sanity.lean`) and kernel axiom checks (`Audit.lean`), and producing a side-by-side `Paper ↔ Lean` verification report for human review.
 
 ## Names and references
