@@ -404,9 +404,38 @@ li.nat-diff { padding: 3px 8px; }
 .ldecl-rt { display: inline-flex; align-items: center; gap: 8px; }
 .lsub { display: grid; gap: 4px; padding: 5px 0 3px 9px; border-left: 2px solid var(--rule-2); margin: 2px 0; min-width: 0; }
 .lclause.lsub-cl { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; }
-.lsub-then { padding-left: 4px; overflow-x: auto; }
+.lsub-then { padding-left: 4px; overflow-x: auto; overflow-y: hidden; padding-bottom: 2px; }
 .lrel-wrap { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 2px .35em; max-width: 100%; }
 .lrel-rhs { padding-left: .6em; margin-left: -.6em; }
+
+/* Clickable unfoldable identifiers directly inside Math (KaTeX) and Raw Lean formulas */
+.audit-lean [data-ui], .upop-lean [data-ui] { cursor: pointer; border-radius: 3px; }
+.k-udef, .raw-udef { text-decoration: underline; text-decoration-style: dotted; text-decoration-color: color-mix(in srgb, var(--accent) 65%, var(--rule-2)); text-decoration-thickness: 1.5px; text-underline-offset: 2.5px; border-radius: 3px; cursor: pointer; transition: background .12s, box-shadow .12s, text-decoration-color .12s; }
+.k-udef.k-ext, .raw-udef.is-ext { text-decoration-color: color-mix(in srgb, var(--ink-2) 60%, var(--rule-2)); }
+[data-ui]:hover .k-udef, [data-ui].is-uhover .k-udef, .raw-udef:hover, .raw-udef.is-uhover { background: color-mix(in srgb, var(--accent) 13%, transparent); box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 13%, transparent); text-decoration-style: solid; text-decoration-color: var(--accent); }
+[data-ui].is-pop-target .k-udef, .raw-udef.is-pop-target { background: color-mix(in srgb, var(--ok) 18%, transparent); box-shadow: 0 0 0 2px color-mix(in srgb, var(--ok) 18%, transparent); text-decoration-style: solid; text-decoration-color: var(--ok); }
+.udef-chip.is-uhover { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 9%, var(--surface)); }
+
+/* Anchored floating definition popover (zero vertical eye-jumping) */
+.udef-pop { position: absolute; z-index: 60; width: min(35rem, calc(100vw - 24px)); background: var(--surface); border: 1px solid var(--rule-2); border-radius: 12px; box-shadow: 0 4px 12px rgba(20, 18, 12, .12), 0 18px 42px -12px rgba(20, 18, 12, .32); padding: 11px 14px 13px; display: grid; gap: 8px; min-width: 0; }
+.udef-pop::before { content: ""; position: absolute; left: var(--arrow-x, 28px); top: -6px; width: 10px; height: 10px; margin-left: -5px; background: var(--surface); border-left: 1px solid var(--rule-2); border-top: 1px solid var(--rule-2); transform: rotate(45deg); }
+.udef-pop.is-above::before { top: auto; bottom: -6px; border-left: 0; border-top: 0; border-right: 1px solid var(--rule-2); border-bottom: 1px solid var(--rule-2); }
+.upop-crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; padding-bottom: 6px; border-bottom: 1px solid var(--rule); font-size: .75rem; }
+.upop-back { border: 1px solid var(--rule-2); background: var(--wash); border-radius: 5px; padding: 1px 7px; font-size: .72rem; font-weight: 600; color: var(--ink-2); cursor: pointer; }
+.upop-back:hover { color: var(--ink); border-color: var(--ink); }
+.upop-trail { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px; color: var(--ink-3); }
+.upop-step { border: 0; background: transparent; padding: 0; cursor: pointer; color: var(--ink-2); }
+.upop-step:hover code { text-decoration: underline; color: var(--ink); }
+.upop-trail code { font: 500 .75rem/1.3 var(--font-mono); }
+.upop-trail code.cur { font-weight: 600; color: var(--ink); }
+.upop-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 10px; min-width: 0; }
+.upop-pin { border: 1px solid var(--rule-2); background: var(--wash); border-radius: 5px; padding: 1px 8px; font-size: .72rem; font-weight: 600; color: var(--ink-2); cursor: pointer; white-space: nowrap; }
+.upop-pin:hover { color: var(--ink); border-color: var(--ink); }
+.upop-pin.on { background: color-mix(in srgb, var(--ok) 12%, var(--surface)); border-color: var(--ok); color: var(--ok); }
+.upop-nat { font-size: .8438rem; line-height: 1.54; color: var(--ink-2); max-width: none; padding-bottom: 2px; }
+.upop-lean { display: grid; gap: 6px; min-width: 0; max-height: 19rem; overflow-y: auto; }
+.upop-lean .lmath { padding: 7px 11px; }
+.upop-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 5px; padding-top: 4px; border-top: 1px dashed var(--rule); font-size: .75rem; }
 
 .udef-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 6px; padding-top: 4px; border-top: 1px dashed var(--rule); font-size: .7813rem; }
 .udef-lbl { font-size: .75rem; font-weight: 600; color: var(--ink-3); margin-right: 2px; }
@@ -39532,10 +39561,14 @@ const LUI = {
     targetConj: "Proved target conjunction",
     srcRef: "Paper",
     qOrder: "Quantifier order in Lean",
-    usedDefs: "Unfold definitions",
+    usedDefs: "Definitions (click in formula or pin below)",
     usedShared: "Imported from QAlgLib",
-    unfoldAll: n => `Unfold all (${n})`,
-    foldAll: "Hide definitions",
+    unfoldAll: n => `Pin all below (${n})`,
+    foldAll: "Hide pinned",
+    pinBelow: "Pin below ↓",
+    pinnedBelow: "Pinned below ✓",
+    popBack: "Back",
+    usesInPop: "Also uses",
     fromFile: f => `from ${f}`,
     openBlk: b => `Block ${b} →`,
     noDocDef: "Supporting Lean definition; compare with the formal expression on the right.",
@@ -39591,10 +39624,14 @@ const LUI = {
     targetConj: "主定理合取结构",
     srcRef: "原文对应",
     qOrder: "Lean 量词顺序核对",
-    usedDefs: "点开核对本页定义",
-    usedShared: "跨模块复用定义",
-    unfoldAll: n => `全部展开 (${n})`,
-    foldAll: "收起定义",
+    usedDefs: "本式定义（可直接点击上方公式中的名称，或固定在下方）",
+    usedShared: "跨模块复用",
+    unfoldAll: n => `全部固定在下方 (${n})`,
+    foldAll: "收起下方定义",
+    pinBelow: "固定到下方 ↓",
+    pinnedBelow: "已固定 ✓",
+    popBack: "返回",
+    usesInPop: "其中用到",
     fromFile: f => `来自 ${f}`,
     openBlk: b => `查看构件 ${b} →`,
     noDocDef: "Lean 辅助定义；请对照右栏形式化定义。",
@@ -39722,6 +39759,9 @@ function replaceCombiningMarks(str) {
   return out;
 }
 
+const katexTrust = ctx => ctx.command === "\\htmlData" || ctx.command === "\\htmlClass";
+const visLen = s => String(s || "").replace(/\\html(?:Data|Class)\{[^{}]*\}\{/g, "").length;
+
 function renderKatex(latex, display) {
   if (!window.katex) return `<code>${esc(latex)}</code>`;
   /* Normalize primed sums/products like `\sum'_{k=0}^n` which otherwise trigger KaTeX double-superscript */
@@ -39729,10 +39769,10 @@ function renderKatex(latex, display) {
     .replace(/\\(sum|prod)'\s*(_\{[^{}]*(?:\{[^{}]*\}[^{}]*)*\}|_[A-Za-z0-9])\s*\^(\{[^{}]*(?:\{[^{}]*\}[^{}]*)*\}|[A-Za-z0-9])/g, (_, op, sub, sup) => `\\${op}${sub}^{\\prime\\,${sup.startsWith("{") ? sup.slice(1, -1) : sup}}`)
     .replace(/\\(sum|prod)'\s*\^(\{[^{}]*(?:\{[^{}]*\}[^{}]*)*\}|[A-Za-z0-9])/g, (_, op, sup) => `\\${op}^{\\prime\\,${sup.startsWith("{") ? sup.slice(1, -1) : sup}}`);
   try {
-    return window.katex.renderToString(norm, { displayMode: !!display, throwOnError: true, strict: false, output: "htmlAndMathml" });
+    return window.katex.renderToString(norm, { displayMode: !!display, throwOnError: true, strict: false, trust: katexTrust, output: "htmlAndMathml" });
   } catch (e) {
     try {
-      return `<span class="lkatex-fallback" data-katex-err="${esc(e && e.message ? e.message : "1")}">${window.katex.renderToString(norm, { displayMode: !!display, throwOnError: false, strict: false, output: "htmlAndMathml" })}</span>`;
+      return `<span class="lkatex-fallback" data-katex-err="${esc(e && e.message ? e.message : "1")}">${window.katex.renderToString(norm, { displayMode: !!display, throwOnError: false, strict: false, trust: katexTrust, output: "htmlAndMathml" })}</span>`;
     } catch (e2) {
       return `<code data-katex-err="2">${esc(latex)}</code>`;
     }
@@ -40262,11 +40302,32 @@ function singleCharTex(ch) {
   return "";
 }
 
-function formatIdentTex(name) {
+let ACTIVE_UDEF = null; /* { byName: Map, byProj: Map, bound: Set } while rendering a declaration's math body */
+
+function wrapTexUdef(name, texStr) {
+  if (!ACTIVE_UDEF || !name) return texStr;
+  if (!name.includes(".") && ACTIVE_UDEF.bound && ACTIVE_UDEF.bound.has(name)) return texStr;
+  const stripped = name.replace(/^QCertBench\./, "");
+  const hit = ACTIVE_UDEF.byName.get(stripped) || ACTIVE_UDEF.byName.get(name)
+    || (stripped.includes(".") ? ACTIVE_UDEF.byName.get(stripped.split(".").slice(-2).join(".")) : null);
+  if (!hit) return texStr;
+  const cls = hit.ext ? "k-udef k-ext" : "k-udef";
+  return `{\\htmlData{ui=${hit.idx}}{\\htmlClass{${cls}}{${texStr}}}}`;
+}
+
+function wrapProjTexUdef(field, texStr) {
+  if (!ACTIVE_UDEF || !field) return texStr;
+  const hit = ACTIVE_UDEF.byProj.get(field) || ACTIVE_UDEF.byName.get(field);
+  if (!hit) return texStr;
+  const cls = hit.ext ? "k-udef k-ext" : "k-udef";
+  return `{\\htmlData{ui=${hit.idx}}{\\htmlClass{${cls}}{${texStr}}}}`;
+}
+
+function formatIdentTex(name, noLink) {
   if (name === "_") return "\\_";
   if (KNOWN_CONST[name]) return KNOWN_CONST[name];
   const one = singleCharTex(name);
-  if (one) return one;
+  if (one) return (!noLink && ACTIVE_UDEF) ? wrapTexUdef(name, one) : one;
 
   /* If qualified Foo.bar: strip noisy Mathlib module prefixes, keep meaningful ones */
   let s = name;
@@ -40323,7 +40384,8 @@ function formatIdentTex(name) {
     }).join("");
     base = `\\mathsf{${clean}}`.replace(/\\mathsf\{\}/g, "");
   }
-  return base + primes + (sub ? `_{${sub}}` : "");
+  const res = base + primes + (sub ? `_{${sub}}` : "");
+  return (!noLink && ACTIVE_UDEF) ? wrapTexUdef(name, res) : res;
 }
 
 /* ---------- Expression AST -> LaTeX Compiler ---------- */
@@ -40482,12 +40544,12 @@ function nodesToTex(rawNodes, prec) {
   if (mulSegs.length > 1) {
     /* Fold `/` into \frac{accum}{rhs} when clean */
     let acc = nodesToTex(mulSegs[0].nodes, 7);
-    let accRawLen = acc.length;
+    let accRawLen = visLen(acc);
     for (let i = 1; i < mulSegs.length; i++) {
       const op = mulSegs[i].op;
       const rTex = nodesToTex(mulSegs[i].nodes, 7);
       if (op === "/") {
-        if (accRawLen <= 85 && rTex.length <= 85 && !acc.includes("\\sum") && !rTex.includes("\\sum")) {
+        if (accRawLen <= 85 && visLen(rTex) <= 85 && !acc.includes("\\sum") && !rTex.includes("\\sum")) {
           acc = `\\frac{${stripOuterParens(acc)}}{${stripOuterParens(rTex)}}`;
         } else {
           acc = `${acc} / ${rTex}`;
@@ -40499,7 +40561,7 @@ function nodesToTex(rawNodes, prec) {
       } else {
         acc = `${acc}${mulOps[op]}${rTex}`;
       }
-      accRawLen = acc.length;
+      accRawLen = visLen(acc);
     }
     return prec > 6 ? `\\left(${acc}\\right)` : acc;
   }
@@ -40587,17 +40649,17 @@ function renderPureApp(atoms) {
       if (hv === "Matrix.trace") return `\\operatorname{Tr}\\!\\left(${a0}\\right)`;
       if (hv === "Matrix.det") return `\\det\\!\\left(${a0}\\right)`;
       if (hv === "Fintype.card" || hv === "Nat.card" || hv === "Finset.card") return `\\left|${a0}\\right|`;
-      if (hv === "ket") return `\\left|${a0}\\right\\rangle`;
-      if (hv === "ketbra") return `\\left|${a0}\\right\\rangle\\!\\left\\langle ${a0}\\right|`;
+      if (hv === "ket") { const s = `\\left|${a0}\\right\\rangle`; return a0.includes("\\htmlData") ? s : wrapTexUdef("ket", s); }
+      if (hv === "ketbra") { const s = `\\left|${a0}\\right\\rangle\\!\\left\\langle ${a0}\\right|`; return a0.includes("\\htmlData") ? s : wrapTexUdef("ketbra", s); }
       if (hv === "star" || hv === "conj") return `\\overline{${a0}}`;
       if (hv === "Finset.range") return `\\{0, \\dots, ${a0} - 1\\}`;
       if (hv === "Set.Ici") return `[${a0}, \\infty)`;
       if (hv === "Set.Ioi") return `(${a0}, \\infty)`;
       if (hv === "Set.Iic") return `(-\\infty, ${a0}]`;
       if (hv === "Fin") return `\\mathsf{Fin}(${a0})`;
-      if (hv === "Qubits") return `\\mathsf{Qubits}(${a0})`;
-      if (hv === "State") return `\\mathsf{State}(${a0})`;
-      if (hv === "Op") return `\\mathsf{Op}(${a0})`;
+      if (hv === "Qubits") return `${wrapTexUdef("Qubits", "\\mathsf{Qubits}")}(${a0})`;
+      if (hv === "State") return `${wrapTexUdef("State", "\\mathsf{State}")}(${a0})`;
+      if (hv === "Op") return `${wrapTexUdef("Op", "\\mathsf{Op}")}(${a0})`;
     }
     if (args.length === 2) {
       const a0 = stripOuterParens(atomToTex(args[0], true));
@@ -40611,7 +40673,7 @@ function renderPureApp(atoms) {
       if (hv === "Set.Ioo") return `(${a0}, ${a1})`;
       if (hv === "Finset.Icc") return `\\{${a0}, \\dots, ${a1}\\}`;
       if (hv === "Finset.Ico") return `\\{${a0}, \\dots, ${a1}-1\\}`;
-      if (hv === "tensor" || hv === "kron") return `${atomToTex(args[0], false)} \\otimes ${atomToTex(args[1], false)}`;
+      if (hv === "tensor" || hv === "kron") return `${atomToTex(args[0], false)} ${wrapTexUdef(hv, "\\otimes")} ${atomToTex(args[1], false)}`;
       if (hv === "Complex.besselJ") return `J_{${a0}}\\!\\left(${a1}\\right)`;
       if (hv === "Chebyshev.T" || hv === "Polynomial.Chebyshev.T") return `T_{${a1}}`;
       if (hv === "EuclideanSpace") return `${a0}^{${a1}}`;
@@ -40673,7 +40735,7 @@ function atomToTex(nd, asArg) {
     if (f === "trace") return `\\operatorname{Tr}\\!\\left(${stripOuterParens(b)}\\right)`;
     if (f === "det") return `\\det\\!\\left(${stripOuterParens(b)}\\right)`;
     if (f === "card") return `\\left|${stripOuterParens(b)}\\right|`;
-    return `${atomToTex(nd.base, false)}.${formatIdentTex(f)}`;
+    return `${atomToTex(nd.base, false)}.${wrapProjTexUdef(f, formatIdentTex(f, true))}`;
   }
   if (nd.t === "grp") {
     /* Named optional arg `(s := d)` */
@@ -41133,7 +41195,7 @@ function renderDeclMathBody(d, rel) {
         const rs = splitByOpsGuarded(u, Object.keys(relOpTex), bigGuard);
         if (rs.length === 2 && relOpTex[rs[1].op]) {
           const lt = nodesToTex(rs[0].nodes, 5), rt = nodesToTex(rs[1].nodes, 5);
-          if (lt.length + rt.length > 68) {
+          if (visLen(lt) + visLen(rt) > 68) {
             return `<span class="lrel-wrap"><span class="litem">${renderKatex(lt, false)}</span><span class="litem lrel-rhs">${renderKatex(`${relOpTex[rs[1].op]}\\; ${rt}`, false)}</span></span>`;
           }
         }
@@ -41161,8 +41223,8 @@ function renderDeclMathBody(d, rel) {
     const hasSteps = merged.length > 0;
     const hasGivenOrEx = merged.some(m => m.kind === "given" || m.kind === "exists");
     const conclKw = (hasGivenOrEx || (hasSteps && d.c === 1)) ? t.thenKw : (d.n.startsWith("Statement") ? "≡" : (d.c === 0 ? ":⇔" : ":="));
-    const lhsPred = (d.c === 0 && paramNodes.length) ? `${formatIdentTex(d.n)}\\; (${bindersToTex(paramNodes)})` : "";
-    const shortBundle = spine.concl.length > 1 && spine.concl.every(c => c.length <= 36) && spine.conclNodes.every(ns => ns.length < 9);
+    const lhsPred = (d.c === 0 && paramNodes.length) ? `${formatIdentTex(d.n, true)}\\; (${bindersToTex(paramNodes)})` : "";
+    const shortBundle = spine.concl.length > 1 && spine.concl.every(c => visLen(c) <= 36) && spine.conclNodes.every(ns => ns.length < 9);
     const conclHtml = spine.conclNodes.length === 1
       ? renderConclItem(spine.conclNodes[0], 0)
       : shortBundle
@@ -41185,9 +41247,9 @@ function renderDeclMathBody(d, rel) {
     const paramTex = paramNodes.length ? bindersToTex(paramNodes) : "";
     const retTex = retNodes.length ? nodesToTex(retNodes, 0) : "";
     const rhsTex = nodesToTex(bodyNodes, 0);
-    const lhs = paramTex ? `${formatIdentTex(d.n)}\\; (${paramTex})${retTex ? ` : ${retTex}` : ""}` : `${formatIdentTex(d.n)}${retTex ? ` : ${retTex}` : ""}`;
+    const lhs = paramTex ? `${formatIdentTex(d.n, true)}\\; (${paramTex})${retTex ? ` : ${retTex}` : ""}` : `${formatIdentTex(d.n, true)}${retTex ? ` : ${retTex}` : ""}`;
     return `<div class="lmath">
-      ${(lhs.length + rhsTex.length < 95)
+      ${(visLen(lhs) + visLen(rhsTex) < 95)
         ? `<div class="lclause"><span class="lk">:=</span><div class="lf">${renderKatex(`${lhs} \\;:=\\; ${rhsTex}`, false)}</div></div>`
         : `<div class="lclause"><span class="lk">:</span><div class="lf">${renderKatex(lhs, false)}</div></div><div class="lclause"><span class="lk">:=</span><div class="lf">${renderKatex(rhsTex, false)}</div></div>`}
     </div>`;
@@ -41550,6 +41612,149 @@ function renderNatDoc(docMd, extraBullet, opts) {
   });
 }
 
+function collectBoundVarNames(d) {
+  const bound = new Set();
+  if (!d || !d.r || d.k === "structure" || d.k === "inductive" || d.k === "class") return bound;
+  const tree = buildTree(tokenizeLean(d.r), true);
+  const nameIdx = tree.findIndex(x => matchDeclNameToken(x, d.n));
+  if (nameIdx < 0) return bound;
+  const isThmKind = (d.k === "theorem" || d.k === "lemma");
+  const assignIdx = tree.findIndex((x, k) => k > nameIdx && x.t === "op" && x.v === ":=");
+  const endSig = assignIdx >= 0 ? assignIdx : tree.findIndex((x, k) => k > nameIdx && x.t === "kw" && (x.v === "where" || x.v === "by"));
+  const sigNodes = tree.slice(nameIdx + 1, endSig >= 0 ? endSig : tree.length);
+  const retColon = sigNodes.findIndex(x => x.t === "op" && x.v === ":");
+  const paramNodes = retColon >= 0 ? sigNodes.slice(0, retColon) : (isThmKind ? [] : sigNodes);
+  extractBinderNames(paramNodes).forEach(v => bound.add(v));
+
+  const walk = ns => {
+    for (let i = 0; i < ns.length; i++) {
+      const nd = ns[i];
+      if (nd.t === "op" && (nd.v === "∀" || nd.v === "∃")) {
+        const c = findTopComma(ns, i + 1);
+        if (c > i + 1) extractBinderNames(ns.slice(i + 1, c)).forEach(v => bound.add(v));
+      } else if (nd.t === "kw" && nd.v === "fun") {
+        const a = findTopArrow(ns, i + 1);
+        if (a > i + 1) extractBinderNames(ns.slice(i + 1, a)).forEach(v => bound.add(v));
+      } else if (nd.t === "kw" && (nd.v === "let" || nd.v === "have")) {
+        if (ns[i + 1] && ns[i + 1].t === "id" && ns[i + 1].v !== "_") bound.add(ns[i + 1].v);
+      }
+      if (nd.items) walk(nd.items);
+      if (nd.base) walk([nd.base]);
+    }
+  };
+  walk(tree.slice(nameIdx + 1));
+  return bound;
+}
+
+function buildUdefLookup(used, d) {
+  if (!used || !used.length) return null;
+  const selfName = (d && d.n) || "";
+  const bound = collectBoundVarNames(d);
+  const byName = new Map();
+  const byProj = new Map();
+  const skipShort = nm => !nm || (Array.from(nm).length === 1 && !/^[A-Z]$/.test(nm));
+  used.forEach((u, idx) => {
+    const dn = u.d.n;
+    const info = { idx, ext: !!u.ext, key: u.key, name: dn };
+    if (dn !== selfName && !skipShort(dn) && !bound.has(dn) && !byName.has(dn)) byName.set(dn, info);
+    if (u.key && u.key !== selfName && !bound.has(u.key) && !byName.has(u.key)) byName.set(u.key, info);
+    if (u.item) {
+      const q1 = `${u.item}.${dn}`, q2 = `QCertBench.${u.item}.${dn}`;
+      if (!byName.has(q1)) byName.set(q1, info);
+      if (!byName.has(q2)) byName.set(q2, info);
+    }
+    const dot = dn.lastIndexOf(".");
+    if (dot > 0) {
+      const tail = dn.slice(dot + 1);
+      if (tail !== selfName && !skipShort(tail) && !byProj.has(tail)) byProj.set(tail, info);
+    }
+  });
+  return (byName.size || byProj.size) ? { byName, byProj, bound } : null;
+}
+
+function renderRawWithUdef(rawSrc, declName, lookup) {
+  if (!lookup) return `<pre class="lraw"><code>${esc(rawSrc)}</code></pre>`;
+  const s = String(rawSrc || "");
+  let out = "", i = 0, n = s.length, sawSelf = false;
+  const selfTail = declName && declName.includes(".") ? declName.slice(declName.lastIndexOf(".") + 1) : declName;
+  while (i < n) {
+    if (s[i] === "-" && s[i + 1] === "-") {
+      let j = i + 2;
+      while (j < n && s[j] !== "\n") j++;
+      out += esc(s.slice(i, j));
+      i = j; continue;
+    }
+    if (s[i] === "/" && s[i + 1] === "-") {
+      let j = i + 2, depth = 1;
+      while (j < n && depth > 0) {
+        if (s[j] === "/" && s[j + 1] === "-") { depth++; j += 2; }
+        else if (s[j] === "-" && s[j + 1] === "/") { depth--; j += 2; }
+        else j++;
+      }
+      out += esc(s.slice(i, j));
+      i = j; continue;
+    }
+    if (s[i] === '"') {
+      let j = i + 1;
+      while (j < n && s[j] !== '"') { if (s[j] === "\\") j++; j++; }
+      out += esc(s.slice(i, Math.min(n, j + 1)));
+      i = Math.min(n, j + 1); continue;
+    }
+    const leadDot = s[i] === "." && i + 1 < n && isIdentStart(charAtCp(s, i + 1));
+    const startIdx = leadDot ? i + 1 : i;
+    const ch = charAtCp(s, startIdx);
+    if (isIdentStart(ch)) {
+      let j = startIdx + ch.length;
+      while (j < n) {
+        const c2 = charAtCp(s, j);
+        if (isIdentCont(c2)) { j += c2.length; continue; }
+        if (!leadDot && c2 === "." && j + 1 < n && isIdentStart(charAtCp(s, j + 1))) {
+          const c3 = charAtCp(s, j + 1);
+          j += 1 + c3.length;
+          continue;
+        }
+        break;
+      }
+      const word = s.slice(startIdx, j);
+      if (!sawSelf && !leadDot && (word === declName || word === selfTail)) {
+        sawSelf = true;
+        out += esc(word);
+        i = j; continue;
+      }
+      const stripped = word.replace(/^QCertBench\./, "");
+      let hit = null;
+      if (leadDot) {
+        hit = lookup.byProj.get(word) || lookup.byName.get(word);
+      } else if (!lookup.bound || !lookup.bound.has(word)) {
+        hit = lookup.byName.get(stripped) || lookup.byName.get(word)
+          || (stripped.includes(".") ? lookup.byName.get(stripped.split(".").slice(-2).join(".")) : null);
+      }
+      if (hit) {
+        if (leadDot) out += ".";
+        out += `<span class="raw-udef${hit.ext ? " is-ext" : ""}" data-ui="${hit.idx}" role="button" tabindex="0">${esc(word)}</span>`;
+      } else {
+        out += esc(s.slice(i, j));
+      }
+      i = j; continue;
+    }
+    out += esc(ch);
+    i += ch.length;
+  }
+  return `<pre class="lraw"><code>${out}</code></pre>`;
+}
+
+function renderBodyWithUdef(d, rel, mode, used) {
+  const lookup = buildUdefLookup(used, d);
+  if (mode === "raw") return renderRawWithUdef(d.r, d.n, lookup);
+  const prev = ACTIVE_UDEF;
+  ACTIVE_UDEF = lookup;
+  try {
+    return renderDeclMathBody(d, rel);
+  } finally {
+    ACTIVE_UDEF = prev;
+  }
+}
+
 function renderAuditPairInner(d, rel, mode, ctx, ownerName, isUnfoldedChild, unfoldedHit) {
   const t = LT();
   const href = fileHref(rel, d.l);
@@ -41559,6 +41764,7 @@ function renderAuditPairInner(d, rel, mode, ctx, ownerName, isUnfoldedChild, unf
   /* Build file-scoped defMap when rendering an external unfolded definition so nested unfolding works too */
   const rowDefMap = (isUnfoldedChild && rel !== ctx.activeRel) ? buildDefMap(ctx.id, [rel], rel) : ctx.defMap;
   const closeKey = (unfoldedHit && unfoldedHit.key) || d.n;
+  const used = findUsedLocalDefs(d, rowDefMap).filter(u => u.d.n !== ownerName && u.key !== closeKey);
 
   /* Left: Natural statement & paper basis */
   const pRefs = (!isUnfoldedChild && ctx.paperLocs && ctx.paperLocs[d.n]) || [];
@@ -41576,7 +41782,7 @@ function renderAuditPairInner(d, rel, mode, ctx, ownerName, isUnfoldedChild, unf
     ? `<span class="ufrom">${esc(t.fromFile(shortFile(rel)))}</span>${extBlk ? `<a class="ublk-link" href="#/block/${encodeURIComponent(extBlk)}">${esc(t.openBlk(extBlk))}</a>` : ""}`
     : "";
 
-  /* Right: Lean formalization + inline unfoldable definitions */
+  /* Right: Lean formalization + clickable identifiers in formula + bottom pin bar */
   const closeBtn = isUnfoldedChild
     ? `<button type="button" class="udef-close" data-udef="${esc(closeKey)}" data-uowner="${esc(ownerName)}" title="Close">×</button>`
     : "";
@@ -41584,21 +41790,18 @@ function renderAuditPairInner(d, rel, mode, ctx, ownerName, isUnfoldedChild, unf
     <span class="ldecl-name">${outLink(href, `<code>${esc(d.n)}</code>`, `${shortFile(rel)}:${d.l}`)}<span class="lbadge${d.c ? " claim" : ""}">${esc(badgeTxt)}</span>${fromBadge}</span>
     <span class="ldecl-rt">${href ? `<a class="lline" href="${esc(href)}" target="_blank" rel="noopener">L${d.l}</a>` : `<span class="lline">L${d.l}</span>`}${closeBtn}</span>
   </div>`;
-  const bodyHtml = mode === "raw"
-    ? `<pre class="lraw"><code>${esc(d.r)}</code></pre>`
-    : renderDeclMathBody(d, rel);
+  const bodyHtml = renderBodyWithUdef(d, rel, mode, used);
 
-  const used = findUsedLocalDefs(d, rowDefMap).filter(u => u.d.n !== ownerName && u.key !== closeKey);
   const openSet = ctx.getOpenSet(ownerName);
   let udefBar = "";
   if (used.length) {
-    const locUsed = used.filter(u => !u.ext);
-    const extUsed = used.filter(u => u.ext);
+    const locUsed = used.map((u, idx) => ({ u, idx })).filter(x => !x.u.ext);
+    const extUsed = used.map((u, idx) => ({ u, idx })).filter(x => x.u.ext);
     const allOpen = used.every(u => openSet.has(u.key));
-    const renderChip = u => {
+    const renderChip = ({ u, idx }) => {
       const on = openSet.has(u.key);
       const modTag = u.ext && u.item ? `<span class="usrc">${esc(u.item)}</span>` : "";
-      return `<button type="button" class="udef-chip${u.ext ? " is-ext" : ""}${on ? " on" : ""}" data-udef="${esc(u.key)}" data-ufile="${esc(u.rel)}" data-uowner="${esc(ownerName)}" aria-expanded="${on}"><code>${esc(u.d.n)}</code>${modTag}<span class="uarr">${on ? "▴" : "▾"}</span></button>`;
+      return `<button type="button" class="udef-chip${u.ext ? " is-ext" : ""}${on ? " on" : ""}" data-udef="${esc(u.key)}" data-ufile="${esc(u.rel)}" data-uowner="${esc(ownerName)}" data-uchip-i="${idx}" aria-expanded="${on}"><code>${esc(u.d.n)}</code>${modTag}<span class="uarr">${on ? "▴" : "▾"}</span></button>`;
     };
     udefBar = `<div class="udef-bar">
       ${locUsed.length ? `<span class="udef-lbl">${esc(t.usedDefs)}:</span>${locUsed.map(renderChip).join("")}` : ""}
@@ -41606,10 +41809,11 @@ function renderAuditPairInner(d, rel, mode, ctx, ownerName, isUnfoldedChild, unf
       ${(!isUnfoldedChild && used.length > 1) ? `<button type="button" class="udef-all" data-udef-all="${esc(ownerName)}" data-uall-open="${allOpen ? "1" : "0"}">${esc(allOpen ? t.foldAll : t.unfoldAll(used.length))}</button>` : ""}
     </div>`;
   }
+  const ukeysAttr = used.length ? ` data-ukeys="${esc(JSON.stringify(used.map(u => u.key)))}" data-uowner="${esc(ownerName)}"` : "";
 
   return `<div class="audit-pair${isUnfoldedChild ? " is-udef" : ""}${d.c && !isUnfoldedChild ? " is-claim-pair" : ""}" ${!isUnfoldedChild ? `data-decl-name="${esc(d.n)}"` : `data-udef-item="${esc(closeKey)}"`}>
     <div class="audit-nat">${refHtml}<div class="ldoc">${natBody}</div>${qHtml}</div>
-    <div class="audit-lean">${headHtml}${bodyHtml}${udefBar}</div>
+    <div class="audit-lean"${ukeysAttr}>${headHtml}${bodyHtml}${udefBar}</div>
   </div>`;
 }
 
@@ -41948,8 +42152,202 @@ function familyLeanFold(id) {
   return `<details class="lfam-fold" data-lfam="${esc(id)}"><summary>${esc(label)}</summary><div class="lfam-slot"></div></details>`;
 }
 
-/* Delegated interaction handler for mode switch, file tabs, inline def unfolding, jump links, and folds */
+/* ---------- Anchored Inline Definition Popover ---------- */
+let popEl = null, popState = null;
+
+function ensurePopEl() {
+  if (popEl) return popEl;
+  popEl = document.createElement("div");
+  popEl.id = "udef-pop";
+  popEl.className = "udef-pop";
+  popEl.hidden = true;
+  popEl.setAttribute("role", "dialog");
+  document.body.appendChild(popEl);
+  return popEl;
+}
+
+function closeUdefPop() {
+  if (popState && popState.anchorEl && popState.anchorEl.classList) {
+    popState.anchorEl.classList.remove("is-pop-target");
+  }
+  popState = null;
+  if (popEl) { popEl.hidden = true; popEl.innerHTML = ""; }
+}
+
+function positionUdefPop() {
+  if (!popEl || popEl.hidden || !popState || !popState.anchorEl) return;
+  if (document.body.contains && !document.body.contains(popState.anchorEl)) { closeUdefPop(); return; }
+  const r = popState.anchorEl.getBoundingClientRect ? popState.anchorEl.getBoundingClientRect() : { left: 100, top: 100, bottom: 120, width: 40 };
+  const vw = (document.documentElement && document.documentElement.clientWidth) || window.innerWidth || 1200;
+  const vh = window.innerHeight || 800;
+  const sx = window.scrollX || 0, sy = window.scrollY || 0;
+  const pw = popEl.offsetWidth || 540, ph = popEl.offsetHeight || 220;
+  let left = r.left + sx - 14;
+  left = Math.max(sx + 12, Math.min(left, sx + vw - pw - 12));
+  let top = r.bottom + sy + 8;
+  let above = false;
+  if (r.bottom + ph + 20 > vh && r.top > ph + 24) {
+    top = r.top + sy - ph - 8;
+    above = true;
+  }
+  popEl.classList.toggle("is-above", above);
+  popEl.style.left = Math.round(left) + "px";
+  popEl.style.top = Math.round(top) + "px";
+  const arrowX = Math.max(18, Math.min(pw - 18, (r.left + sx + r.width / 2) - left));
+  popEl.style.setProperty("--arrow-x", Math.round(arrowX) + "px");
+}
+
+function renderUdefPop() {
+  if (!popState || !popState.stack.length) { closeUdefPop(); return; }
+  const el = ensurePopEl();
+  const { bid, fs, activeRel, ownerName, stack } = popState;
+  const ctx = makeAuditCtx(bid, fs, activeRel);
+  const curKey = stack[stack.length - 1];
+  const hit = resolveUnfoldKey(curKey, ctx);
+  if (!hit || !hit.d) { closeUdefPop(); return; }
+
+  const t = LT(), d = hit.d, rel = hit.rel;
+  const href = fileHref(rel, d.l);
+  const isPred = d.c === 0 && /:\s*Prop\s*:=/.test(d.r);
+  const badgeTxt = d.k === "structure" ? t.kindStruct : d.k === "inductive" ? t.kindInd : d.k === "theorem" ? t.kindThm : d.c ? t.kindClaim : isPred ? t.kindPred : t.kindDef;
+
+  const rowDefMap = (rel !== activeRel) ? buildDefMap(bid, [rel], rel) : ctx.defMap;
+  const subUsed = findUsedLocalDefs(d, rowDefMap).filter(u => u.key !== curKey && u.d.n !== d.n);
+  const bodyHtml = renderBodyWithUdef(d, rel, leanMode, subUsed);
+  const hdrBullet = hit.hdrBullet || (rowDefMap.get(d.n) && rowDefMap.get(d.n).hdrBullet) || "";
+  const natHtml = renderNatDoc(d.d, hdrBullet, ctx.docOpts);
+  const extBlk = hit.blk && hit.blk !== bid && Q.B && Q.B[hit.blk] ? hit.blk : "";
+  const fromBadge = (rel !== activeRel)
+    ? `<span class="ufrom">${esc(t.fromFile(shortFile(rel)))}</span>${extBlk ? `<a class="ublk-link" href="#/block/${encodeURIComponent(extBlk)}">${esc(t.openBlk(extBlk))}</a>` : ""}`
+    : "";
+
+  const canPin = !!ownerName;
+  const isPinned = canPin && ctx.getOpenSet(ownerName).has(curKey);
+  const pinBtn = canPin
+    ? `<button type="button" class="upop-pin${isPinned ? " on" : ""}" data-upop-pin="${esc(curKey)}">${esc(isPinned ? t.pinnedBelow : t.pinBelow)}</button>`
+    : "";
+
+  const crumbsHtml = stack.length > 1
+    ? `<div class="upop-crumbs">
+        <button type="button" class="upop-back" data-upop-back="1">← ${esc(t.popBack)}</button>
+        <span class="upop-trail">${stack.map((k, idx) => {
+          const shortK = k.replace(/^[A-Z0-9_]+\./, "");
+          return idx < stack.length - 1
+            ? `<button type="button" class="upop-step" data-upop-step="${idx}"><code>${esc(shortK)}</code></button><span class="sep">›</span>`
+            : `<code class="cur">${esc(shortK)}</code>`;
+        }).join("")}</span>
+      </div>`
+    : "";
+
+  const subChips = subUsed.length
+    ? `<div class="upop-foot"><span class="udef-lbl">${esc(t.usesInPop)}:</span>${subUsed.map((u, idx) => `<button type="button" class="udef-chip${u.ext ? " is-ext" : ""}" data-ui="${idx}"><code>${esc(u.d.n)}</code>${u.ext && u.item ? `<span class="usrc">${esc(u.item)}</span>` : ""}</button>`).join("")}</div>`
+    : "";
+  const ukeysAttr = subUsed.length ? ` data-ukeys="${esc(JSON.stringify(subUsed.map(u => u.key)))}"` : "";
+
+  el.innerHTML = `${crumbsHtml}
+    <div class="upop-head">
+      <span class="ldecl-name">${outLink(href, `<code>${esc(d.n)}</code>`, `${shortFile(rel)}:${d.l}`)}<span class="lbadge${d.c ? " claim" : ""}">${esc(badgeTxt)}</span>${fromBadge}</span>
+      <span class="ldecl-rt">${pinBtn}${href ? `<a class="lline" href="${esc(href)}" target="_blank" rel="noopener">L${d.l}</a>` : `<span class="lline">L${d.l}</span>`}<button type="button" class="udef-close" data-upop-close="1" title="Close">×</button></span>
+    </div>
+    ${natHtml ? `<div class="upop-nat ldoc">${natHtml}</div>` : ""}
+    <div class="upop-lean"${ukeysAttr}>${bodyHtml}${subChips}</div>`;
+  el.hidden = false;
+  positionUdefPop();
+}
+
+function openUdefPop(anchorEl, bid, fs, activeRel, ownerName, uKey) {
+  if (popState && popState.anchorEl === anchorEl && popEl && !popEl.hidden) {
+    closeUdefPop();
+    return;
+  }
+  if (popState && popState.anchorEl && popState.anchorEl.classList) {
+    popState.anchorEl.classList.remove("is-pop-target");
+  }
+  if (anchorEl && anchorEl.classList) anchorEl.classList.add("is-pop-target");
+  popState = { bid, fs, activeRel, ownerName, anchorEl, stack: [uKey] };
+  renderUdefPop();
+}
+
+/* Delegated interaction handler for mode switch, file tabs, inline def popovers, bottom pins, jump links, and folds */
 document.addEventListener("click", ev => {
+  /* 0. Clicks inside the floating #udef-pop card */
+  if (popEl && !popEl.hidden && popEl.contains && popEl.contains(ev.target)) {
+    if (ev.target.closest("[data-upop-close]")) { closeUdefPop(); return; }
+    if (ev.target.closest("[data-upop-back]") && popState && popState.stack.length > 1) {
+      popState.stack.pop(); renderUdefPop(); return;
+    }
+    const stepBtn = ev.target.closest("[data-upop-step]");
+    if (stepBtn && popState) {
+      const idx = +stepBtn.getAttribute("data-upop-step");
+      popState.stack = popState.stack.slice(0, idx + 1);
+      renderUdefPop(); return;
+    }
+    const pinBtn = ev.target.closest("[data-upop-pin]");
+    if (pinBtn && popState && popState.ownerName) {
+      const curKey = pinBtn.getAttribute("data-upop-pin");
+      const { bid, fs, activeRel, ownerName } = popState;
+      const key = `${bid}::${activeRel}::${ownerName}`;
+      if (!unfoldedDefs[key]) unfoldedDefs[key] = new Set();
+      const nowPinned = !unfoldedDefs[key].has(curKey);
+      if (nowPinned) unfoldedDefs[key].add(curKey); else unfoldedDefs[key].delete(curKey);
+      const card = document.querySelector(`.lcard[data-lblock="${CSS.escape ? CSS.escape(bid) : bid}"]`);
+      const rowEl = card && card.querySelector(`[data-owner-row="${CSS.escape ? CSS.escape(ownerName) : ownerName}"]`);
+      const F = (STMTS.files || {})[activeRel];
+      const dObj = ((F && F.decls) || []).find(x => x.n === ownerName);
+      if (rowEl && dObj) {
+        const ctx = makeAuditCtx(bid, fs, activeRel);
+        const tmp = document.createElement("div");
+        tmp.innerHTML = renderAuditRow(dObj, activeRel, leanMode, ctx);
+        const freshRow = tmp.querySelector("[data-owner-row]");
+        if (freshRow) { rowEl.replaceWith(freshRow); }
+      }
+      closeUdefPop();
+      return;
+    }
+    const nestedUi = ev.target.closest("[data-ui]");
+    if (nestedUi && popState) {
+      const box = nestedUi.closest("[data-ukeys]");
+      if (box) {
+        try {
+          const ukeys = JSON.parse(box.getAttribute("data-ukeys"));
+          const nextKey = ukeys[+nestedUi.getAttribute("data-ui")];
+          if (nextKey && popState.stack[popState.stack.length - 1] !== nextKey) {
+            popState.stack.push(nextKey);
+            renderUdefPop();
+          }
+        } catch (e) {}
+      }
+      return;
+    }
+    if (ev.target.closest('a[href^="#/"]')) { closeUdefPop(); }
+    return;
+  }
+
+  /* 0b. Direct click on an underlined identifier inside a formula or raw Lean block! */
+  const uiTarget = ev.target.closest("[data-ui]");
+  if (uiTarget) {
+    const leanBox = uiTarget.closest("[data-ukeys]");
+    const card = uiTarget.closest("[data-lblock]");
+    const rowEl = uiTarget.closest("[data-owner-row]");
+    if (leanBox && card) {
+      try {
+        const ukeys = JSON.parse(leanBox.getAttribute("data-ukeys"));
+        const uKey = ukeys[+uiTarget.getAttribute("data-ui")];
+        if (uKey) {
+          const bid = card.getAttribute("data-lblock");
+          const fs = (STMTS.blocks || {})[bid] || [];
+          const rel = fs[getFileIdx(bid, fs)];
+          const ownerName = leanBox.getAttribute("data-uowner") || (rowEl && rowEl.getAttribute("data-owner-row")) || "";
+          openUdefPop(uiTarget, bid, fs, rel, ownerName, uKey);
+          return;
+        }
+      } catch (e) {}
+    }
+  }
+
+  /* Dismiss open popover when clicking anywhere outside */
+  if (popEl && !popEl.hidden) closeUdefPop();
+
   const modeBtn = ev.target.closest("[data-lmode]");
   if (modeBtn) {
     const next = modeBtn.getAttribute("data-lmode");
@@ -42052,6 +42450,17 @@ document.addEventListener("click", ev => {
     const fs = (STMTS.blocks || {})[bid] || [];
     const ownerRowEl = jumpBtn.closest("[data-owner-row]");
     const ownerRowName = ownerRowEl ? ownerRowEl.getAttribute("data-owner-row") : "";
+    /* When clicking a supporting/imported definition chip inside a row's left-hand Natural column, pop it right in place! */
+    if (ownerRowName && jumpBtn.closest(".audit-nat")) {
+      const curRel = fs[getFileIdx(bid, fs)];
+      const ctx = makeAuditCtx(bid, fs, curRel);
+      const hit = ctx.defMap.get(dname);
+      if (hit && hit.d && hit.d.c !== 1) {
+        const lookupKey = ctx.defMap.get(hit.d.n) === hit ? hit.d.n : `${hit.item}.${hit.d.n}`;
+        openUdefPop(jumpBtn, bid, fs, curRel, ownerRowName, lookupKey);
+        return;
+      }
+    }
     if (modHint && fs.length > 1) {
       const mIdx = fs.findIndex(r => r.endsWith("/" + modHint + ".lean") && (((STMTS.files || {})[r] || {}).decls || []).some(d => d.n === dname));
       if (mIdx >= 0 && getFileIdx(bid, fs) !== mIdx) {
@@ -42126,6 +42535,35 @@ document.addEventListener("click", ev => {
     return;
   }
 });
+
+/* Two-way hover highlight between formula tokens ([data-ui]) and bottom chips ([data-uchip-i]), plus Escape/resize */
+let hoverClean = [];
+function clearUhover() { hoverClean.forEach(el => el.classList.remove("is-uhover")); hoverClean = []; }
+document.addEventListener("pointerover", ev => {
+  if (ev.pointerType === "touch") return;
+  const ui = ev.target.closest && ev.target.closest(".audit-lean [data-ui]");
+  const chip = !ui && ev.target.closest && ev.target.closest(".audit-lean [data-uchip-i]");
+  if (!ui && !chip) { if (hoverClean.length) clearUhover(); return; }
+  const box = (ui || chip).closest(".audit-lean");
+  if (!box) return;
+  const idx = ui ? ui.getAttribute("data-ui") : chip.getAttribute("data-uchip-i");
+  clearUhover();
+  box.querySelectorAll(`[data-ui="${idx}"], [data-uchip-i="${idx}"]`).forEach(el => {
+    el.classList.add("is-uhover");
+    hoverClean.push(el);
+  });
+});
+document.addEventListener("keydown", ev => {
+  if (ev.key === "Escape" && popEl && !popEl.hidden) {
+    ev.stopPropagation();
+    closeUdefPop();
+  } else if ((ev.key === "Enter" || ev.key === " ") && ev.target && ev.target.matches && ev.target.matches("[data-ui]")) {
+    ev.preventDefault();
+    ev.target.click();
+  }
+}, true);
+window.addEventListener("resize", () => { if (popEl && !popEl.hidden) positionUdefPop(); });
+window.addEventListener("hashchange", () => closeUdefPop());
 
 document.addEventListener("toggle", ev => {
   const d = ev.target;
