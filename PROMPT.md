@@ -5,7 +5,7 @@ Copy the prompt block below into your AI coding agent (**Claude Code**, **Codex*
 The prompt gives your agent:
 1. **Zero-friction Lean 4 + Mathlib `v4.35.0` setup** (reusing QAlgLib's prebuilt Mathlib cache and building only your target module rather than all ~2,060 library modules);
 2. **An exact map of QAlgLib's shared quantum models & reusable theorems** (`QCertBench.*`) so the agent imports existing circuits, query models, block-encodings, LCU, QSP, QSVT, Trotter bounds, density matrices, trace distance, fidelity, Pauli/Clifford results, and MBQC patterns instead of reinventing them;
-3. **Strict statement-fidelity and anti-cheating rules** (non-vacuity proofs in `Sanity.lean`, universal oracle hypotheses, quantifier-order preservation, same-program cost accounting, zero `sorry`/custom `axiom`s, and a human-auditable `Natural ↔ Lean` verification report).
+3. **Strict statement-fidelity, block-reuse accounting, and paper dependency graph** (non-vacuity proofs in `Sanity.lean`, universal oracle hypotheses, quantifier-order preservation, zero `sorry`/custom `axiom`s, plus `AUDIT_REPORT.md` and an interactive `DEPENDENCY_GRAPH.html` showing which QAlgLib blocks were reused, what new blocks had to be added, and the paper's full dependency DAG).
 
 ---
 
@@ -122,11 +122,18 @@ Create `lean/QCertBench/<MODULE>/`:
    - *Lean 4 tactic tips:* Avoid `nlinarith` in large contexts (it hits the 200,000-heartbeat limit; use `linarith` with explicit `mul_nonneg` / `sq_nonneg` facts). Note that `omega` treats `set` variables and their unfolded forms as distinct atoms — state index bounds as small standalone lemmas.
    - If you discover during proving that the paper's statement genuinely requires a corrected constant or missing hypothesis, **do NOT silently edit `Statement.lean`** — report the mathematical finding clearly (with a counterexample if the printed form is false) and put any revised statement in `Statement2.lean`.
 
-#### Phase 4 — Kernel Audit & Human Verification Report
-1. Create **`Audit.lean`** importing `QCertBench.<MODULE>.Main` and `Sanity`, with `#print axioms QCertBench.<MODULE>.statement` (and each component theorem). Run `lake build QCertBench.<MODULE>.Audit` and verify that the ONLY axioms printed are `[propext, Classical.choice, Quot.sound]`, and grep your folder to confirm zero occurrences of `sorry`, `admit`, `axiom`, `opaque`, `unsafe`, `native_decide`, `implemented_by`, or `extern`.
-2. Write **`AUDIT_REPORT.md`** for the paper's human author(s), containing:
-   - **Side-by-side `Paper ↔ Lean` correspondence table** mapping every equation, hypothesis, and theorem clause in the paper to its Lean declaration and line number;
-   - **Quantifier-order & cost-model check** explaining why the Lean statement cannot be satisfied trivially or with oracle-dependent circuits;
-   - **All modeling / reading choices & any excluded or corrected source claims**;
-   - **Reuse summary** listing which QAlgLib (`QCertBench.*`) and Mathlib theorems were reused vs proved fresh.
+#### Phase 4 — Kernel Audit, Block Decomposition Report & Paper Dependency Graph
+1. **Kernel & axiom check:** Create **`Audit.lean`** importing `QCertBench.<MODULE>.Main` and `Sanity`, with `#print axioms QCertBench.<MODULE>.statement` (and each component theorem). Run `lake build QCertBench.<MODULE>.Audit` and verify that the ONLY axioms printed are `[propext, Classical.choice, Quot.sound]`, and grep your folder to confirm zero occurrences of `sorry`, `admit`, `axiom`, `opaque`, `unsafe`, `native_decide`, `implemented_by`, or `extern`.
+2. **Write `lean/QCertBench/<MODULE>/AUDIT_REPORT.md`** for the paper's human author(s), containing ALL five sections below:
+   - **(a) Side-by-side `Paper ↔ Lean` correspondence & quantifier check** mapping every definition, equation, hypothesis, lemma, theorem, and corollary in the paper to its Lean declaration (`file:line`), plus quantifier-order / cost-model verification and `#print axioms` output;
+   - **(b) Reused QAlgLib Blocks (`Used Blocks`)**: a structured table listing every existing QAlgLib block and `QCertBench.*` module actually used by the proof (`| QAlgLib block ID | Lean module & declarations | Role in this paper's proof |`), plus key Mathlib theorems relied on;
+   - **(c) Additional Blocks Needed Beyond QAlgLib (`New Blocks`)**: explicitly inventory everything that was NOT already in QAlgLib and had to be formalized fresh, split into:
+     1. *New reusable building blocks* (general-purpose definitions, subroutines, or lemmas worthy of adding to QAlgLib — give each a proposed block ID/title, mathematical statement, Lean `file:line`, and upstream dependencies);
+     2. *Paper-specific target theorems & assembly glue* (claims unique to this paper);
+     3. *Explicit external hypotheses* (if any unformalized external theorem was passed as a `Prop` hypothesis);
+   - **(d) Paper Dependency Graph (`Mermaid`)**: a bottom-up `mermaid` `flowchart BT` diagram (`A --> B` means "`B` is built on `A`", matching QAlgLib's blueprint convention) grounded strictly in the actual Lean proof dependencies, visually distinguishing **Reused QAlgLib blocks** (green), **Newly added reusable blocks** (blue), and **Paper target theorems** (dark);
+   - **(e) Modeling choices, corrections & exclusions**: every reading choice, any corrected typo (with counterexample if false as printed), and any unproved side claim excluded from `Statement.lean`.
+3. **Generate `lean/QCertBench/<MODULE>/DEPENDENCY_GRAPH.html`**: a self-contained single-file interactive HTML dependency graph of the paper (zero external network/CDN dependencies so it opens directly in any browser):
+   - Color-code **● Reused QAlgLib blocks** (green), **★ Newly added blocks** (blue), and **◆ Paper target theorems** (dark), laid out bottom-up with every directed edge `A → B` verified against actual Lean definition/theorem references;
+   - Support mouse-wheel zoom, drag-to-pan, hover to trace upstream/downstream dependencies, and clicking any block node to inspect its Natural statement, paper locator (e.g. `Lemma 2`, `Theorem 1`), Lean declaration (`file:line`), and reuse status (`Reused from QAlgLib` vs `New block` vs `Paper target`).
 ```

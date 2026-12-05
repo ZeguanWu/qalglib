@@ -777,18 +777,22 @@ body[data-route="graph"] .foot .wrap { margin-top: 0; border-top: 0; }
 .golink:hover { color: var(--ink); text-decoration: underline; }
 
 /* ---------- reuse & AI prompt page ---------- */
-.fit-sec { display: grid; gap: 12px; margin-bottom: 24px; }
-.fit-sec > h2 { font: 500 1.25rem/1.25 var(--font-display); }
-:lang(zh) .fit-sec > h2 { font-weight: 600; }
+.page-head.reuse-head { padding: 26px 0 18px; gap: 8px; }
+.reuse-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 14px; }
+.rstep { background: var(--surface); border: 1px solid var(--rule); border-radius: 12px; padding: 13px 16px 14px; display: grid; gap: 5px; align-content: start; }
+.rstep h3 { font-size: .9063rem; font-weight: 600; color: var(--ink); }
+.rstep p { font-size: .825rem; line-height: 1.52; color: var(--ink-2); }
+.fit-fold { background: color-mix(in srgb, var(--wash) 52%, var(--surface)); border: 1px solid var(--rule); border-radius: 11px; padding: 9px 15px; margin-bottom: 16px; }
+.fit-fold > summary { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; width: 100%; font-size: .875rem; font-weight: 600; color: var(--ink); }
+.fit-sum-title { font-weight: 600; color: var(--ink); }
+.fit-sum-hint { font-size: .7813rem; font-weight: 400; color: var(--ink-3); margin-left: auto; }
+.fit-fold[open] { padding-bottom: 15px; }
+.fit-fold[open] > .fit-grid { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--rule); }
 .fit-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
-.fit-card { background: color-mix(in srgb, var(--wash) 46%, var(--surface)); border: 1px solid var(--rule); border-radius: 12px; padding: 14px 16px 15px; display: grid; gap: 8px; align-content: start; }
-.fit-card h3 { font-size: .875rem; font-weight: 600; color: var(--ink); }
+.fit-card { background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; padding: 13px 15px 14px; display: grid; gap: 8px; align-content: start; }
+.fit-card h3 { font-size: .8563rem; font-weight: 600; color: var(--ink); }
 .fit-card ul { padding-left: 1.15em; display: grid; gap: 6px; font-size: .8125rem; line-height: 1.54; color: var(--ink-2); }
 .ns-banner { font-size: .8125rem; line-height: 1.5; color: var(--ink-2); background: var(--wash); border: 1px solid var(--rule); border-radius: 8px; padding: 7px 12px; max-width: 56rem; }
-.reuse-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-bottom: 22px; }
-.rstep { background: var(--surface); border: 1px solid var(--rule); border-radius: 12px; padding: 15px 18px 16px; display: grid; gap: 6px; align-content: start; }
-.rstep h3 { font-size: .9375rem; font-weight: 600; color: var(--ink); }
-.rstep p { font-size: .8563rem; line-height: 1.56; color: var(--ink-2); }
 .prompt-card { background: var(--surface); border: 1px solid var(--rule-2); border-radius: 14px; padding: 20px 22px 22px; display: grid; gap: 14px; }
 .prompt-inputs { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1.2fr) minmax(0, .8fr); gap: 12px; }
 .prompt-inputs label { display: grid; gap: 5px; font-size: .7813rem; font-weight: 600; color: var(--ink-2); }
@@ -39143,7 +39147,7 @@ const UI = {
       steps: [
         ["1. Enter your paper (scope optional)", "Enter your paper path or arXiv ID below. Leave Target scope blank to formalize the entire paper by default, or specify particular theorems."],
         ["2. Copy & paste into your agent", "Paste the prompt into Claude Code, Codex, Antigravity, or Cursor in a working folder with Lean 4 (elan) installed."],
-        ["3. Audit Statement.lean & AUDIT_REPORT.md", "The prompt enforces non-vacuity (Sanity.lean), universal oracle hypotheses, quantifier order, and #print axioms before reporting completion."]
+        ["3. Inspect audit report & dependency graph", "Alongside kernel-checked Lean code, the agent produces AUDIT_REPORT.md and interactive DEPENDENCY_GRAPH.html listing reused QAlgLib blocks, newly added blocks, and the paper's dependency DAG."]
       ],
       fPaper: "Paper (PDF / TeX path or arXiv ID)", phPaper: "e.g. arXiv:2401.12345v1 or ./my_paper.tex",
       fThm: "Target scope (leave blank = whole paper)", phThm: "Default: entire paper (or e.g. Theorem 1, Corollary 2)",
@@ -39151,6 +39155,7 @@ const UI = {
       copyBtn: "Copy AI prompt", copiedBtn: "✓ Copied to clipboard",
       rawFile: "View PROMPT.md on GitHub",
       fitH: "Can my paper reuse QAlgLib? · 3-minute fit & modeling guide",
+      fitHint: "Expand for modeling conventions, high-fit topics & setup",
       fitCards: [
         ["1. Underlying mathematical model", [
           "Fixed n-qubit registers: Qubits n := Fin n → Fin 2, states State n ≅ ℂ^{2^n}, operators Op n := Matrix (Qubits n) (Qubits n) ℂ with spectral (L2 operator) norm ‖A‖.",
@@ -39291,7 +39296,7 @@ const UI = {
       steps: [
         ["1. 填入论文（目标范围可选）", "在下方填入论文 PDF/TeX 路径或 arXiv 号；目标范围留空即默认形式化整篇论文的全部定理，也可按需指定特定定理。"],
         ["2. 一键复制并粘贴给 AI", "在装有 Lean 4（elan）的工作目录中，把完整 Prompt 粘贴给 Claude Code、Codex、Antigravity 或 Cursor。"],
-        ["3. 审阅 Statement.lean 与对账报告", "提示词强制要求非空性检验（Sanity.lean）、预言机全称假设、量词顺序一致与公理检查（Audit.lean），并生成逐句对照报告。"]
+        ["3. 查看对账报告、构件清单与依赖图", "除通过内核校验的 Lean 代码外，智能体会输出 AUDIT_REPORT.md 与交互式 DEPENDENCY_GRAPH.html，清晰列出复用了哪些已有构件、新增了哪些构件，并绘制论文专属依赖图。"]
       ],
       fPaper: "论文路径（PDF / TeX 或 arXiv 号）", phPaper: "例如 arXiv:2401.12345v1 或 ./my_paper.tex",
       fThm: "形式化范围（留空默认整篇论文）", phThm: "默认：整篇论文全部定理与推论（也可填 Theorem 1 等）",
@@ -39299,6 +39304,7 @@ const UI = {
       copyBtn: "复制完整 AI Prompt", copiedBtn: "✓ 已复制到剪贴板",
       rawFile: "在 GitHub 查看 PROMPT.md",
       fitH: "我的论文能否快速复用 QAlgLib？· 3 分钟适配度与底层建模指南",
+      fitHint: "点击展开底层建模约定、高适配领域与运行环境说明",
       fitCards: [
         ["1. 本库底层数学建模约定", [
           "有限维量子比特寄存器：Qubits n := Fin n → Fin 2，纯态 State n ≅ ℂ^{2^n}，算子 Op n := Matrix (Qubits n) (Qubits n) ℂ，默认使用谱范数（L2 算子范数 ‖A‖）。",
@@ -43835,13 +43841,20 @@ Phase 3 — Modular Proof (Main.lean)
    - Lean 4 tactic tips: Avoid \`nlinarith\` in large contexts (it hits the 200,000-heartbeat limit; use \`linarith\` with explicit \`mul_nonneg\` / \`sq_nonneg\` facts). Note that \`omega\` treats \`set\` variables and their unfolded forms as distinct atoms — state index bounds as standalone lemmas.
    - If proving reveals a genuine typo or missing hypothesis in the paper, do NOT silently edit Statement.lean — report the finding (with a counterexample if false as printed) and put any revised reading in Statement2.lean.
 
-Phase 4 — Kernel Audit & Human Verification Report
-1. Create Audit.lean importing QCertBench.${md}.Main and Sanity, with \`#print axioms QCertBench.${md}.statement\`. Run \`lake build QCertBench.${md}.Audit\` and verify that ONLY \`[propext, Classical.choice, Quot.sound]\` appear, with zero occurrences of \`sorry\`, \`admit\`, \`axiom\`, \`opaque\`, \`unsafe\`, \`native_decide\`, \`implemented_by\`, or \`extern\`.
-2. Write AUDIT_REPORT.md for the paper's human author(s), containing:
-   - Side-by-side Paper ↔ Lean correspondence table mapping every equation, hypothesis, and theorem clause in the paper to its Lean declaration and line number;
-   - Quantifier-order & cost-model check explaining why the Lean statement cannot be satisfied trivially or with oracle-dependent circuits;
-   - All modeling / reading choices & any excluded or corrected source claims;
-   - Reuse summary listing which QAlgLib (QCertBench.*) and Mathlib theorems were reused vs proved fresh.`;
+Phase 4 — Kernel Audit, Block Decomposition Report & Paper Dependency Graph
+1. Kernel & axiom check: Create Audit.lean importing QCertBench.${md}.Main and Sanity, with \`#print axioms\` on \`QCertBench.${md}.statement\` (and every component target theorem). Run \`lake build QCertBench.${md}.Audit\` and verify that ONLY \`[propext, Classical.choice, Quot.sound]\` appear, with zero occurrences of \`sorry\`, \`admit\`, \`axiom\`, \`opaque\`, \`unsafe\`, \`native_decide\`, \`implemented_by\`, or \`extern\`.
+2. Write \`lean/QCertBench/${md}/AUDIT_REPORT.md\` for the paper's human author(s), containing ALL five sections below:
+   a) **Paper ↔ Lean Correspondence & Quantifier Check**: Side-by-side table mapping every definition, equation, hypothesis, lemma, theorem, and corollary in the paper to its Lean declaration and \`file:line\`, plus quantifier-order / cost-model verification and \`#print axioms\` results.
+   b) **Reused QAlgLib Blocks (Used Blocks)**: A structured table of every existing QAlgLib block & \`QCertBench.*\` module actually used by your formalization (\`| QAlgLib block ID | Lean module & declarations | Where used in this paper |\`), plus key Mathlib theorems relied on.
+   c) **Additional Blocks Needed Beyond QAlgLib (New Blocks)**: Explicitly list every mathematical/quantum building block that was NOT in QAlgLib and had to be formalized fresh, split into:
+      - *New reusable building blocks* (general definitions, subroutines, or lemmas worthy of upstreaming into QAlgLib — give each a proposed block ID/name, mathematical statement, Lean \`file:line\`, and upstream dependencies);
+      - *Paper-specific target theorems & glue* (claims unique to this paper's main assembly);
+      - *Explicit external hypotheses* (if any unformalized literature theorem was passed as a \`Prop\` hypothesis).
+   d) **Paper Dependency Graph (Mermaid)**: A bottom-up Mermaid \`flowchart BT\` diagram (\`A --> B\` means "\`B\` is built on \`A\`", matching QAlgLib's blueprint convention) grounded strictly in the actual Lean proof dependencies, styling **Reused QAlgLib blocks** (green), **Newly added reusable blocks** (blue), and **Paper target theorems** (dark).
+   e) **Modeling Choices, Corrections & Exclusions**: Every reading choice, any corrected printed typo (with counterexample if false as printed), and any unproved side claim excluded from \`Statement.lean\`.
+3. Generate \`lean/QCertBench/${md}/DEPENDENCY_GRAPH.html\`: A self-contained single-file interactive HTML visualization (zero external network/CDN dependencies so it opens directly in any browser) of the paper's bottom-up block dependency DAG:
+   - Visually distinguish ● **Reused QAlgLib blocks** (green), ★ **Newly added blocks** (blue), and ◆ **Paper target theorems** (dark), with every arrow \`A → B\` verified against actual Lean definition/theorem references;
+   - Support mouse-wheel zoom, drag-to-pan, hover to trace upstream/downstream dependencies, and clicking any block node to view its Natural statement, paper locator (e.g. \`Lemma 2\`, \`Theorem 1\`), Lean declaration (\`file:line\`), and whether it was reused from QAlgLib or newly introduced.`;
 }
 
 let reuseState = { paper: "", thm: "", mod: "" };
@@ -43864,21 +43877,21 @@ function reuse() {
     </tr>`;
   }).join("");
 
-  const fitHtml = rt.fitCards ? `<section class="fit-sec">
-      <h2>${esc(rt.fitH)}</h2>
+  const fitHtml = rt.fitCards ? `<details class="fit-fold">
+      <summary><span class="fit-sum-title">${esc(rt.fitH)}</span>${rt.fitHint ? `<span class="fit-sum-hint">${esc(rt.fitHint)}</span>` : ""}</summary>
       <div class="fit-grid">${rt.fitCards.map(([h, items]) => `<div class="fit-card"><h3>${esc(h)}</h3><ul>${items.map(li => `<li>${esc(li)}</li>`).join("")}</ul></div>`).join("")}</div>
-    </section>` : "";
+    </details>` : "";
 
   const html = `<div class="wrap reuse-wrap">
-    <header class="page-head" style="padding-top:40px">
+    <header class="page-head reuse-head">
       <p class="eyebrow">${esc(rt.eyebrow)}</p>
       <h1>${esc(rt.title)}</h1>
       <p class="sub" style="max-width:56rem">${esc(rt.lede)}</p>
     </header>
-    ${fitHtml}
     <div class="reuse-steps">
       ${rt.steps.map(([h, p]) => `<div class="rstep"><h3>${esc(h)}</h3><p>${esc(p)}</p></div>`).join("")}
     </div>
+    ${fitHtml}
     <section class="prompt-card">
       <div class="prompt-inputs">
         <label><span>${esc(rt.fPaper)}</span><input type="text" id="rp-paper" value="${esc(reuseState.paper)}" placeholder="${esc(rt.phPaper)}" autocomplete="off"></label>

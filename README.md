@@ -71,7 +71,7 @@ QAlgLib is designed to be imported and reused as a Lean 4 foundation for new qua
 To have an AI coding agent (**Claude Code**, **Codex**, **Antigravity**, **Cursor**, etc.) formalize your own paper (the entire paper by default, or specific theorems) on top of `lean/QCertBench/`:
 
 - Copy the ready-to-paste agent prompt in **[PROMPT.md](PROMPT.md)** (or customize and copy it interactively under **Reuse & Prompt** on https://zeguanwu.github.io/qalglib/), fill in your paper path / arXiv ID (leaving target scope blank formalizes the whole paper), and paste it into your agent.
-- The prompt walks the agent through fast incremental Lake setup (`lake exe cache get` + building only your target module rather than all ~2,060 modules), searching and reusing QAlgLib's shared models, enforcing non-vacuity (`Sanity.lean`) and kernel axiom checks (`Audit.lean`), and producing a side-by-side `Paper ↔ Lean` verification report for human review.
+- The prompt walks the agent through fast incremental Lake setup (`lake exe cache get` + building only your target module rather than all ~2,060 modules), searching and reusing QAlgLib's shared models, enforcing non-vacuity (`Sanity.lean`) and kernel axiom checks (`Audit.lean`), and producing **`AUDIT_REPORT.md`** plus an interactive **`DEPENDENCY_GRAPH.html`** showing `Paper ↔ Lean` fidelity, which QAlgLib blocks were reused, what new blocks had to be added, and the paper's full dependency graph.
 
 ## Names and references
 
