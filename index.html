@@ -39940,16 +39940,24 @@ const JARGON_TIPS = {
   }
 };
 
+/* Replace only in the text between tags, never inside a tag. A tooltip keeps its text in a
+   title="…" attribute; a term in that text wrapped in a span of its own would end the attribute
+   early and spill the rest of the tooltip onto the page. esc() writes < and > as entities, so
+   every <…> left in the HTML is a tag. */
+function replaceInText(h, re, fn) {
+  return h.split(/(<[^>]*>)/).map((seg, i) => (i % 2 ? seg : seg.replace(re, fn))).join("");
+}
+
 function escPlainDoc(txt, opts) {
   let h = Q.escWithRefs ? Q.escWithRefs(txt) : esc(txt);
   if (opts && opts.rc) {
-    h = h.replace(/\b(R\d{1,2})\b/g, (m, rid) => {
+    h = replaceInText(h, /\b(R\d{1,2})\b/g, (m, rid) => {
       const tip = opts.rc[rid];
       return tip ? `<span class="rc-tip" tabindex="0" title="${esc(rid + ": " + tip)}">${esc(rid)}</span>` : m;
     });
   }
   const jmap = JARGON_TIPS[Q.getLang()] || JARGON_TIPS.en;
-  h = h.replace(/\b(owner check pending|auto-approv(?:al|ed)|Astra)\b/gi, m => {
+  h = replaceInText(h, /\b(owner check pending|auto-approv(?:al|ed)|Astra)\b/gi, m => {
     const tip = jmap[m.toLowerCase()];
     return tip ? `<span class="jargon-tip" tabindex="0" title="${esc(tip)}">${esc(m)}</span>` : m;
   });
