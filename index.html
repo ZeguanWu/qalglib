@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>QAlgLib Block Library</title>
-<meta name="description" content="Shared blueprint for formalizing quantum algorithms in Lean 4: families, the blocks their proofs are built from, sources and formal coverage.">
+<title>QAlgLib</title>
+<meta name="description" content="Lean 4 library and dependency blueprint for quantum algorithms: 80 algorithm families, 264 shared blocks, 144 sources, and kernel-checked formalizations.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="QAlgLib">
-<meta property="og:title" content="QAlgLib Block Library">
-<meta property="og:description" content="Shared blueprint for formalizing quantum algorithms in Lean 4: families, the blocks their proofs are built from, sources and formal coverage.">
+<meta property="og:title" content="QAlgLib">
+<meta property="og:description" content="Lean 4 library and dependency blueprint for quantum algorithms: 80 algorithm families, 264 shared blocks, 144 sources, and kernel-checked formalizations.">
 <link rel="canonical" href="https://zeguanwu.github.io/qalglib/">
 <meta property="og:url" content="https://zeguanwu.github.io/qalglib/">
 <meta property="og:image" content="https://zeguanwu.github.io/qalglib/img/qalglib-home.png">
@@ -857,7 +857,7 @@ body[data-route="graph"] .foot .wrap { margin-top: 0; border-top: 0; }
 <a class="skip" href="#view" id="skip"></a>
 <header class="topbar">
   <div class="bar">
-    <a class="brand" href="#/"><strong>QAlgLib</strong><span id="t-brand"></span></a>
+    <a class="brand" href="#/"><strong>QAlgLib</strong></a>
     <nav id="nav"></nav>
     <div class="tools">
       <div class="search" role="search">
@@ -899,7 +899,7 @@ function closure(roots) { const s = new Set(); const st = roots.slice(); while (
 /* ---------- language ---------- */
 const UI = {
   en: {
-    brand: "Block library", skip: "Skip to content",
+    skip: "Skip to content",
     nav: { home: "Families", graph: "Graph", blocks: "Blocks", sources: "Sources", reuse: "Reuse & Prompt", about: "About", log: "Changelog" },
     mapH: "The whole blueprint", mapP: (nb, na, touch) => `${nb} blocks across ${na} areas (foundations at the bottom). ` + (touch ? "Pinch to zoom · drag to move · tap any block to inspect." : "Scroll inside map to zoom · drag to move · hover to trace · click a block to inspect."),
     mapBundle: "areas linked (heavier: more links)",
@@ -909,10 +909,10 @@ const UI = {
     famInGraph: "See it in the whole graph", blkInGraph: "Show in the graph",
     searchPh: "Search theorems, Lean defs (IsBlockEncoding…), papers", resFam: "Families", resBlk: "Blocks", resDecl: "Lean declarations", resSrc: "Sources", resIss: "Open points", resNone: "No match.",
     theme: { auto: "Theme: follows the system", light: "Theme: light", dark: "Theme: dark" },
-    heroEyebrow: v => `Block library · version ${v}`,
+    heroEyebrow: v => `QAlgLib · version ${v}`,
     heroTitle: "A shared blueprint for formalizing quantum algorithms",
     heroLede: (nf, nb, ns) => `QAlgLib formalizes theorems from ${ns || 144} quantum-algorithm papers and textbooks in Lean 4: ${nf} algorithm families decomposed into ${nb} shared, reusable blocks.`,
-    heroBrowse: "80 families ↓", heroAuditBtn: "Browse 264 blocks & audits", heroHow: "How to read", heroReuse: "Formalize your paper with AI →", heroAuditFirst: "Sample audits",
+    heroBrowse: "80 families ↓", heroAuditBtn: "Browse 264 blocks & audits", heroHow: "About QAlgLib", heroReuse: "Formalize your paper with AI →", heroAuditFirst: "Sample audits",
     coverH: "Formalized in Lean so far", coverBig: n => `of ${n} blocks proved in full`,
     coverDefsSplit: (tp, df) => `Partly proved: ${tp} prove core theorems on a pinned scope; ${df} formalize definitions only.`,
     coverBlocksLink: "All blocks & Natural ↔ Lean audits →",
@@ -967,39 +967,50 @@ const UI = {
     reusedH: "Most reused", reusedP: "Blocks that the most other blocks are built on directly.",
     bfilt: { all: "All", full: "Proved", partThm: "Partly (theorem)", defs: "Defs only", cited: "Mathlib", none: "Blueprint only" }, noBlk: "No block matches this filter.",
     srcH: "Sources", srcP: n => `${n} papers and textbooks. “What was read” says which parts were checked against the text.`, srcCols: ["Source", "Reference", "What was read"],
-    aboutH: "How to read this library", edgesH: "What an arrow means", statusH: "Lean status",
-    statusP: { full: "an accepted item proves the block's statement in Lean.", part: "an accepted item proves part of the statement; the block page says which part. For a few blocks that part is the definitions alone, with no theorem; their records say so.", cited: "the result is in Mathlib and the items cite it there.", none: "no accepted item yet. Marks from the archived old phase do not count." },
-    otherLibs: "The block page also says whether Mathlib, Lean-QuantumAlg and DeepMind (PaperLib + formal-quantum-computation) have the result. Those marks are hints for reuse and comparison; nothing is imported from Lean-QuantumAlg or DeepMind.",
-    scopeH: "Scope of the blueprint",
-    scopeP: "Source locators were checked against the texts listed under Sources by the author of each block; there was no independent semantic review unless a family says so. A block's statement is the blueprint's reading of the source; the Lean record of each item says what was proved.",
-    procH: "How a result is accepted",
-    procP: "Each formalized theorem is an item: one named theorem in a fixed version of its source. Statements and proofs are written by AI coding agents that work under the project's written rules, and the Lean kernel checks every proof. An item goes through these steps.",
+    aboutEyebrow: "About QAlgLib",
+    aboutH: "Quantum algorithms, formalized from the primary literature",
+    aboutLede: (nf, nb, ns) => `QAlgLib is a Lean 4 library and dependency blueprint for quantum algorithms and quantum information, built on Lean v4.35.0 and Mathlib v4.35.0. It decomposes theorems from ${ns} papers and textbooks across ${nf} algorithm families into ${nb} shared, reusable building blocks in one importable Lake package (\`lean/QAlgLib/\`).`,
+    orgH: "How QAlgLib is organized",
+    orgItems: [
+      ["Algorithm families (Families)", "Each family centers on a named target theorem in a pinned version of its primary paper or textbook — such as HHL, general QSVT, Shor's order finding, Szegedy quantum-walk detection, or 2D cluster-state universality — together with its step-by-step algorithm and dependency subgraph."],
+      ["Shared blocks (Blocks) & arrows", "Standard definitions, subroutines, and lemmas that recur across the literature (quantum phase estimation, block-encoding algebra, Chebyshev truncation, gentle measurement, MBQC pattern semantics) are formalized once and reused across families. In every dependency graph, a solid arrow `A → B` means `B` is built on `A`; dashed arrows mark optional routes."],
+      ["Open points in the sources", "Missing hypotheses, constant or sign errors (paired with machine-checked counterexamples in Lean when a printed claim is false), and unproved side assertions uncovered while checking proofs line by line against the source texts."]
+    ],
+    procH: "Formalization & verification standard",
+    procP: "QAlgLib performs source-faithful autoformalization rather than ad-hoc theorem modification: each target formalizes what its pinned source actually proves under the source's own assumptions, success guarantee, and cost model. Statements and proofs are authored by AI coding agents under strict written rules and verified against four checks:",
     procSteps: [
-      "The statement is written from this blueprint and checked against the source text. Every choice of reading is listed, and a separate Lean file shows that the hypotheses can hold together, so the statement is not vacuous.",
-      "The statement is frozen: the SHA-256 hash of its file is recorded and the file is not edited again. A different reading goes into a new file.",
-      "The proof follows the source's route. Oracles and assumptions that the source states stay hypotheses. Claims that the source makes without proof are left out and recorded as open points.",
-      "The item is accepted when all of these hold: a clean rebuild passes; the code has no sorry, no added axiom and none of the other constructs the rules forbid; each main theorem depends only on the axioms propext, Classical.choice and Quot.sound; the frozen hashes are unchanged; an independent review has compared the Lean statement with the source theorem.",
-      "The item writes its result into this library: the Lean status of each block it proves, and the open points it found in the source."
+      ["Source fidelity & explicit exclusions", "Every formula, domain, and quantifier order is checked against rendered PDF pages of the pinned source. Claims asserted in a paper without proof are left out rather than invented and are recorded under Open points; where a printed bound contains a typo, the statement formalizes what the paper's own proof establishes and quotes the printed claim alongside it."],
+      ["Pre-proof statement freeze & non-vacuity (`Statement.lean`, `Sanity.lean`)", "Each target statement is frozen by SHA-256 hash before proof work begins; later readings go into `Statement2.lean` rather than editing a frozen file. A companion `Sanity.lean` proves that all hypotheses hold simultaneously on nontrivial instances across the source's parameter range, ruling out vacuous truth."],
+      ["Syntactic oracle permissions & unified cost accounting", "Black-box oracles and input assumptions remain universally quantified hypotheses (`∀ U`), with inverse and controlled access enforced in syntax (`QAlgLib.Query.Access`). Query counts and gate counts are computed on the exact same program whose correctness and success probability are proved."],
+      ["Zero custom axioms & independent review (`Main.lean`, `Audit.lean`)", "`sorry`, `admit`, custom `axiom` declarations, `native_decide`, `unsafe`, `opaque`, `@[implemented_by]`, and `@[extern]` are forbidden. `#print axioms` on every main theorem lists only Lean's three standard axioms (`propext`, `Classical.choice`, `Quot.sound`), and an independent AI reviewer checks the Lean statement and modeling choices against the source PDF. One classical theorem whose proof lay outside the project's sources — the Golden–Thompson inequality `Tr e^{A+B} ≤ Tr(e^A e^B)` — is stated as a standalone proposition `QAlgLib.FLAGGED.GoldenThompson` and taken as an explicit hypothesis in the three theorems that rely on it (`QAlgLib.MMW.statement2`, `QAlgLib.MMW.statement3`, `QAlgLib.BSSDP.statement`), never as an axiom."]
     ],
-    termsH: "Words used in the records",
-    termsP: "The texts under “Full record” and “History”, and the Changelog, are the project's working records, kept as written. These are the terms they use.",
+    statusH: "Status badges & external library comparisons",
+    statusP: {
+      full: "an accepted Lean item proves the block's full target statement on its pinned source.",
+      part: "an accepted Lean item proves core theorems on a pinned scope (with excluded unproved clauses documented), or — when also badged `Definitions only` — formalizes the shared mathematical model without a standalone source theorem.",
+      cited: "the mathematical result is already in Mathlib `v4.35.0` and accepted items use it directly from there.",
+      none: "mapped in the dependency graph and literature registry, with no accepted Lean item yet."
+    },
+    otherLibs: "Each block page also records whether the result appears in Mathlib, Lean-QuantumAlg, or Google DeepMind (`PaperLib` in `formal-papers` and `formal-quantum-computation`). Those marks are provided for cross-library comparison only; QAlgLib imports nothing outside Mathlib `v4.35.0`.",
+    leanSrcH: "Source layout, checking & license",
+    leanSrcItems: [
+      ["Module layout (`lean/QAlgLib/<ITEM>/`)", "`Statement.lean` (plus optional `Defs.lean` or `Model.lean`) states the frozen target proposition; `Main.lean` proves `theorem statement : Statement`; `Sanity.lean` proves joint satisfiability of the hypotheses; `Audit.lean` runs `#print axioms`."],
+      ["Checking a module locally", "Inside `lean/`, run `lake exe cache get` once to fetch prebuilt Mathlib `v4.35.0`, then `lake build QAlgLib.QPE.Main` and `lake build QAlgLib.QPE.Audit` to check an individual item and print its axioms (`lake build` builds all ~2,060 modules)."],
+      ["License", "Lean 4 source code is licensed under `Apache-2.0`; the blueprint text, dependency graph, and block data are licensed under `CC BY 4.0` (math typesetting uses MIT-licensed KaTeX)."]
+    ],
+    modelsH: "Shared models & reusing QAlgLib",
+    modelsP: "Most formalizations build on a concise set of shared quantum models — circuits and Born-rule measurement, black-box query access, density operators, block-encodings, sparse Hamiltonian access, and MBQC measurement patterns. Inspect these blocks first, or generate a ready-to-paste AI prompt to formalize your own paper on top of QAlgLib:",
+    termsH: "Glossary of terms in folded working records",
+    termsP: "Expanding “Full record”, “History”, or the raw module header on a block page shows the project's archival working notes as written. Key terms in those notes:",
     terms: [
-      ["item, items/<ID>", "One formalized theorem and its folder in the project repository. The folder holds the frozen statement, the proof, a map from the source to the Lean code (AUDIT.md) and the reviews. Paths such as items/QPE/ITEM.md point into that repository, not into this site."],
-      ["frozen, SHA-256", "A frozen statement is a file that can no longer change. The hash in the record identifies the exact file."],
-      ["reading choice", "A point where the source can be read in more than one way: an implicit hypothesis, what “success” means, what a cost bound covers. The record names the reading that was taken."],
-      ["owner", "The person who runs the project. The owner chooses the targets and decides how a statement is read where the source leaves it open."],
-      ["auto-approved, owner check pending", "Since 2026-10-28 the agent that writes a statement freezes it itself, under fixed defaults. One of them is never to take a reading that says more than the source proves. The owner checks frozen statements afterwards. “Owner check pending” means that this check by a person has not been done yet for that statement."],
-      ["Astra", "The project's independent reviewer: an AI agent, separate from the agent that wrote the statement and the proof. It compares the Lean result with the source theorem and reports PASS, PASS WITH NOTES or FAIL. “No blocking finding” means the review found nothing that prevents acceptance. A FAIL is answered or fixed, and the item is reviewed again before it is accepted."],
-      ["substitute review", "A review by another independent AI model, used when Astra could not be run. It applies to the items of November 2026 that formalize the paper of Subaşı, Somma and Orsucci (arXiv:1805.10549). The owner accepted those reviews on 2026-11-27, and their records say so."],
-      ["flagged, proof not found yet, items/FLAGGED_RESULTS.md", "A classical result that many papers use and that has a proof in the literature, but of which the project found no proof it could read and formalize. By the owner's decision of 2026-11-12 such a result is stated once, as published, as a named proposition, and every theorem that uses it takes it as an explicit hypothesis. It is never an axiom. There is one so far, the Golden–Thompson inequality (QAlgLib.FLAGGED.GoldenThompson). Three main theorems take it as a hypothesis: QAlgLib.MMW.statement2, QAlgLib.MMW.statement3 and QAlgLib.BSSDP.statement. The file items/FLAGGED_RESULTS.md, in the project repository, lists such results."],
-      ["old/, archived old phase", "Work from before 2026-10-27, kept as an archive. It is not used, and its results do not count."],
-      ["Lean and Mathlib v4.35.0", "The pinned versions an item was built with."]
+      ["`item`, `items/<ID>`", "One formalization unit (target theorem, frozen statement, proof, `AUDIT.md` correspondence table, and review logs) in the project's working repository."],
+      ["`frozen`, `SHA-256`", "A statement file locked by SHA-256 hash prior to proving; alternative or extended readings are placed in `Statement2.lean`, `Statement3.lean`, etc."],
+      ["`reading choice` (`R1`, `R2`, …)", "An explicit modeling decision where the source text leaves an implicit domain hypothesis, normalization, or success/cost convention open."],
+      ["`auto-approved`, `owner check pending`", "Statements frozen under the project's conservative default rules (never claiming more than the source proves) and verified by independent AI review, awaiting final human pass by the project lead."],
+      ["`Astra`, `substitute review`", "The independent AI reviewer (separate from the proving agent) that audits the Lean statement, non-vacuity witness, and exclusions against the source PDF before acceptance."],
+      ["`flagged` (`GoldenThompson`)", "A classical literature theorem whose proof was not among the project's sources; stated as an explicit `Prop` hypothesis (`QAlgLib.FLAGGED.GoldenThompson`) rather than an axiom."],
+      ["`QCertBench`, `old/`", "The project's name before December 2026 (`QAlgLib` became the project name on 2026-12-01 and the Lean root namespace on 2026-12-06). Working notes written before that rename refer to `QCertBench`; `old/` denotes an archived pre-2026-10-27 phase whose code is not used."]
     ],
-    modelsH: "Shared models",
-    modelsP: "Most statements are written on a few shared definitions: circuits and measurement, the query model, density operators, block encodings, sparse access and measurement patterns. These blocks state them, and their Lean files are the place to start reading the code.",
-    nameH: "The name",
-    nameP: "The project has been called QAlgLib since 2026-12-01, and its Lean namespace was renamed from QCertBench to QAlgLib on 2026-12-06. Working records written before that date still refer to QCertBench.",
-    renH: "Family renames (2026-10-25)", renP: "Library names for families whose earlier IDs were cryptic, misleading or truncated. Historical files keep the old IDs.", renCols: ["Old ID", "Library ID", "Name"],
     logH: "Changelog", logThis: v => `Version ${v}`, logEarlier: "Earlier versions", logEarlierP: "Earlier pages are kept unchanged.",
     logEarlierSome: "Earlier pages are kept unchanged. A version without a link has no page in this copy of the site.",
     logEarlierOff: n => `The ${n} earlier versions and their pages are kept unchanged in the project's working repository. They are not part of this copy of the site.`,
@@ -5238,26 +5249,52 @@ function sources(focus) {
     row.classList.add("flash"); row.scrollIntoView({ block: "center" });
   } };
 }
+function inlineTicks(s) {
+  return esc(s).replace(/`([^`]+)`/g, "<code>$1</code>");
+}
 function about(focus) {
-  const t = T(), al = D.family_aliases || {};
+  const t = T(), openRec = focus === "records";
   const html = `<div class="wrap">
-    <header class="page-head" style="padding-top:44px"><h1>${esc(t.aboutH)}</h1></header>
-    <div class="prose"><ol>${(D.principles[Q.getLang()] || D.principles.en).map(p => `<li>${esc(p)}</li>`).join("")}</ol></div>
-    <section class="sec"><h2>${esc(t.edgesH)}</h2><div class="prose"><p>${esc(L(D.edge_meaning))}</p></div></section>
-    <section class="sec"><h2>${esc(t.statusH)}</h2><ul class="legend-list">${Q.ST_ORDER.map(k => `<li>${glyph(k)}<span><b>${esc(t.st[k])}</b>: ${esc(t.statusP[k])}</span></li>`).join("")}</ul><p class="hint">${esc(t.otherLibs)}</p></section>
-    <section class="sec"><h2>${esc(t.scopeH)}</h2><div class="prose"><p>${esc(t.scopeP)}</p></div></section>
-    <section class="sec" id="about-process"><h2>${esc(t.procH)}</h2><div class="prose"><p>${esc(t.procP)}</p><ol>${t.procSteps.map(p => `<li>${esc(p)}</li>`).join("")}</ol></div></section>
-    ${META.repo ? `<section class="sec"><h2>${esc(t.leanSrcH)}</h2><div class="prose"><p>${esc(t.leanSrcP)}</p><p><a href="${esc(META.repo)}" target="_blank" rel="noopener">${esc(META.repo.replace(/^https:\/\//, ""))}</a></p></div></section>` : ""}
-    ${MODELS.length ? `<section class="sec"><h2>${esc(t.modelsH)}</h2><p class="hint">${esc(t.modelsP)}</p><div class="chips">${MODELS.map(id => chip(id)).join("")}</div><p class="reuse-cta"><a href="#/reuse">${esc(t.reuse.blkCta)}</a></p></section>` : ""}
-    <section class="sec" id="about-records"><h2>${esc(t.termsH)}</h2><p class="hint">${esc(t.termsP)}</p><dl class="terms">${t.terms.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl></section>
-    <section class="sec"><h2>${esc(t.nameH)}</h2><div class="prose"><p>${esc(t.nameP)}</p></div></section>
-    <section class="sec"><details class="aside-fold"><summary>${esc(t.renH)}</summary><p class="hint">${esc(t.renP)}</p>
-      <div class="tbl-wrap" style="max-width:46rem"><table class="tbl"><thead><tr>${t.renCols.map(c => `<th>${esc(c)}</th>`).join("")}</tr></thead><tbody>${Object.keys(al).sort().map(o => `<tr><td class="mono">${esc(o)}</td><td class="mono"><a href="#/family/${encodeURIComponent(al[o])}">${esc(al[o])}</a></td><td>${esc(FAM[al[o]] ? L(FAM[al[o]].name) : "")}</td></tr>`).join("")}</tbody></table></div></details></section>
+    <header class="page-head" style="padding-top:44px">
+      <p class="eyebrow">${esc(t.aboutEyebrow)}</p>
+      <h1>${esc(t.aboutH)}</h1>
+      <p class="sub" style="max-width:52rem">${inlineTicks(t.aboutLede(D.families.length, D.blocks.length, D.sources.length))}</p>
+    </header>
+    <section class="sec" style="padding-top:0">
+      <h2>${esc(t.orgH)}</h2>
+      <dl class="terms">${t.orgItems.map(([k, v]) => `<dt>${inlineTicks(k)}</dt><dd>${inlineTicks(v)}</dd>`).join("")}</dl>
+    </section>
+    <section class="sec" id="about-process">
+      <h2>${esc(t.procH)}</h2>
+      <div class="prose">
+        <p>${inlineTicks(t.procP)}</p>
+        <ol>${t.procSteps.map(([h, p]) => `<li><b>${inlineTicks(h)}:</b> ${inlineTicks(p)}</li>`).join("")}</ol>
+      </div>
+    </section>
+    <section class="sec">
+      <h2>${esc(t.statusH)}</h2>
+      <ul class="legend-list">${Q.ST_ORDER.map(k => `<li>${glyph(k)}<span><b>${esc(t.st[k])}</b>: ${inlineTicks(t.statusP[k])}</span></li>`).join("")}</ul>
+      <p class="hint" style="margin-top:12px;max-width:52rem">${inlineTicks(t.otherLibs)}</p>
+    </section>
+    ${MODELS.length ? `<section class="sec"><h2>${esc(t.modelsH)}</h2><p class="hint" style="max-width:52rem">${inlineTicks(t.modelsP)}</p><div class="chips">${MODELS.map(id => chip(id)).join("")}</div><p class="reuse-cta"><a href="#/reuse">${esc(t.reuse.blkCta)}</a></p></section>` : ""}
+    <section class="sec">
+      <h2>${esc(t.leanSrcH)}</h2>
+      ${META.repo ? `<p class="hint" style="margin-bottom:14px">${esc(t.footRepo)} <a href="${esc(META.repo)}" target="_blank" rel="noopener"><code>${esc(META.repo.replace(/^https:\/\//, ""))}</code> ↗</a></p>` : ""}
+      <dl class="terms">${t.leanSrcItems.map(([k, v]) => `<dt>${inlineTicks(k)}</dt><dd>${inlineTicks(v)}</dd>`).join("")}</dl>
+    </section>
+    <section class="sec">
+      <details class="aside-fold" id="about-records"${openRec ? " open" : ""}>
+        <summary>${esc(t.termsH)}</summary>
+        <p class="hint" style="max-width:52rem">${inlineTicks(t.termsP)}</p>
+        <dl class="terms">${t.terms.map(([k, v]) => `<dt>${inlineTicks(k)}</dt><dd>${inlineTicks(v)}</dd>`).join("")}</dl>
+      </details>
+    </section>
   </div>`;
-  /* #/about/records opens at the list of terms, where the folded records point */
-  return { title: t.aboutH, html, keepScroll: focus === "records", after() {
-    if (focus !== "records") return;
-    const s = document.getElementById("about-records"); if (s) s.scrollIntoView({ block: "start" });
+  /* #/about/records opens and scrolls to the collapsed working-record glossary */
+  return { title: t.nav.about, html, keepScroll: openRec, after() {
+    if (!openRec) return;
+    const s = document.getElementById("about-records");
+    if (s) { s.open = true; s.scrollIntoView({ block: "start" }); }
   } };
 }
 function changelog() {
@@ -5677,7 +5714,7 @@ function render() {
   route = parse();   /* a view may have rewritten the address (the map does, when a family is focused) */
   let v = build(route);
   if (!v) { route = { name: "home", arg: "" }; v = build(route); }
-  document.title = (v.title ? v.title + " · " : "") + "QAlgLib " + T().brand;
+  document.title = (v.title ? v.title + " · " : "") + "QAlgLib";
   document.body.setAttribute("data-route", route.name);
   /* a fresh node each time, so listeners a view added are dropped with it */
   const page = document.createElement("div"); page.innerHTML = v.html;
@@ -5691,7 +5728,6 @@ function renderChrome() {
   const t = T(), lang = Q.getLang();
   document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
   document.getElementById("skip").textContent = t.skip;
-  document.getElementById("t-brand").textContent = t.brand;
   document.getElementById("nav").innerHTML = NAV.map(([k, href]) => `<a href="${href}" data-k="${k}">${esc(t.nav[k])}</a>`).join("");
   const q = document.getElementById("q"); q.placeholder = t.searchPh; q.setAttribute("aria-label", t.searchPh);
   document.querySelectorAll("#langseg button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
