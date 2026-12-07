@@ -5642,8 +5642,8 @@ function parse() {
   return { name: p[0] || "home", arg: p[1] || "", arg2: p[2] || "" };
 }
 /* The Changelog is a record, not a way into the library: it is reached from the footer, not from the top bar (2026-12-02). */
-const NAV = [["home", "#/"], ["graph", "#/graph"], ["blocks", "#/blocks"], ["sources", "#/sources"], ["reuse", "#/reuse"], ["about", "#/about"]];
-const navKey = r => r.name === "family" ? "home" : r.name === "block" ? "blocks" : r.name === "changelog" ? "" : r.name;
+const NAV = [["graph", "#/graph"], ["blocks", "#/blocks"], ["sources", "#/sources"], ["reuse", "#/reuse"], ["about", "#/about"]];
+const navKey = r => r.name === "block" ? "blocks" : (r.name === "home" || r.name === "family" || r.name === "changelog") ? "" : r.name;
 function build(r) {
   const V = Q.views;
   switch (r.name) {
