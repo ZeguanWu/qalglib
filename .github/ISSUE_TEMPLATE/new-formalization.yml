@@ -1,0 +1,27 @@
+name: Contribute New Paper or Block Formalization
+description: Propose or accompany a pull request adding new Lean 4 quantum-algorithm formalizations on top of QAlgLib.
+title: "[Contribution] "
+labels: ["new-formalization"]
+body:
+  - type: input
+    id: paper
+    attributes:
+      label: Source paper / textbook (with arXiv version or edition)
+      placeholder: e.g. arXiv:2401.12345v1, Theorem 1 and Lemma 3
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Formalized claims & reused QAlgLib modules
+      placeholder: Summarize the module folder (lean/QAlgLib/<MODULE>/), main theorems proved, and existing QAlgLib blocks imported.
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Pre-submission checks (see PROMPT.md)
+      options:
+        - label: Builds cleanly on Lean v4.35.0 and Mathlib v4.35.0
+        - label: Zero sorry / custom axiom / native_decide; Audit.lean prints only [propext, Classical.choice, Quot.sound]
+        - label: Includes Sanity.lean proving joint satisfiability of hypotheses

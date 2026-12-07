@@ -40,6 +40,12 @@ QAlgLib exports shared finite-dimensional qubit models and theorems across circu
 
 To formalize a new paper on top of `lean/QAlgLib/` with an AI coding agent (**Claude Code**, **Codex**, **Antigravity**, **Cursor**), use **[PROMPT.md](PROMPT.md)** or the interactive prompt builder under **Reuse & Prompt** on https://zeguanwu.github.io/qalglib/.
 
+## Contributing and statement audits
+
+- **Confirm a statement:** After comparing a block's side-by-side paper and Lean statements on https://zeguanwu.github.io/qalglib/, click **`✓ Confirm statement`** on the block card to record a human verification (credited with a `Human-verified` badge on the block).
+- **Report a mismatch:** Click **`⚑ Report mismatch`** on any block card (or open an issue) to flag a narrowed assumption, definition discrepancy, or source typo.
+- **Add new formalizations:** Pull requests adding new `lean/QAlgLib/<MODULE>/` packages with `Statement.lean`, `Sanity.lean`, `Main.lean`, and `Audit.lean` (see **[PROMPT.md](PROMPT.md)**) are welcome.
+
 ## License
 
 - Lean code: [Apache-2.0](LICENSE-APACHE-2.0).

@@ -1,0 +1,48 @@
+name: Confirm Statement Fidelity
+description: Record that you compared a Lean statement against its source paper or textbook and verified they match.
+title: "[Confirm] "
+labels: ["statement-confirmed"]
+body:
+  - type: input
+    id: block
+    attributes:
+      label: Block ID & page link
+      placeholder: e.g. qpe (https://zeguanwu.github.io/qalglib/#/block/qpe)
+    validations:
+      required: true
+  - type: input
+    id: lean_file
+    attributes:
+      label: Lean file(s) & library version
+      placeholder: e.g. lean/QAlgLib/QPE/Statement.lean, lean/QAlgLib/QPE/Defs.lean [v2026-12-06-2]
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Source paper / textbook locator
+      placeholder: e.g. Cleve et al. / Nielsen-Chuang §5.2
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Verification checklist
+      options:
+        - label: Hypotheses, domains, and quantifier order match the source statement
+          required: true
+        - label: Supporting definitions (Defs / Model) match the mathematical objects in the source
+          required: true
+        - label: Success criterion, error norm, and cost unit match the source
+          required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Declarations checked / optional notes
+      placeholder: Mention specific declarations or modeling choices you inspected (optional).
+  - type: input
+    id: credit
+    attributes:
+      label: Name & affiliation for attribution (optional)
+      description: Displayed on the block's Human-verified badge once recorded (leave blank to use your GitHub handle).
+      placeholder: e.g. Jane Doe (University of X)

@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Interactive Blueprint & Natural ↔ Lean Audits
+    url: https://zeguanwu.github.io/qalglib/
+    about: Browse all 264 blocks side by side with their Lean 4 statements and click "Confirm statement" or "Report mismatch" directly on any block card.

@@ -353,6 +353,12 @@ a.lline:hover { color: var(--ink); text-decoration: underline; }
 .s-thm em { font-style: normal; font-size: .72rem; color: var(--ink-3); }
 .s-thm em.s-refute { color: var(--accent); font-weight: 600; }
 .trust-zh-note { font-size: .75rem; color: var(--ink-3); }
+.trust-actions { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-left: auto; }
+.t-act { display: inline-flex; align-items: center; gap: 4px; font-size: .75rem; font-weight: 600; line-height: 1.35; padding: 3px 9px; border-radius: 6px; text-decoration: none; white-space: nowrap; background: var(--surface); border: 1px solid var(--rule-2); color: var(--ink-2); transition: border-color .12s ease, color .12s ease, background .12s ease; }
+.t-act.is-confirm { color: var(--ok); border-color: color-mix(in srgb, var(--ok) 38%, var(--rule-2)); }
+.t-act.is-confirm:hover { background: color-mix(in srgb, var(--ok) 10%, var(--surface)); border-color: var(--ok); }
+.t-act.is-report:hover { color: var(--ink); border-color: var(--ink-3); background: var(--wash); }
+.t-pill.is-human code { border-color: color-mix(in srgb, var(--ok) 40%, var(--rule)); }
 .rc-tip, .jargon-tip { border-bottom: 1px dotted var(--ink-3); cursor: help; }
 .rc-tip { font-family: var(--font-mono); font-size: .88em; font-weight: 600; color: var(--ink); background: var(--wash); padding: 0 4px; border-radius: 3px; }
 
@@ -985,6 +991,7 @@ const UI = {
     leanSrcItems: [
       ["Modules (`lean/QAlgLib/<ITEM>/`)", "`Statement.lean` (with optional `Defs.lean` or `Model.lean`) states the claim; `Main.lean` proves `statement : Statement`; `Sanity.lean` gives satisfiable instances of the hypotheses; `Audit.lean` checks `#print axioms` (`propext`, `Classical.choice`, `Quot.sound`; `MMW` and `BSSDP` take `QAlgLib.FLAGGED.GoldenThompson` as an explicit hypothesis)."],
       ["Build", "In `lean/`, run `lake exe cache get` once, then `lake build QAlgLib.QPE.Main` and `lake build QAlgLib.QPE.Audit` (`lake build` builds all ~2,060 modules)."],
+      ["Contributing & human audits", "Click `✓ Confirm statement` or `⚑ Report mismatch` on any block's audit card to sign off that a Lean statement matches its source theorem (credited with a `Human-verified` badge) or flag a discrepancy. New formalizations on top of `lean/QAlgLib/` are welcome via pull request (see `PROMPT.md`)."],
       ["License", "Lean code: `Apache-2.0`. Blueprint and data: `CC BY 4.0` (KaTeX: `MIT`)."]
     ],
     modelsH: "Shared models",
@@ -1315,6 +1322,11 @@ const LUI = {
     trustGT: "Uses explicit hypothesis: GoldenThompson",
     trustSanity: n => `Non-vacuity & sanity verified (${n} checks)`,
     trustSanityOpen: "details",
+    trustHuman: "Human-verified",
+    actConfirm: "✓ Confirm statement",
+    actConfirmTip: "Confirm on GitHub that this Lean statement matches the source theorem",
+    actReport: "⚑ Report mismatch",
+    actReportTip: "Report a statement mismatch, missing assumption, or source typo on GitHub",
     sanityRefute: "refutes printed claim",
     sanityHyps: "non-vacuity",
     zhEngNote: "",
@@ -3581,7 +3593,33 @@ function renderTopContextBand(id, item, rel, F, A, ctx) {
   </div>`;
 }
 
-function renderTrustBar(item, docOpts) {
+function buildIssueUrl(repoBase, template, params) {
+  const q = [`template=${encodeURIComponent(template)}`];
+  Object.keys(params).forEach(k => {
+    if (params[k]) q.push(`${encodeURIComponent(k)}=${encodeURIComponent(params[k])}`);
+  });
+  return `${repoBase}/issues/new?${q.join("&")}`;
+}
+
+function blockSourceSummary(id, F) {
+  const parts = [];
+  const b = Q.B && Q.B[id];
+  if (b && Array.isArray(b.found)) {
+    b.found.slice(0, 2).forEach(loc => {
+      const sid = loc && loc[0], where = (loc && loc[1]) || "";
+      const s = sid && Q.SRC && Q.SRC[sid];
+      const lbl = s ? s.short : sid;
+      if (lbl) parts.push(where ? `${lbl} (${where})` : lbl);
+    });
+  }
+  if (F && F.hdr) {
+    const m = /\barXiv:([A-Za-z\-]+\/\d+(?:v\d+)?|\d{4}\.\d{4,5}(?:v\d+)?)/i.exec(F.hdr);
+    if (m && !parts.some(p => p.toLowerCase().includes(m[1].toLowerCase()))) parts.push(`arXiv:${m[1]}`);
+  }
+  return parts.join("; ");
+}
+
+function renderTrustBar(id, rel, item, F, docOpts) {
   const im = item && STMTS.items && STMTS.items[item];
   if (!im) return "";
   const t = LT();
@@ -3589,6 +3627,8 @@ function renderTrustBar(item, docOpts) {
   const auditHref = im.audit ? fileHref(im.audit) : "";
   const sanityHref = im.sanity ? fileHref(im.sanity) : "";
   const gtHref = im.gt ? fileHref("QAlgLib/FLAGGED/GoldenThompson.lean", 42) : "";
+  const repoBase = (META.repo || "https://github.com/ZeguanWu/qalglib").replace(/\/+$/, "");
+  const siteBase = (META.site || "https://zeguanwu.github.io/qalglib/").replace(/\/?$/, "/");
 
   const statusPill = isDefsOnly
     ? `<span class="t-pill is-defs"><span class="t-dot">◐</span><span>${esc(t.trustDefsOnly)}</span></span>`
@@ -3596,6 +3636,16 @@ function renderTrustBar(item, docOpts) {
 
   const gtPill = im.gt
     ? `<span class="t-pill is-warn">${outLink(gtHref, `<span>${esc(t.trustGT)}</span>`)}</span>`
+    : "";
+
+  const bObj = Q.B && Q.B[id];
+  const verList = (bObj && Array.isArray(bObj.verified)) ? bObj.verified : [];
+  const humanPill = verList.length
+    ? `<span class="t-pill is-human"><span class="t-dot">✓</span><span>${esc(t.trustHuman)}:</span> ${verList.map(v => {
+        const label = esc(v.by) + (v.issue ? ` #${v.issue}` : "");
+        const ih = v.issue ? `${repoBase}/issues/${v.issue}` : "";
+        return ih ? `<a href="${esc(ih)}" target="_blank" rel="noopener" title="${esc(v.date || "")}"><code>${label}</code></a>` : `<code title="${esc(v.date || "")}">${label}</code>`;
+      }).join(" ")}</span>`
     : "";
 
   let sanityHtml = "";
@@ -3620,8 +3670,29 @@ function renderTrustBar(item, docOpts) {
     }
   }
 
+  const blkRef = `${id} (${siteBase}#/block/${encodeURIComponent(id)})`;
+  const leanFiles = [`${META.leanPath || "lean"}/${rel}`].concat((F && F.defs || []).map(p => `${META.leanPath || "lean"}/${p}`)).join(", ")
+    + (META.version ? ` [v${META.version}]` : "");
+  const srcRef = blockSourceSummary(id, F);
+  const confirmHref = buildIssueUrl(repoBase, "statement-confirm.yml", {
+    title: `[Confirm] ${id} (${shortFile(rel)})`,
+    block: blkRef,
+    lean_file: leanFiles,
+    source: srcRef
+  });
+  const reportHref = buildIssueUrl(repoBase, "statement-mismatch.yml", {
+    title: `[Mismatch] ${id} (${shortFile(rel)}): `,
+    block: blkRef,
+    lean_file: leanFiles,
+    source: srcRef
+  });
+  const actionsHtml = `<div class="trust-actions">`
+    + `<a class="t-act is-confirm" href="${esc(confirmHref)}" target="_blank" rel="noopener" title="${esc(t.actConfirmTip)}">${esc(t.actConfirm)}</a>`
+    + `<a class="t-act is-report" href="${esc(reportHref)}" target="_blank" rel="noopener" title="${esc(t.actReportTip)}">${esc(t.actReport)}</a>`
+    + `</div>`;
+
   const zhHint = t.zhEngNote ? `<div class="trust-zh-note">${esc(t.zhEngNote)}</div>` : "";
-  return `<div class="trust-bar"><div class="trust-pills">${statusPill}${gtPill}${sanityHtml}</div>${zhHint}</div>`;
+  return `<div class="trust-bar"><div class="trust-pills">${statusPill}${humanPill}${gtPill}${sanityHtml}</div>${actionsHtml}${zhHint}</div>`;
 }
 
 function makeAuditCtx(id, fs, rel) {
@@ -3661,7 +3732,7 @@ function renderAuditBody(id, fs, rel, mode, expanded, isInline) {
   const primaryRows = substClaims.length > 0 ? substClaims : (allClaims.length > 0 ? allClaims : decls);
   const suppDefs = (substClaims.length > 0 || allClaims.length > 0) ? decls.filter(d => d.c !== 1) : [];
 
-  const trustHtml = renderTrustBar(item, docOpts);
+  const trustHtml = renderTrustBar(id, rel, item, F, docOpts);
   const band1Html = renderTopContextBand(id, item, rel, F, A, ctx);
 
   const conjBarHtml = (substClaims.length > 0 && wrappers.length > 0)

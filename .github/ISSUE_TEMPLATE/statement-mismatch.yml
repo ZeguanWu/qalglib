@@ -1,0 +1,50 @@
+name: Report Statement or Paper Mismatch
+description: Flag a discrepancy between a Lean statement/definition and its source text, or report an unrecorded typo in the source paper.
+title: "[Mismatch] "
+labels: ["statement-mismatch"]
+body:
+  - type: input
+    id: block
+    attributes:
+      label: Block ID & page link
+      placeholder: e.g. qsvt (https://zeguanwu.github.io/qalglib/#/block/qsvt)
+    validations:
+      required: true
+  - type: input
+    id: lean_file
+    attributes:
+      label: Lean file(s) & library version
+      placeholder: e.g. lean/QAlgLib/QSVT/Statement.lean [v2026-12-06-2]
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Source paper / textbook locator
+      placeholder: e.g. GSLW Theorem 17 (arXiv:1806.01838v2)
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Category
+      options:
+        - Lean statement weaker or narrower than source
+        - Lean definition differs from source object
+        - Sign, constant, or normalization discrepancy
+        - Unrecorded typo or missing hypothesis in the source paper
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Details (source wording vs. Lean declaration & line)
+      placeholder: Quote the relevant formula/assumption in the paper and point to the Lean declaration and line number.
+    validations:
+      required: true
+  - type: input
+    id: credit
+    attributes:
+      label: Name & affiliation for attribution (optional)
+      placeholder: e.g. Jane Doe (University of X)
