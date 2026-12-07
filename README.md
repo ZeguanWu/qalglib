@@ -9,7 +9,7 @@ This repository holds two things:
 
 [![The block library: families, and the whole blueprint as a graph](img/qalglib-home.png)](img/qalglib-graph.png)
 
-This copy is library version 2026-12-06. The file `VERSION` gives the commit it was made from. That is a commit of the project's working repository, which is not public.
+This copy is library version 2026-12-06-2. The file `VERSION` gives the commit it was made from. That is a commit of the project's working repository, which is not public.
 
 ## What "formalized" means here
 
@@ -27,7 +27,7 @@ Statements and proofs are written by AI coding agents that work under written ru
 - the statement was frozen before it was proved, and its file has not changed since;
 - an independent review, by a separate AI agent, has compared the Lean statement with the source theorem.
 
-Three main theorems rest on one result that is not proved here: the Golden–Thompson inequality, `Tr e^{A+B} ≤ Tr(e^A e^B)` for Hermitian matrices `A` and `B`. Many papers use it and it has a proof in the literature, but no proof of it is readable in the project's sources, and Mathlib does not have one. It is stated as a proposition in `lean/QCertBench/FLAGGED/GoldenThompson.lean`. It is not an axiom: `MMW.statement2`, `MMW.statement3` and `BSSDP.statement` take it as an explicit hypothesis, which their types show (`GoldenThompson → Statement2`).
+Three main theorems rest on one result that is not proved here: the Golden–Thompson inequality, `Tr e^{A+B} ≤ Tr(e^A e^B)` for Hermitian matrices `A` and `B`. Many papers use it and it has a proof in the literature, but no proof of it is readable in the project's sources, and Mathlib does not have one. It is stated as a proposition in `lean/QAlgLib/FLAGGED/GoldenThompson.lean`. It is not an axiom: `MMW.statement2`, `MMW.statement3` and `BSSDP.statement` take it as an explicit hypothesis, which their types show (`GoldenThompson → Statement2`).
 
 For most records the check of the frozen statement by a person is still pending. The record of each block says so ("owner check pending"). The page's **About** view explains the steps and the terms that the records use.
 
@@ -36,16 +36,16 @@ For most records the check of the frozen statement by a person is still pending.
 ```
 cd lean
 lake exe cache get                 # prebuilt Mathlib
-lake build QCertBench.QPE.Main     # one item
-lake build QCertBench.QPE.Audit    # prints the axioms of that item's main theorem
+lake build QAlgLib.QPE.Main        # one item
+lake build QAlgLib.QPE.Audit       # prints the axioms of that item's main theorem
 lake build                         # every statement and proof: about 2,060 modules, which takes a long time
 ```
 
-`lake build` builds what `QCertBench.lean` imports, which is every module except the `Audit` ones. Build an `Audit` module by name, as above, to see the axioms.
+`lake build` builds what `QAlgLib.lean` imports, which is every module except the `Audit` ones. Build an `Audit` module by name, as above, to see the axioms.
 
 On macOS, if `lake exe cache get` stops with `Too many open files`, run `ulimit -n 10240` in that shell first.
 
-Each item is a folder `lean/QCertBench/<ITEM>/`. In most of them:
+Each item is a folder `lean/QAlgLib/<ITEM>/`. In most of them:
 
 - `Statement.lean` is the file to read. It states the theorem as a proposition `Statement`; the definitions it uses are in `Defs.lean` or `Model.lean`, or in the folders of the items it imports.
 - `Main.lean` proves it: `theorem statement : Statement`.
@@ -66,16 +66,16 @@ QAlgLib is designed to be imported and reused as a Lean 4 foundation for new qua
 
 **Modeling conventions & fit at a glance:**
 - **Underlying model:** Finite-dimensional `n`-qubit registers (`Qubits n := Fin n → Fin 2`), states `State n := EuclideanSpace ℂ (Qubits n)`, and operators `Op n := Matrix (Qubits n) (Qubits n) ℂ` with spectral (L2 operator) norm; general `N × M` matrices embed into top-left blocks via `BLOCKENC.pad`. Papers on circuits, query complexity, block-encodings/LCU/QSVT, sparse simulation, density matrices/channels, and MBQC reuse QAlgLib directly; infinite-dimensional or continuous-variable bosonic models require custom definitions on top of Mathlib.
-- **Check block badges on the page:** Blocks marked *Proved in Lean* and most *Partly proved* blocks export kernel-checked theorems in `QCertBench.<ITEM>.Main`; the few blocks tagged *Definitions only* provide definitions without a proved theorem.
+- **Check block badges on the page:** Blocks marked *Proved in Lean* and most *Partly proved* blocks export kernel-checked theorems in `QAlgLib.<ITEM>.Main`; the few blocks tagged *Definitions only* provide definitions without a proved theorem.
 
-To have an AI coding agent (**Claude Code**, **Codex**, **Antigravity**, **Cursor**, etc.) formalize your own paper (the entire paper by default, or specific theorems) on top of `lean/QCertBench/`:
+To have an AI coding agent (**Claude Code**, **Codex**, **Antigravity**, **Cursor**, etc.) formalize your own paper (the entire paper by default, or specific theorems) on top of `lean/QAlgLib/`:
 
 - Copy the ready-to-paste agent prompt in **[PROMPT.md](PROMPT.md)** (or customize and copy it interactively under **Reuse & Prompt** on https://zeguanwu.github.io/qalglib/), fill in your paper path / arXiv ID (leaving target scope blank formalizes the whole paper), and paste it into your agent.
 - The prompt walks the agent through fast incremental Lake setup (`lake exe cache get` + building only your target module rather than all ~2,060 modules), searching and reusing QAlgLib's shared models, enforcing non-vacuity (`Sanity.lean`) and kernel axiom checks (`Audit.lean`), and producing **`AUDIT_REPORT.md`** plus an interactive **`DEPENDENCY_GRAPH.html`** showing `Paper ↔ Lean` fidelity, which QAlgLib blocks were reused, what new blocks had to be added, and the paper's full dependency graph.
 
 ## Names and references
 
-- The Lean namespace is `QCertBench`, the project's earlier name. Accepted statements are frozen, so the namespace was not renamed.
+- Earlier working records on the page refer to `QCertBench`, the project's name before December 2026; the Lean library and namespace were renamed to `QAlgLib` on 2026-12-06.
 - Headers in the Lean files refer to `items/<ITEM>/ITEM.md`, to `items/FLAGGED_RESULTS.md`, to `AGENTS.md` and to review records. Those are files of the project's working repository, which is not part of this one.
 - The Lean files cite open points in the sources by number (`QPE-5`, `MBS-15`). The page lists them under each family; type a number into the page's search box to open it.
 
