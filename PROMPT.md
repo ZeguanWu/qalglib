@@ -3,7 +3,7 @@
 Copy the prompt block below into your AI coding agent (**Claude Code**, **Codex**, **Antigravity**, **Cursor**, etc.) and fill in your paper path / arXiv ID at the top. By default it instructs the agent to formalize the **entire paper** (all proved theorems, propositions, lemmas, and corollaries); you can optionally narrow `Target scope` to specific theorems.
 
 The prompt gives your agent:
-1. **Zero-friction Lean 4 + Mathlib `v4.35.0` setup** (reusing QAlgLib's prebuilt Mathlib cache and building only your target module rather than all ~2,060 library modules);
+1. **Zero-friction Lean 4 + Mathlib `v4.35.0` setup** (reusing QAlgLib's prebuilt Mathlib cache and building only your target module rather than all ~2,330 library modules);
 2. **An exact map of QAlgLib's shared quantum models & reusable theorems** (`QAlgLib.*`) so the agent imports existing circuits, query models, block-encodings, LCU, QSP, QSVT, Trotter bounds, density matrices, trace distance, fidelity, Pauli/Clifford results, and MBQC patterns instead of reinventing them;
 3. **Strict statement-fidelity, block-reuse accounting, and paper dependency graph** (non-vacuity proofs in `Sanity.lean`, universal oracle hypotheses, quantifier-order preservation, zero `sorry`/custom `axiom`s, plus `AUDIT_REPORT.md` and an interactive `DEPENDENCY_GRAPH.html` showing which QAlgLib blocks were reused, what new blocks had to be added, and the paper's full dependency DAG).
 
@@ -44,7 +44,7 @@ You are formalizing all proved results of a quantum-algorithms / quantum-informa
      then run `ulimit -n 10240` (macOS/Linux), `lake update`, and `lake exe cache get`.
 
 2. **Critical build rules:**
-   - **NEVER run bare `lake build`** (it builds all ~2,060 modules in QAlgLib and takes a long time). Always build ONLY the specific module you are checking, e.g.:
+   - **NEVER run bare `lake build`** (it builds all ~2,330 modules in QAlgLib and takes a long time). Always build ONLY the specific module you are checking, e.g.:
      ```bash
      lake build QAlgLib.<MODULE>.Statement
      lake build QAlgLib.<MODULE>.Sanity
@@ -59,7 +59,7 @@ You are formalizing all proved results of a quantum-algorithms / quantum-informa
 
 ### 2. Reuse QAlgLib First — Shared Models & Entry Points
 
-Before defining any quantum object or proving any background lemma, **search `lean/QAlgLib/`** (245 formalized items) and Mathlib `v4.35.0`.
+Before defining any quantum object or proving any background lemma, **search `lean/QAlgLib/`** (270 formalized items) and Mathlib `v4.35.0`.
 
 Start from QAlgLib's shared models whenever they match your paper's execution/access model:
 

@@ -14,7 +14,7 @@ body:
     id: lean_file
     attributes:
       label: Lean file(s) & library version
-      placeholder: e.g. lean/QAlgLib/QPE/Statement.lean, lean/QAlgLib/QPE/Defs.lean [v2026-12-06-2]
+      placeholder: e.g. lean/QAlgLib/QPE/Statement.lean, lean/QAlgLib/QPE/Defs.lean [v2026-12-29]
     validations:
       required: true
   - type: input
